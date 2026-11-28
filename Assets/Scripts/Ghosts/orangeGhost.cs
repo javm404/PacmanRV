@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class redGhost : GhostBase
+public class orangeGhost : GhostBase
 {
     public Transform pacman;
     public Transform spawn;
@@ -13,7 +13,7 @@ public class redGhost : GhostBase
     public float maxSpeed = 80f;
     // REMOVED: public bool tagged = false; (now in GhostBase)
     public float reviveTime = 4.0f;
-    public float timeLeft; 
+    public float timeLeft;
     bool countdown = false;
     Vector3 direction;
     float distance;
@@ -21,8 +21,6 @@ public class redGhost : GhostBase
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
     // REMOVED: public enum ghostState { deciding, moving, attacking, tackling } (now in GhostBase)
-    public float tackleDelay = 2.5f;
-    public float tackleCount;
     public bool airbone;
     // REMOVED: public ghostState state; (now in GhostBase)
     public bool rise = false;
@@ -42,6 +40,7 @@ public class redGhost : GhostBase
     public Transform trgtPoint;
     public bool reachedPoint;
     public Transform personalCorner;
+
     // Define the ghost's next step with Breadth First Search
     Node chooseNextNode(Node current, Node target) // returns next viable node towards target
     {
@@ -51,7 +50,7 @@ public class redGhost : GhostBase
         if(current == target){
             return null; // no movement needed, ghost is at target node
         }
-	toVisit.Enqueue(current);
+	    toVisit.Enqueue(current);
         popped.Add(current); // saw all the neighbours, crrnt node has been visited.
         while (toVisit.Count > 0)
         {
@@ -75,7 +74,9 @@ public class redGhost : GhostBase
         }
         return null; // fallback, taget is unreachable
     }
-    Node findNearestNode(Vector3 missionPosition) // returns closest node to target's position
+
+    // returns closest node to defined Vector3 position
+    Node findNearestNode(Vector3 missionPosition)
     {
         Node nearest = null;
         closestDistance = Mathf.Infinity;
@@ -92,18 +93,17 @@ public class redGhost : GhostBase
 
         return nearest;
     }
+
     void Start()
     {
 	    int i = 7;
-            node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
-	    tackleCount = tackleDelay; 
+        node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
     }
+
     void Update()
     {
-        Debug.Log("State: "+state);
-        //Debug.Log(name+" pos:"+transform.position+" retreating:"+retreating+" state:"+state+" dist:"+Vector3.Distance(transform.position, PacmanMove.centerAxis));
-        // define mission logic
-        if(deathBehaviour.respawning && !tagged)
+        // DEFINE MISSION LOGIC
+        if(deathBehaviour.respawning && !tagged) // pacman died, reposition
         {
             mission = personalCorner.position;
         }
@@ -111,41 +111,24 @@ public class redGhost : GhostBase
         {
             mission = spawn.position;
         } 
-        else if(!powerUp.poweredUP && !tagged && !retreating) // feeling good, lets chase pacman
+        else if(!powerUp.poweredUP && !tagged && !retreating) // feeling good, chase pacman
         {
-            if(name != "PINKghost" && name != "GREENghost"){
-                mission = PacmanMove.centerAxis;
-            } else if(name == "PINKghost") { // apply only on pink ghost
-                if(Vector3.Distance(transform.position, PacmanMove.centerAxis) <= 60.0f){
-                    mission = findNearestNode(PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity.normalized * 55).transform.position;
-                }else{
-                    mission = PacmanMove.centerAxis;
-                }
+            mission = PacmanMove.centerAxis;
+        }
+        else if(retreating) // invaded personal space, retreat
+        { 
+            if(closestSpot){
+                mission = closestSpot.position;
+            } else {
+                mission = personalCorner.transform.position;
             }
         }
-        else if(retreating)
-        {
-            mission = closestSpot.position;
-        }
-        else if(name != "GREENghost") // feeling sick, pacman is powered up
+        else // feeling scared, run away from pacman
         {
             Vector3 awayDirection = (transform.position - pacman.position).normalized;
             mission = transform.position + awayDirection * 50f;
         }
-        // green mission ghost logic
-        if(trgtPoint == null && name == "GREENghost"){
-            trgtPoint = pointSystem.points[Random.Range(0, pointSystem.points.Count)];
-            if(trgtPoint != null && !tagged){	
-	    	mission = findNearestNode(trgtPoint.position).transform.position;
-	        }
-        }else if(name == "GREENghost" && Vector3.Distance(transform.position, mission) < 10f){
-            trgtPoint = pointSystem.points[Random.Range(0, pointSystem.points.Count)];
-            if(trgtPoint != null && !tagged){	
-            	mission = findNearestNode(trgtPoint.position).transform.position;
-	        }
-        }
-	    Debug.DrawLine(PacmanMove.centerAxis, PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity, Color.orange, 0.1f, false);
-        // Define target (next place to go, either node or smth else if airbone)
+        // DECIDE MODE
         if(state == ghostState.deciding) // go through next step logic
         {
             Node target = findNearestNode(mission); // get closest node to mission(current Target position)
@@ -153,11 +136,9 @@ public class redGhost : GhostBase
             targetNode = chooseNextNode(currentNode, target); // choose next node to go towards
             state = ghostState.moving;
         }
-        // & direction
-        // check if node is a warp or not
-        if(targetNode == null)
+        if(targetNode == null) // REDECIDE
         {
-		state = ghostState.deciding;
+		    state = ghostState.deciding;
         } else {
             direction = (targetNode.transform.position - transform.position).normalized; // if target is at 10 and im at 0, i need to walk 10 steps [target(10) - t.p(0) = 10)
             float disFromWarp = Vector3.Distance(transform.position, targetNode.transform.position);
@@ -165,65 +146,53 @@ public class redGhost : GhostBase
                 direction = (targetNode.transform.position + transform.position).normalized;
             }
         }
-
         Debug.DrawLine(
             transform.position,
             mission,
-            Color.green,
-            0.2f,
+            Color.orange,
+            0.1f,
             false
             );
-	// check if airbone
-	if(transform.position.y > 30.0f){
-		airbone = false;
-	} else {
-		airbone = true;
-	}
+        // check if airbone
+        if(transform.position.y > 30.0f){
+            airbone = false;
+        } else {
+            airbone = true;
+        }
     }
 
     void FixedUpdate()
     {
-        // Gravity
-        if(airbone == true && name != "PINKghost" && name != "GREENghost"){
+        // GRAVITY
+        if(airbone == true){
                 rb.AddForce(Vector3.down * gravityStrength * 2.5f, ForceMode.Acceleration);
-        } else if(powerUp.poweredUP && airbone) { // force ghost grounded when sick
-                rb.AddForce(Vector3.down * gravityStrength * 80f, ForceMode.Acceleration);
+        } else if(powerUp.poweredUP && airbone) { 
+                rb.AddForce(Vector3.down * gravityStrength * 80f, ForceMode.Acceleration); // force ghost grounded when sick
         } else {
                 rb.AddForce(Vector3.down * gravityStrength, ForceMode.Acceleration);
         }
-            // Move
-            if(targetNode){
-                Vector3 a = transform.position;a.y=0;
-                Vector3 b = targetNode.transform.position;b.y=0;
-                if(state == ghostState.moving && Vector3.Distance(a, b) < 6.0f){
-                    state = ghostState.deciding;
-                    currentNode = targetNode; // reached the target node, change current to target 
-                    closestDistance = Mathf.Infinity; // reset closest distance
-                }
-                else if(state == ghostState.moving)
-                {
-                    rb.AddForce(direction * speed, ForceMode.Force); // move ghost
-                    rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
 
-                }
+        // MOVE MODE
+        if(targetNode){
+            Vector3 a = transform.position;a.y=0;
+            Vector3 b = targetNode.transform.position;b.y=0;
+            if(state == ghostState.moving && Vector3.Distance(a, b) < 6.0f)
+            {
+                state = ghostState.deciding;
+                currentNode = targetNode; // reached the target node, change current to target 
+                closestDistance = Mathf.Infinity; // reset closest distance
             }
-        // Attack behaviour
-        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 38.0f && !tagged && name == "REDghost" && !powerUp.poweredUP)
-        {
-            // Red attack! (he is more agressive)
-            state = ghostState.attacking;
-            direction = PacmanMove.centerAxis - transform.position;
-            rb.AddForce(direction * 17f, ForceMode.Force); // move ghost
-            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
-        } else if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 20.0f && !tagged && !powerUp.poweredUP && state != ghostState.tackling && !retreating){
-            // all the other ghosts
-            state = ghostState.attacking;
-            direction = PacmanMove.centerAxis - transform.position;
-            if(name == "GREENghost" || name == "ORANGEghost"){
-                rb.AddForce(direction.normalized * 0.1f, ForceMode.Force); // move ghost
-            } else {
-                rb.AddForce(direction * 11f, ForceMode.Force); // move ghost
+            else if(state == ghostState.moving)
+            {
+                rb.AddForce(direction * speed, ForceMode.Force); // move ghost
+                rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
+
             }
+        }
+        // Back off behaviour
+        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 35.0f && !tagged && !powerUp.poweredUP && !retreating){
+            state = ghostState.attacking;
+            direction = transform.position - PacmanMove.centerAxis;
             rb.AddForce(direction * 10f, ForceMode.Force); // move ghost
             rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
         } else if(state == ghostState.attacking) {
@@ -259,18 +228,10 @@ public class redGhost : GhostBase
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
                 //Debug.Log("target node is behind a wall");	
-                if(name == "GREENghost"){
-                    rb.AddForce(Vector3.up * 10, ForceMode.Force); // move GREENghost
-                } else {
-                    rb.AddForce(Vector3.up * 300, ForceMode.Force); // move ghost
-                }
+                rb.AddForce(Vector3.up * 300, ForceMode.Force); // move ghost
             } 
             else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 45.0f){
-                if(name == "GREENghost"){
-                    rb.AddForce(Vector3.up * 10, ForceMode.Force); // move GREENghost
-                } else {
-                    rb.AddForce(Vector3.up * 300, ForceMode.Force); // move ghost
-                }
+                rb.AddForce(Vector3.up * 300, ForceMode.Force); // move ghost
             }
 	    }
         // Fallback for if currentNode is behind a wall
@@ -282,79 +243,51 @@ public class redGhost : GhostBase
 
 
         // Individuality
-        if(name == "REDghost")
+        float minDist = Mathf.Infinity;
+        if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 55f)
         {
-            if(state == ghostState.attacking){
-                RaycastHit hit;
-                if(Physics.Linecast(transform.position, PacmanMove.centerAxis, out hit, wallLayer)){//raycast check
-                    rb.AddForce(Vector3.up * 750, ForceMode.Force); // move ghost
-                }
+            // evaluate closest border spot
+            if(closestSpot){
+                mission = closestSpot.position;
             }
-        } 
-        else if (name == "ORANGEghost")
-        {
-            float minDist = Mathf.Infinity;
-            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 68f)
+            foreach (Node spot in cornerNodes)
             {
-                // evaluate closest border spot
-                        if(closestSpot){
-                        mission = closestSpot.position;
-                        }
-                foreach (Node spot in cornerNodes)
+                float dist = Vector3.Distance(transform.position, spot.transform.position);
+                if(dist < minDist)
                 {
-                    float dist = Vector3.Distance(transform.position, spot.transform.position);
-                    if(dist < minDist)
-                    {
-                        minDist = dist;
-                        closestSpot = spot.transform;
-                    }
+                    minDist = dist;
+                    closestSpot = spot.transform;
                 }
-                // define closest as mission
-                        if(!retreating){
-                    mission = closestSpot.position;
-                        }
-                retreating = true;
             }
-                if(closestSpot){
-                    Debug.DrawLine(
-                        transform.position,
-                        closestSpot.position,
-                        Color.orange,
-                        0.1f,
-                        false
-                    );
-                }
-                // retreat logic
-                if (retreating && retreatCount < retreatAmnt && inRetreat){
-                    retreatCount += Time.deltaTime;
-                } else if(retreating && retreatCount >= retreatAmnt){
-                    inRetreat = false;
-                    retreating = false;
-                    retreatCount = 0;
-                    state = ghostState.deciding;
-                }
+            // define closest as mission
+            if(!retreating){
+                mission = closestSpot.position;
+            }
+            retreating = true;
         }
-        else if(name == "GREENghost")
-        {
-        if(airbone == true){ // triple green ghost's gravity when thrown upwards
-                rb.AddForce(Vector3.down * gravityStrength * 10, ForceMode.Acceleration);
-        }
-        if(trgtPoint){
+        if(closestSpot){
             Debug.DrawLine(
                 transform.position,
-                trgtPoint.position,
-                Color.violet,
-                0.1f,
+                closestSpot.position,
+                Color.white,
+                0.05f,
                 false
             );
         }
-                
+        // retreat logic
+        if (retreating && retreatCount < retreatAmnt && inRetreat){
+            retreatCount += Time.deltaTime;
+        } else if(retreating && retreatCount >= retreatAmnt){
+            inRetreat = false;
+            retreating = false;
+            retreatCount = 0;
+            state = ghostState.deciding;
         }
         // DEBUG
         Debug.DrawLine(
             transform.position,
-            transform.position+direction,
-            Color.yellow,
+            transform.position+direction*2,
+            Color.red,
             0.1f,
             false
         );

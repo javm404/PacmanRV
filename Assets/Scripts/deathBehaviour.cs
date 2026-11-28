@@ -13,13 +13,14 @@ public class deathBehaviour : MonoBehaviour
     public PacmanMove moveScript;
     public static bool respawning;
     public Rigidbody rb;
-    public bool deadOnStart = true;
+    static public bool deadOnStart = true;
     public GameObject boardBounds;
     public scoreCount scoreCount; // to fetch scoreCount UpdateScoreCounter() method
     void Start()
     {
         UpdateLifeCounter();
         respawning = false;
+        deadOnStart = true;
     }
 
     void FixedUpdate()

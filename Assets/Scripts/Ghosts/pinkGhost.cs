@@ -140,7 +140,7 @@ public class pinkGhost : GhostBase
         Debug.DrawLine(
             transform.position,
             mission,
-            Color.pink,
+            Color.purple,
             0.1f,
             false
         );
@@ -155,12 +155,10 @@ public class pinkGhost : GhostBase
     void FixedUpdate()
     {
         // Gravity
-        if(airbone == true && name != "PINKghost" && name != "GREENghost"){
-                rb.AddForce(Vector3.down * gravityStrength * 2.5f, ForceMode.Acceleration);
-        } else if(powerUp.poweredUP && airbone) { // force ghost grounded when sick
-                rb.AddForce(Vector3.down * gravityStrength * 80f, ForceMode.Acceleration);
+        if(powerUp.poweredUP && airbone) { // force ghost grounded when sick
+            rb.AddForce(Vector3.down * gravityStrength * 80f, ForceMode.Acceleration);
         } else {
-                rb.AddForce(Vector3.down * gravityStrength, ForceMode.Acceleration);
+            rb.AddForce(Vector3.down * gravityStrength, ForceMode.Acceleration);
         }
         // Move
         if(targetNode){
@@ -245,18 +243,18 @@ public class pinkGhost : GhostBase
             Debug.DrawLine(
                 transform.position,
                 transform.position+direction,
-                Color.yellow,
+                Color.red,
                 0.1f,
                 false
             );
             if(targetNode != null){
             Debug.DrawLine(
-                    transform.position,
-                    targetNode.transform.position,
-                    Color.blue,
-                    0.1f,
-                    false
-                );
+                transform.position,
+                targetNode.transform.position,
+                Color.blue,
+                0.1f,
+                false
+            );
         }
     }
     // respawn logic
