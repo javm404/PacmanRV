@@ -48,10 +48,30 @@ public class PacmanMove : MonoBehaviour
         // get player input tight
         inputHr = Input.GetAxisRaw("Horizontal");
         inputVr = Input.GetAxisRaw("Vertical");
-	directionR = new Vector3(inputHr, 0, inputVr).normalized; // Get p. raw inpt
+        if(gameController.closeUp == true){
+            if(gameController.ccDir == 1){
+                inputH = Input.GetAxis("Vertical");
+                inputV = -Input.GetAxis("Horizontal");
+                inputHr = Input.GetAxisRaw("Vertical");
+                inputVr = -Input.GetAxisRaw("Horizontal");
+            } else if(gameController.ccDir == 2){
+                  // get player input loose
+                inputH = -Input.GetAxis("Horizontal");
+                inputV = -Input.GetAxis("Vertical");
+                // get player input tight
+                inputHr = -Input.GetAxisRaw("Horizontal");
+                inputVr = -Input.GetAxisRaw("Vertical");
+            } else if(gameController.ccDir == 3){
+                inputH = -Input.GetAxis("Vertical");
+                inputV = Input.GetAxis("Horizontal");
+                inputHr = -Input.GetAxisRaw("Vertical");
+                inputVr = Input.GetAxisRaw("Horizontal");
+            }
+        }
+	    directionR = new Vector3(inputHr, 0, inputVr).normalized; // Get p. raw inpt
         direction = new Vector3(inputH, 0, inputV); // Get player input
         centerAxis = GetComponent<BoxCollider>().transform.TransformPoint(GetComponent<BoxCollider>().center);
-	Debug.DrawLine(centerAxis, centerAxis + rb.linearVelocity, Color.pink, 0.1f, false);
+	    Debug.DrawLine(centerAxis, centerAxis + rb.linearVelocity, Color.pink, 0.1f, false);
     }
     void FixedUpdate()
     {

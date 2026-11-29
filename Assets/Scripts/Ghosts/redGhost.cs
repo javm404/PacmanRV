@@ -20,6 +20,7 @@ public class redGhost : GhostBase
     public Material normalMaterial;
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
+    public Material redQuirkMaterial;
     // REMOVED: public enum ghostState { deciding, moving, attacking, tackling } (now in GhostBase)
     public float tackleDelay = 2.5f;
     public float tackleCount;
@@ -104,15 +105,7 @@ public class redGhost : GhostBase
         } 
         else if(!powerUp.poweredUP && !tagged) // feeling good, lets chase pacman
         {
-            if(name != "PINKghost" && name != "GREENghost"){
-                mission = PacmanMove.centerAxis;
-            } else if(name == "PINKghost") { // apply only on pink ghost
-                if(Vector3.Distance(transform.position, PacmanMove.centerAxis) <= 60.0f){
-                    mission = findNearestNode(PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity.normalized * 55).transform.position;
-                }else{
-                    mission = PacmanMove.centerAxis;
-                }
-            }
+            mission = PacmanMove.centerAxis;
         }
         else // feeling spooked, pacman is powered up
         {
@@ -195,11 +188,13 @@ public class redGhost : GhostBase
 
         // ghost texture states
         if(tagged){
-        GetComponentInChildren<Renderer>().material = deadGhostMaterial;
+            GetComponentInChildren<Renderer>().material = deadGhostMaterial;
         } else if(powerUp.poweredUP){
-                GetComponentInChildren<Renderer>().material = sickGhostMaterial;
+            GetComponentInChildren<Renderer>().material = sickGhostMaterial;
+        } else if(state == ghostState.attacking){
+            GetComponentInChildren<Renderer>().material = redQuirkMaterial;
         } else {
-                GetComponentInChildren<Renderer>().material = normalMaterial;
+            GetComponentInChildren<Renderer>().material = normalMaterial;
         }
 
         // respawn logic 

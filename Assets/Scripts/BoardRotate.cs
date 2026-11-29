@@ -46,7 +46,7 @@ public class BoardRotate : MonoBehaviour
             rotatingBoard = true;
 	    
             // keyboard
-	    if (Input.GetKey(KeyCode.W)){
+	        if (Input.GetKey(KeyCode.W)){
                 xAngle +=rotateAmnt;
             }
             if (Input.GetKey(KeyCode.S)){
@@ -59,11 +59,11 @@ public class BoardRotate : MonoBehaviour
                 zAngle +=rotateAmnt;
             }
 
-	    // gamepad logic
-	    if(stickInpt != Vector2.zero){
-	    	zAngle -=rotateAmnt*stickInpt.x;
-	    	xAngle +=rotateAmnt*stickInpt.y;
-	    }
+            // gamepad logic
+            if(stickInpt != Vector2.zero){
+                zAngle -=rotateAmnt*stickInpt.x;
+                xAngle +=rotateAmnt*stickInpt.y;
+            }
 
             // apply clamp
             xAngle = Mathf.Clamp(xAngle, -maxAngle, maxAngle);

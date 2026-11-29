@@ -14,6 +14,11 @@ public class closeUpCamera : MonoBehaviour
 
     void LateUpdate()
     {
+        if(Input.GetKeyDown(KeyCode.Q)){
+            offset = Quaternion.Euler(0, -90f, 0) * offset;
+        } else if(Input.GetKeyDown(KeyCode.E)){
+            offset = Quaternion.Euler(0, 90f, 0) * offset;
+        }
         target = pacmanCenter.transform.TransformPoint(pacmanCenter.center);
         transform.position = target + offset;
     }

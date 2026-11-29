@@ -20,6 +20,7 @@ public class orangeGhost : GhostBase
     public Material normalMaterial;
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
+    public Material orangeQuirkMaterial;
     // REMOVED: public enum ghostState { deciding, moving, attacking, tackling } (now in GhostBase)
     public bool airbone;
     // REMOVED: public ghostState state; (now in GhostBase)
@@ -204,7 +205,9 @@ public class orangeGhost : GhostBase
         if(tagged){
         GetComponentInChildren<Renderer>().material = deadGhostMaterial;
         } else if(powerUp.poweredUP){
-                GetComponentInChildren<Renderer>().material = sickGhostMaterial;
+            GetComponentInChildren<Renderer>().material = sickGhostMaterial;
+        }else if(retreating){
+            GetComponentInChildren<Renderer>().material = orangeQuirkMaterial;
         } else {
                 GetComponentInChildren<Renderer>().material = normalMaterial;
         }

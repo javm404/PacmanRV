@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class gameController : MonoBehaviour
+public class gameController : closeUpCamera
 {
     public GameObject pacman;
     public GameObject winText;
@@ -25,19 +25,21 @@ public class gameController : MonoBehaviour
     public static bool win = false;
     public GameObject closeCam;
     public GameObject normalCam;
-    public bool closeUp = false;
+    static public bool closeUp = false;
     public GameObject gameOverText;
     public GameObject gameWinText;
     public deathBehaviour deathScript;
     public Rigidbody pacmanRb;
     public GameObject powerUps;
     public GameObject points;
+    static public int ccDir = 0;
 
     void Start()
     {
         y = walls.position.y;
         mod = 0.0f;
-        
+        ccDir = 0;
+        closeUp = false;
         rend = floor;
         blend = new Material(floorNormal.shader);
         blend.EnableKeyword("_EMISSION");
@@ -45,6 +47,7 @@ public class gameController : MonoBehaviour
         winText.SetActive(false);
         tyText.SetActive(false);
         closeCam.SetActive(false);
+        target = pacmanCenter.transform.TransformPoint(pacmanCenter.center);
     }
     void Update()
     {
@@ -65,12 +68,31 @@ public class gameController : MonoBehaviour
         // change camera:
         if(Input.GetKeyDown(KeyCode.Tab) && !closeUp){
             closeCam.SetActive(true);
-	    normalCam.SetActive(false);
+	        normalCam.SetActive(false);
             closeUp = true;
         } else if(Input.GetKeyDown(KeyCode.Tab) && closeUp){
             closeCam.SetActive(false);
-	    normalCam.SetActive(true);
+	        normalCam.SetActive(true);
             closeUp = false;
+        }
+        // rotate closeup cam
+        if(closeUp){
+            if(Input.GetKeyDown(KeyCode.Q)){
+                closeCam.transform.eulerAngles -= new Vector3(0, 90f, 0);
+                // position is being changed in closeUpCamera
+                ccDir -= 1;
+                if(ccDir < 0){
+                    ccDir = 3;
+                }
+            }
+            if(Input.GetKeyDown(KeyCode.E)){
+                closeCam.transform.eulerAngles += new Vector3(0, 90f, 0);
+                // position is being changed in closeUpCamera
+                ccDir += 1;
+                if(ccDir > 3){
+                    ccDir = 0;
+                }
+            }
         }
     }
     void FixedUpdate()

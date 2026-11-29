@@ -20,6 +20,7 @@ public class greenGhost : GhostBase
     public Material normalMaterial;
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
+    public Material greenQuirkMaterial;
     // REMOVED: public enum ghostState { deciding, moving, attacking, tackling } (now in GhostBase)
     public float tackleDelay = 2.5f;
     public float tackleCount;
@@ -161,6 +162,7 @@ public class greenGhost : GhostBase
         //Debug.Log("airbone!");
 		airbone = true;
         rb.linearDamping = 0f; // reduce "atrito"
+        GetComponentInChildren<Renderer>().material = greenQuirkMaterial; //change texture when thinkin in green logic
 	}
     }
 
@@ -186,7 +188,6 @@ public class greenGhost : GhostBase
             {
                 rb.AddForce(direction * speed, ForceMode.Force); // move ghost
                 rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
-
             }
         }
         // ATTACK MODE
@@ -204,9 +205,9 @@ public class greenGhost : GhostBase
         if(tagged){
             GetComponentInChildren<Renderer>().material = deadGhostMaterial;
         } else if(powerUp.poweredUP){
-                GetComponentInChildren<Renderer>().material = sickGhostMaterial;
+            GetComponentInChildren<Renderer>().material = sickGhostMaterial;
         } else {
-                GetComponentInChildren<Renderer>().material = normalMaterial;
+            GetComponentInChildren<Renderer>().material = normalMaterial;
         }
 
         // respawn logic 

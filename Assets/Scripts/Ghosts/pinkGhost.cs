@@ -36,6 +36,7 @@ public class pinkGhost : GhostBase
     public Transform trgtPoint;
     public bool reachedPoint;
     public Transform personalCorner;
+    public Material tackleMaterial;
     // Define the ghost's next step with Breadth First Search
     Node chooseNextNode(Node current, Node target) // returns next viable node towards target
     {
@@ -190,9 +191,11 @@ public class pinkGhost : GhostBase
         if(tagged){
 		    GetComponentInChildren<Renderer>().material = deadGhostMaterial;
         } else if(powerUp.poweredUP){
-            	GetComponentInChildren<Renderer>().material = sickGhostMaterial;
+            GetComponentInChildren<Renderer>().material = sickGhostMaterial;
+        }else if(state == ghostState.tackling){
+            GetComponentInChildren<Renderer>().material = tackleMaterial;
         } else {
-            	GetComponentInChildren<Renderer>().material = normalMaterial;
+            GetComponentInChildren<Renderer>().material = normalMaterial;
         }
 
        	// respawn logic FixedUpdate
