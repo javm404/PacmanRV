@@ -24118,7 +24118,6 @@ MonoBehaviour:
   shine: 0
   closeCam: {fileID: 1109026316}
   normalCam: {fileID: 3956459219259123973}
-  closeUp: 0
   gameOverText: {fileID: 1222869921}
   gameWinText: {fileID: 7450545010633404679}
   deathScript: {fileID: 5436299357269700094}
@@ -24701,7 +24700,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5588074278213045790}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01a1959db8149f84d95c3346be84671c, type: 3}
   m_Name: 
@@ -34737,7 +34736,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7807370492084195471
 Transform:
   m_ObjectHideFlags: 0

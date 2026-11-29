@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class gameController : closeUpCamera
 {
@@ -33,6 +34,11 @@ public class gameController : closeUpCamera
     public GameObject powerUps;
     public GameObject points;
     static public int ccDir = 0;
+    public InputAction closeUpToggleBtn;
+    public InputAction Retry;
+    public InputAction Exit;
+    //public InputAction ccRotateLeft;
+    //public InputAction ccRotateRight;
 
     void Start()
     {
@@ -49,14 +55,34 @@ public class gameController : closeUpCamera
         closeCam.SetActive(false);
         target = pacmanCenter.transform.TransformPoint(pacmanCenter.center);
     }
+
+    void Awake()
+    {
+	base.Awake();
+    	closeUpToggleBtn = InputSystem.actions.FindAction("closeUpToggle");
+	Retry = InputSystem.actions.FindAction("Retry");
+	Exit = InputSystem.actions.FindAction("Exit");
+//	ccRotateLeft = InputSystem.actions.FindAction("ccRotateLeft");
+//	ccRotateRight = InputSystem.actions.FindAction("ccRotateRight");
+    }
+
+    void OnEnable()
+    {
+    	InputSystem.actions.FindActionMap("Player").Enable();
+    }
+    void OnDisable()
+    {
+    	InputSystem.actions.FindActionMap("Player").Disable();
+    }
+
     void Update()
     {
         // close game:
-        if(Input.GetKeyDown(KeyCode.Escape)){
+        if(Input.GetKeyDown(KeyCode.Escape) || Exit.WasPerformedThisFrame()){
             Application.Quit();
         }
         // restart game:
-        if(Input.GetKeyDown(KeyCode.R)){
+        if(Input.GetKeyDown(KeyCode.R)|| Retry.WasPerformedThisFrame()){
             SceneManager.LoadScene(1);
         }
         // pause game:
@@ -66,18 +92,19 @@ public class gameController : closeUpCamera
             Time.timeScale = 0f;
         }
         // change camera:
-        if(Input.GetKeyDown(KeyCode.Tab) && !closeUp){
+        if((Input.GetKeyDown(KeyCode.Tab) && !closeUp) || (closeUpToggleBtn.WasPerformedThisFrame() && !closeUp)){
             closeCam.SetActive(true);
-	        normalCam.SetActive(false);
+	    normalCam.SetActive(false);
             closeUp = true;
-        } else if(Input.GetKeyDown(KeyCode.Tab) && closeUp){
+        } else if((Input.GetKeyDown(KeyCode.Tab) && closeUp) || (closeUpToggleBtn.WasPerformedThisFrame() && closeUp)){
             closeCam.SetActive(false);
 	        normalCam.SetActive(true);
             closeUp = false;
         }
         // rotate closeup cam
         if(closeUp){
-            if(Input.GetKeyDown(KeyCode.Q)){
+            if(Input.GetKeyDown(KeyCode.Q) || ccRotateLeft.WasPerformedThisFrame()){
+		    Debug.Log("Rotate angle Left");
                 closeCam.transform.eulerAngles -= new Vector3(0, 90f, 0);
                 // position is being changed in closeUpCamera
                 ccDir -= 1;
@@ -85,7 +112,8 @@ public class gameController : closeUpCamera
                     ccDir = 3;
                 }
             }
-            if(Input.GetKeyDown(KeyCode.E)){
+            if(Input.GetKeyDown(KeyCode.E) || ccRotateRight.WasPerformedThisFrame()){
+		    Debug.Log("Rotate angle Rogjw");
                 closeCam.transform.eulerAngles += new Vector3(0, 90f, 0);
                 // position is being changed in closeUpCamera
                 ccDir += 1;

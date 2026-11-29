@@ -33,10 +33,7 @@ public class BoardRotate : MonoBehaviour
     void Awake()
     {
     	RotateBoard = InputSystem.actions.FindAction("RotateBoard");
-	    stickInpt = RotateBoard.ReadValue<Vector2>();
-    }
-    void Update()
-    {
+	stickInpt = RotateBoard.ReadValue<Vector2>();
     }
     // keyboard input
     void FixedUpdate()
