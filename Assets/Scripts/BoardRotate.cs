@@ -45,25 +45,39 @@ public class BoardRotate : MonoBehaviour
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) || stickInpt != Vector2.zero){
             rotatingBoard = true;
 	    
+            float moveX = 0f;
+            float moveZ = 0f;
+
             // keyboard
-	        if (Input.GetKey(KeyCode.W)){
-                xAngle +=rotateAmnt;
-            }
-            if (Input.GetKey(KeyCode.S)){
-                xAngle -=rotateAmnt;
-            }
-            if (Input.GetKey(KeyCode.D)){
-                zAngle -=rotateAmnt;
-            }
-            if (Input.GetKey(KeyCode.A)){
-                zAngle +=rotateAmnt;
+            if (Input.GetKey(KeyCode.W)) moveX += rotateAmnt;
+            if (Input.GetKey(KeyCode.S)) moveX -= rotateAmnt;
+            if (Input.GetKey(KeyCode.D)) moveZ -= rotateAmnt;
+            if (Input.GetKey(KeyCode.A)) moveZ += rotateAmnt;
+
+            // gamepad
+            if(stickInpt != Vector2.zero){
+                moveZ -= rotateAmnt*stickInpt.x;
+                moveX += rotateAmnt*stickInpt.y;
             }
 
-            // gamepad logic
-            if(stickInpt != Vector2.zero){
-                zAngle -=rotateAmnt*stickInpt.x;
-                xAngle +=rotateAmnt*stickInpt.y;
+            // change rotation is closeUp came is active
+            if(gameController.closeUp == true){
+                if(gameController.ccDir == 1){
+                    float tempX = moveX;
+                    moveX = moveZ;
+                    moveZ = -tempX;
+                } else if(gameController.ccDir == 2){
+                    moveX = -moveX;
+                    moveZ = -moveZ;
+                } else if(gameController.ccDir == 3){
+                    float tempX = moveX;
+                    moveX = -moveZ;
+                    moveZ = tempX;
+                }
             }
+
+            xAngle += moveX;
+            zAngle += moveZ;
 
             // apply clamp
             xAngle = Mathf.Clamp(xAngle, -maxAngle, maxAngle);
