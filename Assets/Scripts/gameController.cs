@@ -28,7 +28,7 @@ public class gameController : closeUpCamera
     public GameObject normalCam;
     static public bool closeUp = false;
     public GameObject gameOverText;
-    public GameObject gameWinText;
+    public GameObject optionsWinText;
     public deathBehaviour deathScript;
     public Rigidbody pacmanRb;
     public GameObject powerUps;
@@ -131,7 +131,7 @@ public class gameController : closeUpCamera
             pacman.GetComponent<deathBehaviour>().active = false;
             winText.SetActive(true);
             tyText.SetActive(true);
-            gameWinText.SetActive(true);
+            optionsWinText.SetActive(true);
             Debug.Log("You won!");
             if(walls.position.y > -22){
                 mod += Time.deltaTime / 10;

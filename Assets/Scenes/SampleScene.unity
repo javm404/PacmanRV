@@ -124,6 +124,40 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1641370955039919637, guid: 0d94a4745050d9343a1d7b01c028b86d, type: 3}
   m_PrefabInstance: {fileID: 6069676667969570736}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &135665309
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 135665310}
+  m_Layer: 0
+  m_Name: GameWinText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &135665310
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135665309}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -108, y: -46, z: -13}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2815729040817927188}
+  - {fileID: 543450653333523771}
+  - {fileID: 1169578388}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &191877684
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,8 +223,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 191877684}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -457,8 +491,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 436632041}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -598,8 +632,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 577547895}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -739,8 +773,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 590909203}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -880,8 +914,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 772445822}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -1021,8 +1055,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 849213074}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -1162,8 +1196,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 870657980}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -1303,8 +1337,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 955182617}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -1699,7 +1733,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1109026319
 Transform:
   m_ObjectHideFlags: 0
@@ -1731,6 +1765,26 @@ MonoBehaviour:
   pacmanCenter: {fileID: 2174531993608042744}
   target: {x: 0, y: 0, z: 0}
   offset: {x: 0, y: 0, z: 0}
+  ccRotateLeft:
+    m_Name: Cc Rotate Left
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: d8ffe33d-0ac3-4478-9885-fc9bc3dda79f
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  ccRotateRight:
+    m_Name: Cc Rotate Right
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: d32cf85b-0ff9-4300-bb81-f7dd08bbb651
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1 &1111081216
 GameObject:
   m_ObjectHideFlags: 0
@@ -1831,8 +1885,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1144968098}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -1922,7 +1976,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1169578388
 Transform:
   m_ObjectHideFlags: 0
@@ -1932,7 +1986,7 @@ Transform:
   m_GameObject: {fileID: 1169578387}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: -85, y: 4503, z: -57}
+  m_LocalPosition: {x: 23, y: 8000, z: -63}
   m_LocalScale: {x: 40, y: 40, z: 40}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1955,7 +2009,7 @@ Transform:
   - {fileID: 772445823}
   - {fileID: 1934437803}
   - {fileID: 1144968099}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 135665310}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &1170374702 stripped
 GameObject:
@@ -2106,8 +2160,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1207054051}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -2280,8 +2334,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1289121387}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -2474,8 +2528,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1454573362}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -2679,8 +2733,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1502030061}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -2874,8 +2928,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1698077205}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -3351,8 +3405,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1800360948}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -3492,8 +3546,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1805013948}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -3686,8 +3740,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1907098393}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -3827,8 +3881,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1934437802}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -4095,8 +4149,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2107714989}
   serializedVersion: 5
-  m_Mass: 100
-  m_LinearDamping: 10
+  m_Mass: 1
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -6086,7 +6140,7 @@ Transform:
   m_GameObject: {fileID: 919132149395117953}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: -81.5, y: 2321, z: -14}
+  m_LocalPosition: {x: 26.5, y: 4000, z: -4}
   m_LocalScale: {x: 35.1, y: 35.1, z: 35.1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -6111,7 +6165,7 @@ Transform:
   - {fileID: 8928103144685907732}
   - {fileID: 8078686631750949590}
   - {fileID: 8421150749090825503}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 135665310}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!4 &561894638514107304
 Transform:
@@ -7019,7 +7073,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!135 &937499951561210985
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -14281,8 +14335,8 @@ Transform:
   m_GameObject: {fileID: 7450545010633404679}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: -108, y: -897.3, z: -10}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalPosition: {x: -23.5, y: -252, z: 0}
+  m_LocalScale: {x: 120.00001, y: 120.00001, z: 120.00001}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6389072490240463547}
@@ -14291,7 +14345,7 @@ Transform:
   - {fileID: 4019570933922281101}
   - {fileID: 176925522904760388}
   - {fileID: 8874327395954039163}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 135665310}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!135 &2821466673551102709
 SphereCollider:
@@ -24099,6 +24153,26 @@ MonoBehaviour:
   pacmanCenter: {fileID: 2174531993608042744}
   target: {x: 0, y: 0, z: 0}
   offset: {x: 0, y: 0, z: 0}
+  ccRotateLeft:
+    m_Name: Cc Rotate Left
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: c05cff3c-7e6d-4e5e-af75-712038a8d539
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  ccRotateRight:
+    m_Name: Cc Rotate Right
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 79db0aaf-a12f-4ecf-b095-a26cf747698d
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
   pacman: {fileID: 5588074278213045790}
   winText: {fileID: 7450545010633404679}
   tyText: {fileID: 919132149395117953}
@@ -24114,7 +24188,7 @@ MonoBehaviour:
   y: 0
   y2: 0
   y3: 0
-  delay: 4.5
+  delay: 8.29
   shine: 0
   closeCam: {fileID: 1109026316}
   normalCam: {fileID: 3956459219259123973}
@@ -24124,6 +24198,36 @@ MonoBehaviour:
   pacmanRb: {fileID: 831678151131510760}
   powerUps: {fileID: 5425719925904754419}
   points: {fileID: 5150687178104351463}
+  closeUpToggleBtn:
+    m_Name: Close Up Toggle Btn
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 3bd3ab27-a260-4d84-8dbb-af010aae5299
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  Retry:
+    m_Name: Retry
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 8ba31fe8-980b-42a6-b3c6-8fc2b8f727e4
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  Exit:
+    m_Name: Exit
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 4c830f61-cca0-4909-8fa7-95b408a915a5
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!4 &5295932325768283035
 Transform:
   m_ObjectHideFlags: 0
@@ -33097,7 +33201,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!136 &7455339942431536076
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -41752,6 +41856,4 @@ SceneRoots:
   - {fileID: 2309681253934582206}
   - {fileID: 1185549262}
   - {fileID: 1222869922}
-  - {fileID: 2815729040817927188}
-  - {fileID: 543450653333523771}
-  - {fileID: 1169578388}
+  - {fileID: 135665310}
