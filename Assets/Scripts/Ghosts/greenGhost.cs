@@ -97,15 +97,11 @@ public class greenGhost : GhostBase
     void Start()
     {
 	    int i = 7;
-            node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
+        node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
 	    tackleCount = tackleDelay; 
     }
     void Update()
     {
-        Debug.Log("State: "+state);
-        if(target){
-            Debug.Log(currentNode.name + " -> " + target.name);
-        }
         // DEFINE MISSION LOGIC
         if(deathBehaviour.respawning && !tagged && deathBehaviour.deadOnStart == true)
         {
@@ -162,7 +158,7 @@ public class greenGhost : GhostBase
 		airbone = false;
         rb.linearDamping = 2f;
 	} else {
-        Debug.Log("airbone!");
+        //Debug.Log("airbone!");
 		airbone = true;
         rb.linearDamping = 0f; // reduce "atrito"
 	}
@@ -231,17 +227,17 @@ public class greenGhost : GhostBase
             Vector3 trgtPosXZ = targetNode.transform.position; trgtPosXZ.y = 0;
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
-                Debug.Log("target node is behind a wall");	
+                //Debug.Log("target node is behind a wall");	
                 rb.AddForce(Vector3.up * 60, ForceMode.Force); // move ghost
             } 
             else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 45.0f){
-                    Debug.Log("target node is far away");	
+                //Debug.Log("target node is far away");	
                 rb.AddForce(Vector3.up * 60, ForceMode.Force); // move ghost
             }
 	    }
         // Fallback for if currentNode is behind a wall
         if(state == ghostState.moving && Physics.Linecast(transform.position, currentNode.transform.position, wallLayer)){
-            Debug.Log("current node is behind a wall, changing reference");	
+//Debug.Log("current node is behind a wall, changing reference");	
             state = ghostState.deciding;
         } 
 

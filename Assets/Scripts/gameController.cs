@@ -16,17 +16,27 @@ public class gameController : MonoBehaviour
     public float trans;
     public float mod;
     public float mod2;
+    public float mod3;
     public float y;
     public float y2;
+    public float y3;
     public float delay = 1.0f;
     public bool shine = false;
     public static bool win = false;
     public GameObject closeCam;
     public bool closeUp = false;
+    public GameObject gameOverText;
+    public GameObject gameWinText;
+    public deathBehaviour deathScript;
+    public Rigidbody pacmanRb;
+    public GameObject powerUps;
+    public GameObject points;
+
     void Start()
     {
         y = walls.position.y;
         mod = 0.0f;
+        
         rend = floor;
         blend = new Material(floorNormal.shader);
         blend.EnableKeyword("_EMISSION");
@@ -62,12 +72,14 @@ public class gameController : MonoBehaviour
     }
     void FixedUpdate()
     {
+        // check win
         if(pointCount.noMorePoints){
             win = true;
             pacman.GetComponent<deathBehaviour>().active = false;
             winText.SetActive(true);
             tyText.SetActive(true);
-            Debug.Log("Game over!");
+            gameWinText.SetActive(true);
+            Debug.Log("You won!");
             if(walls.position.y > -22){
                 mod += Time.deltaTime / 10;
                 y = y - mod;
@@ -83,7 +95,9 @@ public class gameController : MonoBehaviour
                 blend.Lerp(floorNormal, floorWin, trans);
                 rend.material = blend; // apply the fade
             }
-            if(ghosts.position.y < 18000){
+
+            // send ghosts out of game
+            if(ghosts.position.y < 1800){
                 mod2 += Time.deltaTime;
                 y2 = y2 + mod2;
                 // change ghosts
@@ -93,6 +107,44 @@ public class gameController : MonoBehaviour
             } else {
                 foreach( Transform g in ghosts.GetComponentsInChildren<Transform>()) {
                     g.gameObject.SetActive(false);
+                }
+            }
+        }
+        // check loss
+        if(deathScript.gameOver == true){
+            Debug.Log("Game over!");
+            // send pacman out of game
+            if(pacman.transform.position.y < 1800){
+                mod3 += Time.deltaTime;
+                y3 = y3 + mod3;
+                Vector3 position = pacman.transform.position;
+                position.y = y3;
+                pacman.transform.position = position;
+            } else {
+                pacman.SetActive(false);
+            }
+            // trigger text if pacman is enough up above
+            if(pacman.transform.position.y > 100f){
+                gameOverText.SetActive(true);
+            }
+            // add physics to powerups
+            foreach(Transform child in powerUps.GetComponentsInChildren<Transform>()){
+                Collider col = child.GetComponent<Collider>();
+                if(col != null){
+                    col.isTrigger = false;
+                }
+            }
+            if(powerUps.GetComponent<Rigidbody>() == null){
+                powerUps.gameObject.AddComponent<Rigidbody>();
+            }
+            // add physics to points
+            foreach(Transform child in points.GetComponentsInChildren<Transform>()){
+                Collider col = child.GetComponent<Collider>();
+                if(col != null){
+                    col.isTrigger = false;
+                }
+                if(child.GetComponent<Rigidbody>() == null){
+                    child.gameObject.AddComponent<Rigidbody>();
                 }
             }
         }

@@ -16,6 +16,7 @@ public class deathBehaviour : MonoBehaviour
     static public bool deadOnStart = true;
     public GameObject boardBounds;
     public scoreCount scoreCount; // to fetch scoreCount UpdateScoreCounter() method
+    public bool gameOver = false;
     void Start()
     {
         UpdateLifeCounter();
@@ -56,12 +57,12 @@ public class deathBehaviour : MonoBehaviour
                 if(!powerUp.poweredUP && active)
                 {
                     if(lives <=0){
-                        Debug.Log("Game over!");
+                        gameOver = true;
                         // reset score
                         scoreCount.score = 0;
                         scoreCount.UpdateScoreCounter();
                         // restart scene
-                        SceneManager.LoadScene(1);
+                        //SceneManager.LoadScene(1);
                     } else {
                         //remove life counter
                         lives -= 1;
