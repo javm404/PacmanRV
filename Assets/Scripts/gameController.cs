@@ -127,7 +127,7 @@ public class gameController : MonoBehaviour
                 pacman.SetActive(false);
             }
             // trigger text if pacman is enough up above
-            if(pacman.transform.position.y > 100f){
+            if(pacman.transform.position.y > 50f){
                 gameOverText.SetActive(true);
             }
             // add physics to powerups

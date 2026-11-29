@@ -15,6 +15,8 @@ public class powerUp : MonoBehaviour
     public Material sickGhostMaterial;
     public scoreCount scoreCount; // to fetch scoreCount UpdateScoreCounter() method
     public int multiplier = 2;
+    public bool shining = false;
+    private float blinkDelay = 0.5f;
 
     void Start()
     {
@@ -28,19 +30,6 @@ public class powerUp : MonoBehaviour
             pastMaterial[index] = bodyPart.material; // add masterial to slot
             index++;
         }
-        // for ghosts
-        //ghosts = GameObject.FindGameObjectsWithTag("Ghost"); // fetch every ghost in game (once)
-       // Debug.Log("Total ghosts found: " + ghosts.Length);
-      //  foreach(GameObject ghost in ghosts){
-       //     Debug.Log("Picked up ghost: "+ghost.name);
-       // }
-      //  ghostsPastMaterial = new Material[ghosts.Length];
-        //int i = 0;
-       /// foreach(GameObject ghost in ghosts){
-       //     ghostsPastMaterial[i] = ghost.GetComponentInChildren<Renderer>().material;
-        //    i++;
-        //}
-
     }
 
     void OnTriggerEnter(Collider collision)
@@ -50,34 +39,30 @@ public class powerUp : MonoBehaviour
             Debug.Log("pacman hit power up!");
             poweredUP = true;
             powerUpAura.enabled = true;
-           // foreach(GameObject ghost in ghosts){
-                //ghost.GetComponentInChildren<Renderer>().material = sickGhostMaterial;
-          //      Debug.Log(ghost.name+" is sick!");
-           // }
+            shining = true;
+            skinUpdate();
         } else if(collision.gameObject.CompareTag("Ghost") && poweredUP){
             // tag ghost as killed
-            /*
-            if(collision.gameObject.GetComponent<Ghost>()){
-                if(!collision.gameObject.GetComponent<Ghost>().tagged){
-                    // multiply score
-                    scoreCount.score *= multiplier;
-                    scoreCount.UpdateScoreCounter();
-                    multiplier += 1;
-                }
-                collision.gameObject.GetComponent<Ghost>().tagged = true;
-            }
-                
-            if(collision.gameObject.GetComponent<pinkGhost>()){
-                if(!collision.gameObject.GetComponent<pinkGhost>().tagged){
-                    // multiply score
-                            scoreCount.score *= multiplier;
-                            scoreCount.UpdateScoreCounter();
-                            multiplier += 1;
-                }
-                collision.gameObject.GetComponent<pinkGhost>().tagged = true;
-            }
-            */
             collision.gameObject.GetComponent<GhostBase>().tagged = true;
+        }
+    }
+    void skinUpdate()
+    {
+        // change pacman skin
+        if(shining){
+            // loop through body parts and apply shine textures
+            foreach(Renderer bodyPart in pacmanBody){
+                bodyPart.material = powerUpMaterial;
+            }
+            powerUpAura.enabled = true;
+        } else if(!shining){
+            // loop through body parts and apply past textures
+            int i = 0;
+            foreach(Renderer bodyPart in pacmanBody){
+                bodyPart.material = pastMaterial[i];
+                i++;
+            }
+            powerUpAura.enabled = false;
         }
     }
     void FixedUpdate()
@@ -86,8 +71,18 @@ public class powerUp : MonoBehaviour
             timer -= Time.deltaTime;
             GetComponent<deathBehaviour>().enabled = false;
             // loop through body parts
-            foreach(Renderer bodyPart in pacmanBody){
-                bodyPart.material = powerUpMaterial;
+
+            // add blink effect when timer ending
+            if(timer < 1.5f && blinkDelay < 0.0f){
+                if(shining){
+                    shining = false;
+                } else {
+                    shining = true;
+                }
+                skinUpdate();
+                blinkDelay = 0.1f;
+            } else {
+                blinkDelay -= Time.deltaTime;
             }
         } else if(timer != time){
             poweredUP = false;
@@ -95,12 +90,8 @@ public class powerUp : MonoBehaviour
             timer = time;
             multiplier = 2;
             GetComponent<deathBehaviour>().enabled = true;
-            // loop through body parts and apply past textures
-            int i = 0;
-            foreach(Renderer bodyPart in pacmanBody){
-                bodyPart.material = pastMaterial[i];
-                i++;
-            }
+            shining = false;
+            skinUpdate();
         }
     }
 }
