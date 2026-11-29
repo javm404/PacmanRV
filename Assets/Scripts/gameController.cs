@@ -21,6 +21,8 @@ public class gameController : MonoBehaviour
     public float delay = 1.0f;
     public bool shine = false;
     public static bool win = false;
+    public GameObject closeCam;
+    public bool closeUp = false;
     void Start()
     {
         y = walls.position.y;
@@ -31,6 +33,7 @@ public class gameController : MonoBehaviour
         trans = 0f;
         winText.SetActive(false);
         tyText.SetActive(false);
+        closeCam.SetActive(false);
     }
     void Update()
     {
@@ -47,6 +50,14 @@ public class gameController : MonoBehaviour
             Time.timeScale = 1f;
         } else if(Input.GetKeyDown(KeyCode.Space) && Time.timeScale == 1f){
             Time.timeScale = 0f;
+        }
+        // change camera:
+        if(Input.GetKeyDown(KeyCode.Tab) && !closeUp){
+            closeCam.SetActive(true);
+            closeUp = true;
+        } else if(Input.GetKeyDown(KeyCode.Tab) && closeUp){
+            closeCam.SetActive(false);
+            closeUp = false;
         }
     }
     void FixedUpdate()
