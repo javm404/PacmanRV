@@ -24,6 +24,7 @@ public class gameController : MonoBehaviour
     public bool shine = false;
     public static bool win = false;
     public GameObject closeCam;
+    public GameObject normalCam;
     public bool closeUp = false;
     public GameObject gameOverText;
     public GameObject gameWinText;
@@ -64,9 +65,11 @@ public class gameController : MonoBehaviour
         // change camera:
         if(Input.GetKeyDown(KeyCode.Tab) && !closeUp){
             closeCam.SetActive(true);
+	    normalCam.SetActive(false);
             closeUp = true;
         } else if(Input.GetKeyDown(KeyCode.Tab) && closeUp){
             closeCam.SetActive(false);
+	    normalCam.SetActive(true);
             closeUp = false;
         }
     }
