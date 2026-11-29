@@ -17,6 +17,8 @@ public class NodesManager : MonoBehaviour
 		if(children == null){
 			children = GetComponentsInChildren<Transform>();
 		}
+		/*
+		// DISPLAY NODES
 		Gizmos.color = Color.orange;
 		foreach(Transform t in children){
 			if(i == 0){
@@ -28,5 +30,6 @@ public class NodesManager : MonoBehaviour
 			}
 			i+=1;
 		}
+		*/
 	}
 }

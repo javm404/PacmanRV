@@ -29,6 +29,7 @@ public class greenGhost : GhostBase
     public bool outOfSpawn = false;
     public Node currentNode;
     public Node targetNode;
+    Node target;
     float closestDistance = Mathf.Infinity;
     Node node;
     public LayerMask wallLayer;
@@ -49,9 +50,10 @@ public class greenGhost : GhostBase
         HashSet<Node> popped = new HashSet<Node>(); // create a HashSet LIST called popped
         Dictionary<Node, Node> cameFrom = new Dictionary<Node, Node>(); // create a Dictionary LIST called cameFrom
         if(current == target){
-            return null; // no movement needed, ghost is at target node
+            return target;
+            //return null; // no movement needed, ghost is at target node
         }
-	toVisit.Enqueue(current);
+	    toVisit.Enqueue(current);
         popped.Add(current); // saw all the neighbours, crrnt node has been visited.
         while (toVisit.Count > 0)
         {
@@ -100,7 +102,10 @@ public class greenGhost : GhostBase
     }
     void Update()
     {
-        //Debug.Log("State: "+state);
+        Debug.Log("State: "+state);
+        if(target){
+            Debug.Log(currentNode.name + " -> " + target.name);
+        }
         // DEFINE MISSION LOGIC
         if(deathBehaviour.respawning && !tagged && deathBehaviour.deadOnStart == true)
         {
@@ -129,8 +134,9 @@ public class greenGhost : GhostBase
         // DECIDING MODE
         if(state == ghostState.deciding) // go through next step logic
         {
-            Node target = findNearestNode(mission); // get closest node to mission(current Target position)
+            target = findNearestNode(mission); // get closest node to mission(current Target position)
             //Debug.Log(findNearestNode(mission).name);
+            currentNode = findNearestNode(transform.position);
             targetNode = chooseNextNode(currentNode, target); // choose next node to go towards
             state = ghostState.moving;
         }
@@ -152,10 +158,13 @@ public class greenGhost : GhostBase
             false
         );
 	// check if airbone
-	if(transform.position.y > 30.0f){
+	if(transform.position.y < 30.0f){
 		airbone = false;
+        rb.linearDamping = 2f;
 	} else {
+        Debug.Log("airbone!");
 		airbone = true;
+        rb.linearDamping = 0f; // reduce "atrito"
 	}
     }
 
@@ -222,17 +231,17 @@ public class greenGhost : GhostBase
             Vector3 trgtPosXZ = targetNode.transform.position; trgtPosXZ.y = 0;
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
-                //Debug.Log("target node is behind a wall");	
+                Debug.Log("target node is behind a wall");	
                 rb.AddForce(Vector3.up * 60, ForceMode.Force); // move ghost
             } 
             else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 45.0f){
+                    Debug.Log("target node is far away");	
                 rb.AddForce(Vector3.up * 60, ForceMode.Force); // move ghost
             }
 	    }
         // Fallback for if currentNode is behind a wall
         if(state == ghostState.moving && Physics.Linecast(transform.position, currentNode.transform.position, wallLayer)){
             Debug.Log("current node is behind a wall, changing reference");	
-            currentNode = findNearestNode(transform.position);
             state = ghostState.deciding;
         } 
 
