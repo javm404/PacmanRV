@@ -21,6 +21,10 @@ public class redGhost : GhostBase
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
     public Material redQuirkMaterial;
+    // transition while reviving
+    Renderer ghostRend;
+    public Material blend;
+    public float transition;
     // REMOVED: public enum ghostState { deciding, moving, attacking, tackling } (now in GhostBase)
     public float tackleDelay = 2.5f;
     public float tackleCount;
@@ -88,9 +92,12 @@ public class redGhost : GhostBase
     }
     void Start()
     {
-	    int i = 7;
+	int i = 7;
         node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
-	    tackleCount = tackleDelay; 
+	tackleCount = tackleDelay; 
+	// transition
+	ghostRend = GetComponentInChildren<Renderer>();
+	blend = new Material(normalMaterial.shader);
     }
     void Update()
     {
@@ -196,7 +203,16 @@ public class redGhost : GhostBase
         } else {
             GetComponentInChildren<Renderer>().material = normalMaterial;
         }
-
+	
+	//ghost revive texture fade
+	if(tagged && countdown){
+		transition += Time.deltaTime / 10;
+		blend.Lerp(deadGhostMaterial, normalMaterial, transition);
+		ghostRend.material = blend;
+	} else {
+		transition = 0f;
+	}
+	
         // respawn logic 
         if(countdown && tagged && timeLeft > 0.0f){
             timeLeft -= Time.deltaTime;

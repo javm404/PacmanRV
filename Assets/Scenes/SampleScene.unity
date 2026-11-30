@@ -4681,6 +4681,8 @@ MonoBehaviour:
   deadGhostMaterial: {fileID: 2100000, guid: 3fc8438fbef5ede48b80efaec2e5d916, type: 2}
   sickGhostMaterial: {fileID: 2100000, guid: af6d56476c887e34e92f769450c43f4a, type: 2}
   redQuirkMaterial: {fileID: 2100000, guid: dc3d50d218a8fd546ab6b6c1ba1bab09, type: 2}
+  blend: {fileID: 0}
+  transition: 0
   tackleDelay: 2.5
   tackleCount: 0
   airbone: 0
@@ -8108,6 +8110,8 @@ MonoBehaviour:
   deadGhostMaterial: {fileID: 2100000, guid: 3fc8438fbef5ede48b80efaec2e5d916, type: 2}
   sickGhostMaterial: {fileID: 2100000, guid: af6d56476c887e34e92f769450c43f4a, type: 2}
   greenQuirkMaterial: {fileID: 2100000, guid: 9f763461547861f4aa760f1ace352aeb, type: 2}
+  blend: {fileID: 0}
+  transition: 0
   tackleDelay: 2.5
   tackleCount: 0
   airbone: 0
@@ -9543,7 +9547,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &1617929138803367495
 GameObject:
   m_ObjectHideFlags: 0
@@ -18456,6 +18460,8 @@ MonoBehaviour:
   normalMaterial: {fileID: 2100000, guid: 963843f9e3d7bba4ab3dadc93b261f82, type: 2}
   deadGhostMaterial: {fileID: 2100000, guid: 3fc8438fbef5ede48b80efaec2e5d916, type: 2}
   sickGhostMaterial: {fileID: 2100000, guid: af6d56476c887e34e92f769450c43f4a, type: 2}
+  blend: {fileID: 0}
+  transition: 0
   tackleDelay: 3.5
   tackleCount: 4
   airbone: 0
@@ -18851,6 +18857,8 @@ MonoBehaviour:
   deadGhostMaterial: {fileID: 2100000, guid: 3fc8438fbef5ede48b80efaec2e5d916, type: 2}
   sickGhostMaterial: {fileID: 2100000, guid: af6d56476c887e34e92f769450c43f4a, type: 2}
   orangeQuirkMaterial: {fileID: 2100000, guid: cd927635cb3bed64d84e49a5ec477499, type: 2}
+  blend: {fileID: 0}
+  transition: 0
   airbone: 0
   rise: 0
   outOfSpawn: 0

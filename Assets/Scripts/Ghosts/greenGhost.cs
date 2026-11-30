@@ -21,6 +21,10 @@ public class greenGhost : GhostBase
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
     public Material greenQuirkMaterial;
+    // transition while reviving
+    Renderer ghostRend;
+    public Material blend;
+    public float transition;
     // REMOVED: public enum ghostState { deciding, moving, attacking, tackling } (now in GhostBase)
     public float tackleDelay = 2.5f;
     public float tackleCount;
@@ -97,9 +101,13 @@ public class greenGhost : GhostBase
     }
     void Start()
     {
-	    int i = 7;
+	int i = 7;
         node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
-	    tackleCount = tackleDelay; 
+	tackleCount = tackleDelay; 
+	// transition
+	ghostRend = GetComponentInChildren<Renderer>();
+	blend = new Material(normalMaterial.shader);
+
     }
     void Update()
     {
@@ -161,8 +169,10 @@ public class greenGhost : GhostBase
 	} else {
         //Debug.Log("airbone!");
 		airbone = true;
-        rb.linearDamping = 0f; // reduce "atrito"
-        GetComponentInChildren<Renderer>().material = greenQuirkMaterial; //change texture when thinkin in green logic
+        	rb.linearDamping = 0f; // reduce "atrito"
+        	if(!tagged){
+			GetComponentInChildren<Renderer>().material = greenQuirkMaterial; //change texture when thinkin in green logic
+		}
 	}
     }
 
@@ -209,6 +219,17 @@ public class greenGhost : GhostBase
         } else {
             GetComponentInChildren<Renderer>().material = normalMaterial;
         }
+	
+
+	//ghost revive texture fade
+	if(tagged && countdown){
+		transition += Time.deltaTime / 10;
+		blend.Lerp(deadGhostMaterial, normalMaterial, transition);
+		ghostRend.material = blend;
+	} else {
+		transition = 0f;
+	}
+	
 
         // respawn logic 
         if(countdown && tagged && timeLeft > 0.0f){

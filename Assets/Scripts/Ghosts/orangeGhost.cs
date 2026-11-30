@@ -21,6 +21,11 @@ public class orangeGhost : GhostBase
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
     public Material orangeQuirkMaterial;
+   // transition while reviving
+    Renderer ghostRend;
+    public Material blend;
+    public float transition;
+
     // REMOVED: public enum ghostState { deciding, moving, attacking, tackling } (now in GhostBase)
     public bool airbone;
     // REMOVED: public ghostState state; (now in GhostBase)
@@ -97,8 +102,12 @@ public class orangeGhost : GhostBase
 
     void Start()
     {
-	    int i = 7;
+	int i = 7;
         node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
+	// transition
+	ghostRend = GetComponentInChildren<Renderer>();
+	blend = new Material(normalMaterial.shader);
+
     }
 
     void Update()
@@ -211,6 +220,15 @@ public class orangeGhost : GhostBase
         } else {
                 GetComponentInChildren<Renderer>().material = normalMaterial;
         }
+
+	//ghost revive texture fade
+	if(tagged && countdown){
+		transition += Time.deltaTime / 10;
+		blend.Lerp(deadGhostMaterial, normalMaterial, transition);
+		ghostRend.material = blend;
+	} else {
+		transition = 0f;
+	}
 
         // respawn logic 
         if(countdown && tagged && timeLeft > 0.0f){

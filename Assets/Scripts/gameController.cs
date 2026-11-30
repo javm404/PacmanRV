@@ -146,7 +146,7 @@ public class gameController : closeUpCamera
                 delay -= Time.deltaTime;
             } else if(trans < 1){
                 trans += Time.deltaTime / 5;
-                blend.Lerp(floorNormal, floorWin, trans);
+                blend.Lerp(floorNormal, floorWin, trans); // fade to win a lil more
                 rend.material = blend; // apply the fade
             }
 
