@@ -98,7 +98,16 @@ public class redGhost : GhostBase
 	// transition
 	ghostRend = GetComponentInChildren<Renderer>();
 	blend = new Material(normalMaterial.shader);
+	// claude: for making opacity work too
+	blend.SetFloat("_Surface", 1); // 1 = Transparent
+	blend.SetFloat("_Blend", 0);   // 0 = Alpha
+	blend.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+	blend.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+	blend.SetInt("_ZWrite", 0);
+	blend.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+	blend.renderQueue = 3000;	
     }
+
     void Update()
     {
         // DEFINE MISSION LOGIC
