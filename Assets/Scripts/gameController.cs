@@ -52,6 +52,7 @@ public class gameController : closeUpCamera
         trans = 0f;
         winText.SetActive(false);
         tyText.SetActive(false);
+	optionsWinText.SetActive(false);
         closeCam.SetActive(false);
         target = pacmanCenter.transform.TransformPoint(pacmanCenter.center);
     }
