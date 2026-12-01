@@ -93,7 +93,7 @@ public class pinkGhost : GhostBase
     {
 	int i = 7;
         node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
-	tackleCount = tackleDelay; 
+	    tackleCount = tackleDelay; 
         timeLeft = reviveTime;
 	// transition
 	ghostRend = GetComponentInChildren<Renderer>();
@@ -240,11 +240,12 @@ public class pinkGhost : GhostBase
         }
 
         // Individuality
-
         if(airbone == true && !tagged && gameController.win == false && deathBehaviour.respawning == false){
             rb.AddForce(Vector3.down * gravityStrength * -20f, ForceMode.Acceleration);
             state = ghostState.tackling;
         }
+        Debug.Log(state);
+
         if(state == ghostState.tackling && airbone == true && Vector3.Distance(transform.position, PacmanMove.centerAxis) > 20f && gameController.win == false && deathBehaviour.respawning == false && !tagged){
             if(tackleCount > 0){
                 direction = Vector3.zero;
