@@ -1749,6 +1749,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2398246224943178463, guid: dd501cfa4e799ab40a7c92637f87f384, type: 3}
   m_PrefabInstance: {fileID: 155648492}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &158151843 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -3124854307799241782, guid: 2f15ea92d9d660d4eb6304a46ca0e1a9, type: 3}
+  m_PrefabInstance: {fileID: 1764153024}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &161622525
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37234,6 +37239,7 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
+  headRend: {fileID: 158151843}
 --- !u!33 &5299073401713036520
 MeshFilter:
   m_ObjectHideFlags: 0
