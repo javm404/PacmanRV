@@ -14052,7 +14052,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 1731
+  far clip plane: 2113
   field of view: 13.7
   orthographic: 0
   orthographic size: 5
@@ -27791,7 +27791,7 @@ MonoBehaviour:
   spawn: {fileID: 2428148254348144461}
   mission: {x: 0, y: 0, z: 0}
   rb: {fileID: 5186879104359854307}
-  speed: 650
+  speed: 660
   gravityStrength: 130
   maxSpeed: 500
   reviveTime: 10
@@ -34074,6 +34074,7 @@ MonoBehaviour:
   reachedPoint: 0
   personalCorner: {fileID: 253719241737173874}
   tackleMaterial: {fileID: 2100000, guid: 180000aed584e96409f3e9dee5dfec7d, type: 2}
+  clockTime: 8
 --- !u!4 &3844493080822210302
 Transform:
   m_ObjectHideFlags: 0

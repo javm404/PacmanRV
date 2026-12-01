@@ -42,6 +42,11 @@ public class pinkGhost : GhostBase
     public bool reachedPoint;
     public Transform personalCorner;
     public Material tackleMaterial;
+
+    // clock
+    public float clockTime = 8.0f;
+    private float clockTimer;
+    private float speedModifier;
     // Define the ghost's next step with Breadth First Search
     Node chooseNextNode(Node current, Node target) // returns next viable node towards target
     {
@@ -109,7 +114,7 @@ public class pinkGhost : GhostBase
         {
             originalMaterial[r] = r.material;
         }
-
+        speedModifier = speed;
     }
     void Update()
     {
@@ -284,6 +289,25 @@ public class pinkGhost : GhostBase
         }
         Debug.Log(state);
 
+        // clock timer quirk
+        if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 23f && !deathBehaviour.respawning && !tagged)
+        {
+            Debug.Log("Close to pacman, slowdown");
+            clockTimer = clockTime;
+            speedModifier = 100;
+        } else if(clockTimer > 0) {
+            Debug.Log("Away from pacman, counting down...");
+            // countdown
+            clockTimer -= Time.deltaTime;
+            speedModifier = 200;
+        } else {
+            Debug.Log("SPEEDYYYY");
+            // chase pacman VERY fast
+            speedModifier = 800;
+        }
+
+        speed = speedModifier;
+        
         if(state == ghostState.tackling && airbone == true && Vector3.Distance(transform.position, PacmanMove.centerAxis) > 20f && gameController.win == false && deathBehaviour.respawning == false && !tagged){
             if(tackleCount > 0){
                 direction = Vector3.zero;
