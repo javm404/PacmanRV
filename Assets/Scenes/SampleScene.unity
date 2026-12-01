@@ -4031,7 +4031,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.25938946, g: 0.5570797, b: 0.6320754, a: 1}
-  m_Intensity: 9999991
+  m_Intensity: 9991846
   m_Range: 1503
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -4073,8 +4073,8 @@ Light:
   m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 1500
+  m_BounceIntensity: 0
+  m_ColorTemperature: 2929
   m_UseColorTemperature: 1
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
@@ -4094,7 +4094,7 @@ Transform:
   m_GameObject: {fileID: 410087039}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 755, y: 7, z: 0.95}
+  m_LocalPosition: {x: 755, y: 586, z: 0.95}
   m_LocalScale: {x: 1, y: 11.98, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
