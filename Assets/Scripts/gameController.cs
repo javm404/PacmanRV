@@ -39,7 +39,8 @@ public class gameController : closeUpCamera
     public InputAction Exit;
     //public InputAction ccRotateLeft;
     //public InputAction ccRotateRight;
-
+    public Renderer headRend;
+    Material[] hMats;
     void Start()
     {
         y = walls.position.y;
@@ -55,6 +56,7 @@ public class gameController : closeUpCamera
 	optionsWinText.SetActive(false);
         closeCam.SetActive(false);
         target = pacmanCenter.transform.TransformPoint(pacmanCenter.center);
+	hMats = headRend.materials;
     }
 
     void Awake()
@@ -147,7 +149,11 @@ public class gameController : closeUpCamera
             } else if(trans < 1){
                 trans += Time.deltaTime / 5;
                 blend.Lerp(floorNormal, floorWin, trans); // fade to win a lil more
-                rend.material = blend; // apply the fade
+                rend.material = blend; // apply the fadeh
+		// do the same for the head
+		hMats[1] = blend;
+    		headRend.materials = hMats;
+
             }
 
             // send ghosts out of game
