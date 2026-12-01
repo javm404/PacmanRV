@@ -3,7 +3,12 @@ guid: 2fc164d862b2c6646937f9c2d5453477
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Muchkin2
+    second: {fileID: 2100000, guid: b4245c0825dd8664e899f2cf77ffe8f2, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

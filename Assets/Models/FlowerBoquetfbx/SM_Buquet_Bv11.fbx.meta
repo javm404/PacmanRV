@@ -3,7 +3,107 @@ guid: cffcddb65a92d9543a5e15c0e8ba9a9c
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Leaves1
+    second: {fileID: 2100000, guid: 9170be531933fde42ac90dd651d5b5b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Leaves6
+    second: {fileID: 2100000, guid: b575fdbff9ca93e42861800ce1e5dfac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals1
+    second: {fileID: 2100000, guid: 25ac4348e69acd340a2cd9ed57bb2542, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals10
+    second: {fileID: 2100000, guid: 0d00586f0acf79d49a1339d6c0c82646, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals11
+    second: {fileID: 2100000, guid: df4fcf066f19ac241b1fd6a8c27e9291, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals12
+    second: {fileID: 2100000, guid: a3e7585a5e5499a4ba6e2220a5c90369, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals14
+    second: {fileID: 2100000, guid: e4ecb257991cce6468611554c72eca37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals2
+    second: {fileID: 2100000, guid: 4267aa51b3263dc46a6389696a776ce7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals3
+    second: {fileID: 2100000, guid: 7ee7cf23d0bfdbc43986598d2285a9ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals4
+    second: {fileID: 2100000, guid: 8b8f21cb73bda0a4bb02a3145f6e9d5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals5
+    second: {fileID: 2100000, guid: e2fb8846465f3f4448b6497d08ebefdc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals6
+    second: {fileID: 2100000, guid: 79b03377d0547b846b66bc074620f2ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals7
+    second: {fileID: 2100000, guid: 7ba9a69d82e0b9041bd4119349ed7c62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals8
+    second: {fileID: 2100000, guid: 03aead20f57a14945bf2da272f56eeb8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Petals9
+    second: {fileID: 2100000, guid: 6af4fdf94ad91094a971d190222bc610, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ribbons1
+    second: {fileID: 2100000, guid: 76ae35a9f53120542bacb1bc21345492, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SmallPlants1
+    second: {fileID: 2100000, guid: 755bdcd6583a32e42a1f43c9917955ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SmallPlants2
+    second: {fileID: 2100000, guid: b501d58714b2e7846ad09a1f310a8ca3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SmallPlants3
+    second: {fileID: 2100000, guid: 46b498def47e91a4aa79c078f52f0744, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stems
+    second: {fileID: 2100000, guid: 665b5181fb36fc041becef4abb4d4fc3, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

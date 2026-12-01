@@ -6604,9 +6604,9 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 0
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 2000000
-  m_Range: 965.4556
+  m_Color: {r: 1, g: 0.91175455, b: 0.8160377, a: 1}
+  m_Intensity: 2500000
+  m_Range: 801.3
   m_SpotAngle: 30
   m_InnerSpotAngle: 0
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -6667,13 +6667,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 633389703}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.103901714, y: -0.85600096, z: 0.18935823, w: 0.46969163}
-  m_LocalPosition: {x: 441, y: 264, z: 253}
+  m_LocalRotation: {x: 0.17253217, y: -0.8246082, z: 0.30704218, w: 0.44269526}
+  m_LocalPosition: {x: 390, y: 394, z: 221}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 24.947, y: -122.492, z: 0}
+  m_LocalEulerAnglesHint: {x: 41.234, y: -123.905, z: -0.967}
 --- !u!1001 &650550222
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7537,97 +7537,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2f15ea92d9d660d4eb6304a46ca0e1a9, type: 3}
   m_PrefabInstance: {fileID: 1764153024}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &728368559
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 728368560}
-  - component: {fileID: 728368562}
-  - component: {fileID: 728368561}
-  m_Layer: 0
-  m_Name: Sphere (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &728368560
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728368559}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.146, z: 0}
-  m_LocalScale: {x: 1.21, y: 1.21, z: 1.21}
-  m_ConstrainProportionsScale: 1
-  m_Children:
-  - {fileID: 896930264}
-  m_Father: {fileID: 1921153347}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &728368561
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728368559}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 2184898d333e0644bbbb3a283d07bdcc, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &728368562
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728368559}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &729666740
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9745,7 +9654,7 @@ GameObject:
   - component: {fileID: 896930266}
   - component: {fileID: 896930265}
   m_Layer: 0
-  m_Name: Particle System
+  m_Name: Trail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9759,12 +9668,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 896930263}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7563491, y: 0.000000029802322, z: 0.000000029802322, w: 0.6541683}
-  m_LocalPosition: {x: 0, y: 0.037, z: -0.003}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.7563491, y: 0.000000059604645, z: 0.000000029802322, w: 0.65416825}
+  m_LocalPosition: {x: 0, y: -0.101230025, z: -0.0036297305}
+  m_LocalScale: {x: 1.21, y: 1.2100003, z: 1.2100003}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 728368560}
+  m_Father: {fileID: 1921153347}
   m_LocalEulerAnglesHint: {x: -98.287, y: 0, z: 0}
 --- !u!199 &896930265
 ParticleSystemRenderer:
@@ -9855,8 +9764,8 @@ ParticleSystem:
   m_GameObject: {fileID: 896930263}
   serializedVersion: 8
   lengthInSec: 6
-  simulationSpeed: 0.5
-  stopAction: 0
+  simulationSpeed: 1
+  stopAction: 2
   cullingMode: 0
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
@@ -9869,11 +9778,29 @@ ParticleSystem:
   startDelay:
     serializedVersion: 3
     minMaxState: 0
-    scalar: 0.1
+    scalar: 0
     minScalar: 0
     maxCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -9893,7 +9820,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 0.3
+      scalar: 0.85
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -9910,7 +9837,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 5
+      scalar: 2
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -9926,9 +9853,9 @@ ParticleSystem:
         m_RotationOrder: 4
     startColor:
       serializedVersion: 2
-      minMaxState: 0
-      minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0, g: 0, b: 0, a: 1}
+      minMaxState: 2
+      minColor: {r: 0.2735849, g: 0.14066394, b: 0.14066394, a: 0.3137255}
+      maxColor: {r: 0, g: 0, b: 0, a: 0.4627451}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -9992,7 +9919,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 22.1
+      scalar: 40
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -10009,7 +9936,7 @@ ParticleSystem:
     startSizeY:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 1
+      scalar: 40
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -10026,7 +9953,7 @@ ParticleSystem:
     startSizeZ:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 1
+      scalar: 25
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -10118,7 +10045,7 @@ ParticleSystem:
     gravityModifier:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 0.2
+      scalar: 0.4
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -10207,9 +10134,9 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
     arc:
-      value: 360
+      value: 161.1
       mode: 0
-      spread: 0
+      spread: 0.4
       speed:
         serializedVersion: 3
         minMaxState: 0
@@ -10285,12 +10212,12 @@ ParticleSystem:
     m_BurstCount: 0
     m_Bursts: []
   SizeModule:
-    enabled: 0
+    enabled: 1
     curve:
       serializedVersion: 3
-      minMaxState: 1
+      minMaxState: 3
       scalar: 1
-      minScalar: 1
+      minScalar: 0
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -10317,13 +10244,31 @@ ParticleSystem:
         m_RotationOrder: 4
       minCurve:
         serializedVersion: 2
-        m_Curve: []
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
     y:
       serializedVersion: 3
-      minMaxState: 1
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -10358,7 +10303,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 1
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -10447,7 +10392,7 @@ ParticleSystem:
         m_RotationOrder: 4
     separateAxes: 0
   ColorModule:
-    enabled: 0
+    enabled: 1
     gradient:
       serializedVersion: 2
       minMaxState: 1
@@ -10456,7 +10401,7 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
-        key1: {r: 1, g: 1, b: 1, a: 1}
+        key1: {r: 1, g: 1, b: 1, a: 0}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -10472,7 +10417,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 65535
+        atime1: 40863
         atime2: 0
         atime3: 0
         atime4: 0
@@ -10480,7 +10425,7 @@ ParticleSystem:
         atime6: 0
         atime7: 0
         m_Mode: 0
-        m_ColorSpace: -1
+        m_ColorSpace: 0
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       minGradient:
@@ -13681,7 +13626,7 @@ PrefabInstance:
     - target: {fileID: -1548399037718657997, guid: fac326d32be160f4fa8408726c9e73f2, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 180000aed584e96409f3e9dee5dfec7d, type: 2}
+      objectReference: {fileID: 2100000, guid: 6d0d4f189cd1f5d48af4ff4af52ab911, type: 2}
     - target: {fileID: 919132149155446097, guid: fac326d32be160f4fa8408726c9e73f2, type: 3}
       propertyPath: m_Name
       value: AlarmClock
@@ -13766,7 +13711,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: cffcddb65a92d9543a5e15c0e8ba9a9c, type: 3}
       propertyPath: m_Name
-      value: SM_Buquet_Bv11
+      value: bouquet
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cffcddb65a92d9543a5e15c0e8ba9a9c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17837,6 +17786,10 @@ PrefabInstance:
       propertyPath: m_AABB.m_Extent.z
       value: 0.36209038
       objectReference: {fileID: 0}
+    - target: {fileID: -3887185075125053422, guid: 2fc164d862b2c6646937f9c2d5453477, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b4245c0825dd8664e899f2cf77ffe8f2, type: 2}
     - target: {fileID: 919132149155446097, guid: 2fc164d862b2c6646937f9c2d5453477, type: 3}
       propertyPath: m_Name
       value: OiiaioooooiaiFin
@@ -20610,6 +20563,84 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1565907661
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1921153347}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 38.58123
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 38.58123
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 38.581226
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.038939
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.1524
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.2345
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99315506
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.03864369
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.07794143
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.07794145
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ff4ca74a3b2a31f488e649db898cc1c5, type: 2}
+    - target: {fileID: 919132149155446097, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+      propertyPath: m_Name
+      value: CraneoFBX
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+--- !u!4 &1565907662 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 847cff3cb027d7a4c803992d925feb32, type: 3}
+  m_PrefabInstance: {fileID: 1565907661}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1570481271
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25500,7 +25531,8 @@ Transform:
   m_LocalScale: {x: 1.1694328, y: 1.1194025, z: 1.1194025}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 728368560}
+  - {fileID: 1565907662}
+  - {fileID: 896930264}
   m_Father: {fileID: 8111781461190530815}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1934437802
@@ -28086,15 +28118,15 @@ MonoBehaviour:
   maxSpeed: 500
   reviveTime: 10
   timeLeft: 10
-  normalMaterial: {fileID: 2100000, guid: 341e10c8d874ab94dbaaba81dd20a2b4, type: 2}
   deadGhostMaterial: {fileID: 2100000, guid: 3fc8438fbef5ede48b80efaec2e5d916, type: 2}
   sickGhostMaterial: {fileID: 2100000, guid: af6d56476c887e34e92f769450c43f4a, type: 2}
   redQuirkMaterial: {fileID: 2100000, guid: dc3d50d218a8fd546ab6b6c1ba1bab09, type: 2}
+  redTrail: {fileID: 896930263}
   blend: {fileID: 0}
   transition: 0
   tackleDelay: 2.5
   tackleCount: 0
-  airbone: 0
+  airbone: 1
   rise: 0
   outOfSpawn: 0
   currentNode: {fileID: 5514140588733559838}
@@ -29552,7 +29584,6 @@ MonoBehaviour:
   maxSpeed: 100
   reviveTime: 10
   timeLeft: 10
-  normalMaterial: {fileID: 2100000, guid: 489de73edad47a34f96211ab8d03137e, type: 2}
   deadGhostMaterial: {fileID: 2100000, guid: 3fc8438fbef5ede48b80efaec2e5d916, type: 2}
   sickGhostMaterial: {fileID: 2100000, guid: af6d56476c887e34e92f769450c43f4a, type: 2}
   greenQuirkMaterial: {fileID: 2100000, guid: 9f763461547861f4aa760f1ace352aeb, type: 2}
@@ -34351,9 +34382,9 @@ MonoBehaviour:
   maxSpeed: 200
   reviveTime: 10
   timeLeft: 10
-  normalMaterial: {fileID: -5094738013740356039, guid: fac326d32be160f4fa8408726c9e73f2, type: 3}
   deadGhostMaterial: {fileID: 2100000, guid: 3fc8438fbef5ede48b80efaec2e5d916, type: 2}
   sickGhostMaterial: {fileID: 2100000, guid: af6d56476c887e34e92f769450c43f4a, type: 2}
+  pinkQuirkMaterial: {fileID: 2100000, guid: 180000aed584e96409f3e9dee5dfec7d, type: 2}
   blend: {fileID: 0}
   transition: 0
   tackleDelay: 3.5
@@ -34628,10 +34659,9 @@ MonoBehaviour:
   maxSpeed: 250
   reviveTime: 10
   timeLeft: 10
-  normalMaterial: {fileID: 2100000, guid: 9d7df800a30966242ac449f122ac28c3, type: 2}
   deadGhostMaterial: {fileID: 2100000, guid: 3fc8438fbef5ede48b80efaec2e5d916, type: 2}
   sickGhostMaterial: {fileID: 2100000, guid: af6d56476c887e34e92f769450c43f4a, type: 2}
-  orangeQuirkMaterial: {fileID: 2100000, guid: cd927635cb3bed64d84e49a5ec477499, type: 2}
+  orangeQuirkMaterial: {fileID: 2100000, guid: 107bfe61172ccb646adc936303302e26, type: 2}
   blend: {fileID: 0}
   transition: 0
   airbone: 0

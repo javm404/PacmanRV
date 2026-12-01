@@ -3,7 +3,12 @@ guid: fac326d32be160f4fa8408726c9e73f2
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Alarm_Clock
+    second: {fileID: 2100000, guid: 6d0d4f189cd1f5d48af4ff4af52ab911, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

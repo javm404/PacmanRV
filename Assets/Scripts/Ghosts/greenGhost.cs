@@ -17,7 +17,7 @@ public class greenGhost : GhostBase
     bool countdown = false;
     Vector3 direction;
     float distance;
-    public Material normalMaterial;
+    Dictionary<Renderer, Material> originalMaterial = new Dictionary<Renderer, Material>();
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
     public Material greenQuirkMaterial;
@@ -103,11 +103,25 @@ public class greenGhost : GhostBase
     {
 	int i = 7;
         node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
-	tackleCount = tackleDelay; 
-	// transition
-	ghostRend = GetComponentInChildren<Renderer>();
-	blend = new Material(normalMaterial.shader);
-
+        tackleCount = tackleDelay; 
+        timeLeft = reviveTime;
+        // transition
+        ghostRend = GetComponentInChildren<Renderer>();
+        // define blend as transparent
+        blend = new Material(GetComponentInChildren<Renderer>().sharedMaterial.shader);
+        blend.SetFloat("_Surface", 1); // 0 = Opaque, 1 = Transparent
+        blend.SetFloat("_Blend", 0);   // 0 = Alpha blend
+        blend.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+        blend.SetOverrideTag("RenderType", "Transparent");
+        blend.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        blend.DisableKeyword("_ALPHATEST_ON");
+        blend.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        blend.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        blend.SetInt("_ZWrite", 0);
+        // grab default material
+        foreach(Renderer r in GetComponentsInChildren<Renderer>()){
+            originalMaterial[r] = r.material;
+        }
     }
     void Update()
     {
@@ -210,25 +224,48 @@ public class greenGhost : GhostBase
             currentNode = findNearestNode(transform.position);//reset current node
             state = ghostState.deciding;
         }
+        
+        // texture change
+        if (tagged && countdown)
+        {
+            transition += Time.fixedDeltaTime / reviveTime;
+            float t = Mathf.Clamp01(transition);
 
-        // ghost texture states
-        if(tagged){
-            GetComponentInChildren<Renderer>().material = deadGhostMaterial;
-        } else if(powerUp.poweredUP){
-            GetComponentInChildren<Renderer>().material = sickGhostMaterial;
-        } else {
-            GetComponentInChildren<Renderer>().material = normalMaterial;
+            foreach (Renderer r in GetComponentsInChildren<Renderer>())
+            {
+                // Use a per-renderer transparent instance so each child can fade independently
+                Material mat = new Material(deadGhostMaterial);
+                Color c = Color.Lerp(deadGhostMaterial.color, originalMaterial[r].color, t);
+                c.a = Mathf.Lerp(0.35f, 1.0f, t);
+
+                if (mat.HasProperty("_BaseColor"))
+                    mat.SetColor("_BaseColor", c);
+                if (mat.HasProperty("_Color"))
+                    mat.SetColor("_Color", c);
+
+                r.material = mat;
+            }
         }
-	
+        else
+        {
+            transition = 0f;
 
-	//ghost revive texture fade
-	if(tagged && countdown){
-		transition += Time.deltaTime / 10;
-		blend.Lerp(deadGhostMaterial, normalMaterial, transition);
-		ghostRend.material = blend;
-	} else {
-		transition = 0f;
-	}
+            if (tagged)
+            {
+                foreach (Renderer r in GetComponentsInChildren<Renderer>())
+                    r.material = deadGhostMaterial;
+            }
+            else if (powerUp.poweredUP)
+            {
+                foreach (Renderer r in GetComponentsInChildren<Renderer>())
+                    r.material = sickGhostMaterial;
+            }
+            else
+            {
+                foreach (Renderer r in GetComponentsInChildren<Renderer>())
+                    r.material = originalMaterial[r];
+            }
+        }
 	
 
         // respawn logic 
