@@ -37,6 +37,7 @@ public class gameController : closeUpCamera
     public InputAction closeUpToggleBtn;
     public InputAction Retry;
     public InputAction Exit;
+    private bool bellLock;
     //public InputAction ccRotateLeft;
     //public InputAction ccRotateRight;
     public Renderer headRend;
@@ -53,10 +54,11 @@ public class gameController : closeUpCamera
         trans = 0f;
         winText.SetActive(false);
         tyText.SetActive(false);
-	optionsWinText.SetActive(false);
+	    optionsWinText.SetActive(false);
         closeCam.SetActive(false);
         target = pacmanCenter.transform.TransformPoint(pacmanCenter.center);
-	hMats = headRend.materials;
+	    hMats = headRend.materials;
+        bellLock = false;
     }
 
     void Awake()
@@ -97,7 +99,7 @@ public class gameController : closeUpCamera
         // change camera:
         if((Input.GetKeyDown(KeyCode.Tab) && !closeUp) || (closeUpToggleBtn.WasPerformedThisFrame() && !closeUp)){
             closeCam.SetActive(true);
-	    normalCam.SetActive(false);
+	        normalCam.SetActive(false);
             closeUp = true;
         } else if((Input.GetKeyDown(KeyCode.Tab) && closeUp) || (closeUpToggleBtn.WasPerformedThisFrame() && closeUp)){
             closeCam.SetActive(false);
@@ -131,6 +133,7 @@ public class gameController : closeUpCamera
         // check win
         if(pointCount.noMorePoints){
             win = true;
+            AudioManager.instance.musicSource.clip = AudioManager.instance.whiteNoise;
             pacman.GetComponent<deathBehaviour>().active = false;
             winText.SetActive(true);
             tyText.SetActive(true);
@@ -144,18 +147,22 @@ public class gameController : closeUpCamera
                 position.y = y;
                 walls.position = position;
             } 
+            
             if(delay > 0){
                 delay -= Time.deltaTime;
             } else if(trans < 1){
                 trans += Time.deltaTime / 5;
                 blend.Lerp(floorNormal, floorWin, trans); // fade to win a lil more
                 rend.material = blend; // apply the fadeh
-		// do the same for the head
-		hMats[1] = blend;
-    		headRend.materials = hMats;
-
+                // do the same for the head
+                hMats[1] = blend;
+                headRend.materials = hMats;
+                if(bellLock == false){
+                    AudioManager.instance.playSFX(AudioManager.instance.bell);
+                    Debug.Log("bell sound");
+                    bellLock = true;
+                }
             }
-
             // send ghosts out of game
             if(ghosts.position.y < 1800){
                 mod2 += Time.deltaTime;

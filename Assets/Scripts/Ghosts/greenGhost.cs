@@ -344,7 +344,7 @@ public class greenGhost : GhostBase
     void OnTriggerExit(Collider other)
     { // exited spawn
         if(tagged && other.CompareTag("Spawn")){
-            Debug.Log("Respawn canceled");
+            //Debug.Log("Respawn canceled");
             countdown = false;
             timeLeft = reviveTime;
             state = ghostState.deciding;

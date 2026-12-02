@@ -2000,6 +2000,15 @@ MonoBehaviour:
   volumeSlider: {fileID: 0}
   menuMusic: {fileID: 8300000, guid: 8794484f2f77c254996786e2d931123c, type: 3}
   gameMusic: {fileID: 8300000, guid: b78307ea7bb102d46b3b5cdc43108a99, type: 3}
+  whiteNoise: {fileID: 8300000, guid: 7faa329cedd76c74e88aacd2b005cdbc, type: 3}
+  musicSource: {fileID: 0}
+  SFXsource: {fileID: 0}
+  pointPickups:
+  - {fileID: 8300000, guid: 69dace9a01cf1d547990e9eaec7975a5, type: 3}
+  - {fileID: 8300000, guid: 9231b9519a5e0974b81c2bd626c4ddfc, type: 3}
+  - {fileID: 8300000, guid: 6348c8ad6fd7e7e439d063a6225ef8a6, type: 3}
+  - {fileID: 8300000, guid: f1fcca37b81f841448cddf326cb5e687, type: 3}
+  bell: {fileID: 8300000, guid: 107940ef4439624488a6580b2f9a276a, type: 3}
 --- !u!1 &2090134895
 GameObject:
   m_ObjectHideFlags: 0

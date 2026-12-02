@@ -282,7 +282,7 @@ public class redGhost : GhostBase
 	    }
         // Fallback for if currentNode is behind a wall
         if(state == ghostState.moving && Physics.Linecast(transform.position, currentNode.transform.position, wallLayer)){
-            Debug.Log("current node is behind a wall, changing reference");	
+            //Debug.Log("current node is behind a wall, changing reference");	
             currentNode = findNearestNode(transform.position);
             state = ghostState.deciding;
         } 
@@ -325,7 +325,7 @@ public class redGhost : GhostBase
     void OnTriggerExit(Collider other)
     { // exited spawn
         if(tagged && other.CompareTag("Spawn")){
-            Debug.Log("Respawn canceled");
+            //Debug.Log("Respawn canceled");
             countdown = false;
             timeLeft = reviveTime;
             state = ghostState.deciding;

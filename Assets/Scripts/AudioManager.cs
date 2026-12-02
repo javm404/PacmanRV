@@ -9,9 +9,16 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private Slider volumeSlider;
     [SerializeField] private AudioClip menuMusic;
     [SerializeField] private AudioClip gameMusic;
+    [SerializeField] public AudioClip whiteNoise;
 
-    private static AudioManager instance;
-    private AudioSource musicSource;
+    public static AudioManager instance;
+    [Header("Audio sources")]
+    [SerializeField] public AudioSource musicSource;
+    [SerializeField] public AudioSource SFXsource;
+
+    [Header("Audio SFX:")]
+    public AudioClip[] pointPickups;
+    public AudioClip bell;
 
     private void Awake()
     {
@@ -29,6 +36,11 @@ public class AudioManager : MonoBehaviour
         if (musicSource == null)
         {
             musicSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        if (SFXsource == null)
+        {
+            SFXsource = gameObject.AddComponent<AudioSource>();
         }
 
         musicSource.loop = true;
@@ -128,5 +140,10 @@ public class AudioManager : MonoBehaviour
         {
             volumeSlider.SetValueWithoutNotify(volume);
         }
+    }
+
+    public void playSFX(AudioClip clip)
+    {
+        SFXsource.PlayOneShot(clip);
     }
 }

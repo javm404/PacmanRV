@@ -292,16 +292,16 @@ public class pinkGhost : GhostBase
         // clock timer quirk
         if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 23f && !deathBehaviour.respawning && !tagged)
         {
-            Debug.Log("Close to pacman, slowdown");
+            //Debug.Log("Close to pacman, slowdown");
             clockTimer = clockTime;
             speedModifier = 100;
         } else if(clockTimer > 0) {
-            Debug.Log("Away from pacman, counting down...");
+            //Debug.Log("Away from pacman, counting down...");
             // countdown
             clockTimer -= Time.deltaTime;
             speedModifier = 200;
         } else {
-            Debug.Log("SPEEDYYYY");
+            //Debug.Log("SPEEDYYYY");
             // chase pacman VERY fast
             speedModifier = 800;
         }

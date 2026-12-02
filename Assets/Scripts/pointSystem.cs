@@ -7,8 +7,11 @@ public class pointSystem : MonoBehaviour
     public static List<Transform> points = new List<Transform>();
     public Transform pointsParent;
     public scoreCount scoreCount; // to fetch scoreCount UpdateScoreCounter() method
+    int index;
+    bool invert;
     void Start()
     {
+        index = 0;
         totalPoints = 0;
 	    points.AddRange(pointsParent.GetComponentsInChildren<Transform>());
     }
@@ -18,8 +21,20 @@ public class pointSystem : MonoBehaviour
             scoreCount.score += 100;
             scoreCount.UpdateScoreCounter();
 	        points.Remove(collision.gameObject.transform); // remove touched point from list
-            Destroy(collision.gameObject); // THEN destroy it
+            Destroy(collision.gameObject.transform.parent.gameObject); // THEN destroy it
             //Debug.Log("Point hit! Total points: "+totalPoints);
+            if(invert){
+                index -= 1;
+                if(index <= 0){
+                    invert = false;
+                }
+            }else{
+                index += 1;
+                if(index >= 3){
+                    invert = true;
+                }
+            }
+            AudioManager.instance.playSFX(AudioManager.instance.pointPickups[index]);
         }
     }
 }
