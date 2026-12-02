@@ -47,6 +47,16 @@ public class pinkGhost : GhostBase
     public float clockTime = 8.0f;
     private float clockTimer;
     private float speedModifier;
+
+    // sounds
+    public AudioSource loopSource;
+    public AudioSource tickSource;
+    private Coroutine clockLoop;
+    private bool alarmLock;
+    private enum clockPhase { none, slowdown, ticking, speedup, alarm};
+    private clockPhase currentClockPhase = clockPhase.none;
+    clockPhase nextPhase = clockPhase.none;
+
     // Define the ghost's next step with Breadth First Search
     Node chooseNextNode(Node current, Node target) // returns next viable node towards target
     {
@@ -171,7 +181,7 @@ public class pinkGhost : GhostBase
         );
         Debug.DrawLine(PacmanMove.centerAxis, PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity, Color.pink, 0.1f, false);
         // check if airbone
-        if(transform.position.y < 35.0f){
+        if(transform.position.y < 50.0f){
             airbone = false;
         } else {
             airbone = true;
@@ -185,6 +195,11 @@ public class pinkGhost : GhostBase
         } else {
             rb.AddForce(Vector3.down * gravityStrength, ForceMode.Acceleration);
         }
+
+        if(currentClockPhase == clockPhase.slowdown){
+            rb.AddForce(Vector3.down * gravityStrength * 4f, ForceMode.Acceleration);
+        }
+
         // Move
         if(targetNode){
             Vector3 a = transform.position;a.y=0;
@@ -256,7 +271,21 @@ public class pinkGhost : GhostBase
             }
         }
 	
-	
+        // SFX
+        if(state == ghostState.tackling && !alarmLock){
+            if(clockLoop == null){
+                clockLoop = AudioManager.instance.playSFXLoop(AudioManager.instance.clockAlarm, loopSource);
+            }
+            alarmLock = true;
+            currentClockPhase = clockPhase.alarm;
+        } else if(state != ghostState.tackling){
+            AudioManager.instance.stopSFXLoop(clockLoop, loopSource);
+            clockLoop = null;
+            alarmLock = false;
+            if(currentClockPhase == clockPhase.alarm){
+                currentClockPhase = clockPhase.none;
+            }
+        }
 
        	// respawn logic FixedUpdate
         if(countdown && tagged && timeLeft > 0.0f){
@@ -287,25 +316,41 @@ public class pinkGhost : GhostBase
             rb.AddForce(Vector3.down * gravityStrength * -20f, ForceMode.Acceleration);
             state = ghostState.tackling;
         }
-        Debug.Log(state);
 
         // clock timer quirk
-        if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 23f && !deathBehaviour.respawning && !tagged)
-        {
-            //Debug.Log("Close to pacman, slowdown");
-            clockTimer = clockTime;
-            speedModifier = 100;
-        } else if(clockTimer > 0) {
-            //Debug.Log("Away from pacman, counting down...");
-            // countdown
-            clockTimer -= Time.deltaTime;
-            speedModifier = 200;
+        if(!deathBehaviour.respawning && !tagged && currentClockPhase != clockPhase.alarm){
+            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 25f)
+            {
+                // close to pacman slowdown
+                clockTimer = clockTime;
+                speedModifier = 60;
+                nextPhase = clockPhase.slowdown;
+            } else if(clockTimer > 0) {
+                // countdown
+                clockTimer -= Time.deltaTime;
+                speedModifier = 300;
+                nextPhase = clockPhase.ticking;
+            } else {
+                // chase pacman VERY fast
+                speedModifier = 800;
+                nextPhase = clockPhase.speedup;
+            }
         } else {
-            //Debug.Log("SPEEDYYYY");
-            // chase pacman VERY fast
-            speedModifier = 800;
+            speedModifier = 450;
         }
 
+        // apply SFX
+        if(nextPhase != currentClockPhase){
+            if(nextPhase == clockPhase.slowdown && clockTimer == clockTime){
+                AudioManager.instance.stopSFX(tickSource);
+                AudioManager.instance.playSFX(AudioManager.instance.clockSlowdown, tickSource);
+            } 
+            else if(nextPhase == clockPhase.speedup){
+                AudioManager.instance.stopSFX(tickSource);
+                AudioManager.instance.playSFX(AudioManager.instance.clockSpeedUp, tickSource);
+            }
+            currentClockPhase = nextPhase;
+        }
         speed = speedModifier;
         
         if(state == ghostState.tackling && airbone == true && Vector3.Distance(transform.position, PacmanMove.centerAxis) > 20f && gameController.win == false && deathBehaviour.respawning == false && !tagged){

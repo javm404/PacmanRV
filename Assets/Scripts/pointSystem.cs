@@ -34,7 +34,7 @@ public class pointSystem : MonoBehaviour
                     invert = true;
                 }
             }
-            AudioManager.instance.playSFX(AudioManager.instance.pointPickups[index]);
+            AudioManager.instance.playSFX(AudioManager.instance.pointPickups[index], null);
         }
     }
 }

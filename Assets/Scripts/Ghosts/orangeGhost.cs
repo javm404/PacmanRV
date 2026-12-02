@@ -46,6 +46,10 @@ public class orangeGhost : GhostBase
     public Transform trgtPoint;
     public bool reachedPoint;
     public Transform personalCorner;
+    private Coroutine purrLoop;
+    public bool meowLock;
+    public bool hissLock;
+    public AudioSource loopSource;
 
     // Define the ghost's next step with Breadth First Search
     Node chooseNextNode(Node current, Node target) // returns next viable node towards target
@@ -210,14 +214,22 @@ public class orangeGhost : GhostBase
             }
         }
         // Back off behaviour
-        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 35.0f && !tagged && !powerUp.poweredUP && !retreating){
+        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 55.5f && !tagged && !powerUp.poweredUP && !retreating && !hissLock){
             state = ghostState.attacking;
             direction = transform.position - PacmanMove.centerAxis;
-            rb.AddForce(direction * 10f, ForceMode.Force); // move ghost
+            rb.AddForce(direction * 450f, ForceMode.Force); // move ghost
+            if(!hissLock && !deathBehaviour.respawning && !tagged){
+                AudioManager.instance.playSFX(AudioManager.instance.catHiss, null);
+                hissLock = true;
+            }
             rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
         } else if(state == ghostState.attacking) {
             currentNode = findNearestNode(transform.position);//reset current node
             state = ghostState.deciding;
+        }
+
+        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) >= 110.0f && hissLock == true){
+            hissLock = false;
         }
 
         // In FixedUpdate() - replace the texture fade + state blocks with this:
@@ -336,6 +348,19 @@ public class orangeGhost : GhostBase
             retreatCount = 0;
             state = ghostState.deciding;
         }
+        // Retreat SFX
+        if(inRetreat){
+            if(purrLoop == null){
+                purrLoop = AudioManager.instance.playSFXLoop(AudioManager.instance.catPurr, loopSource);
+            }
+            meowLock = false;
+        } else if(!meowLock){
+            AudioManager.instance.stopSFXLoop(purrLoop, loopSource); // stop purring
+            purrLoop = null;
+            AudioManager.instance.playSFX(AudioManager.instance.catMeow, null); // meow
+            meowLock = true;
+        }
+
         // DEBUG
         Debug.DrawLine(
             transform.position,
@@ -362,15 +387,20 @@ public class orangeGhost : GhostBase
             countdown = true;
 	        outOfSpawn = false;
         }
-	if(other.CompareTag("OrangeSpot") && retreating){
-        retreatCount = 0;
-        inRetreat = true;
-	}
+        if(other.CompareTag("OrangeSpot") && retreating){
+            retreatCount = 0;
+            inRetreat = true;
+            
+        }
+
+        if(!tagged && other.CompareTag("Player")){
+            AudioManager.instance.playSFX(AudioManager.instance.catHit, null);
+        }
     }
     void OnTriggerExit(Collider other)
     { // exited spawn
         if(tagged && other.CompareTag("Spawn")){
-            Debug.Log("Respawn canceled");
+            //Debug.Log("Respawn canceled");
             countdown = false;
             timeLeft = reviveTime;
             state = ghostState.deciding;

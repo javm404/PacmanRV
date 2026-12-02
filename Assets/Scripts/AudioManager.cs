@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class AudioManager : MonoBehaviour
 {
@@ -19,6 +20,18 @@ public class AudioManager : MonoBehaviour
     [Header("Audio SFX:")]
     public AudioClip[] pointPickups;
     public AudioClip bell;
+    public AudioClip gameOverBell;
+    public AudioClip diedSFX;
+    public AudioClip rain;
+    public AudioClip clockSlowdown;
+    public AudioClip clockSpeedUp;
+    public AudioClip clockAlarm;
+    public AudioClip skullChase;
+    public AudioClip skullTension;
+    public AudioClip catPurr;
+    public AudioClip catMeow;
+    public AudioClip catHiss;
+    public AudioClip catHit;
 
     private void Awake()
     {
@@ -142,8 +155,40 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void playSFX(AudioClip clip)
+    // SFX METHODS
+    // one shot
+    public void playSFX(AudioClip clip, AudioSource source)
     {
-        SFXsource.PlayOneShot(clip);
+        if(source == null) source = SFXsource;
+        if(clip == null || source == null) return;
+        source.PlayOneShot(clip);
     }
+
+    public void stopSFX(AudioSource source){
+        source.Stop();
+    }
+
+    // loop
+    public Coroutine playSFXLoop(AudioClip clip, AudioSource source) // to start a loop
+    {
+        return StartCoroutine(LoopSFX(clip, source));
+    }
+
+    public void stopSFXLoop(Coroutine loop, AudioSource source) // to stop a designated loop
+    {
+        if(loop != null) StopCoroutine(loop);
+        source.Stop();
+        Debug.Log("stopSFXLoop called, loop null? " + (loop == null)); // CLAUDE: check this fires
+    }
+
+    private IEnumerator LoopSFX(AudioClip clip, AudioSource source) // execute the loop
+    {
+        while (true)
+        {
+            source.PlayOneShot(clip); // play the audio
+            yield return new WaitForSeconds(clip.length); // do nothing for the same amount of time the clip takes to end
+        }
+    }
+
+
 }

@@ -17,11 +17,13 @@ public class deathBehaviour : MonoBehaviour
     public GameObject boardBounds;
     public scoreCount scoreCount; // to fetch scoreCount UpdateScoreCounter() method
     public bool gameOver = false;
+    public bool SfxLock;
     void Start()
     {
         UpdateLifeCounter();
         respawning = false;
         deadOnStart = true;
+        SfxLock = false;
     }
 
     void FixedUpdate()
@@ -58,6 +60,10 @@ public class deathBehaviour : MonoBehaviour
                 {
                     if(lives <=0){
                         gameOver = true;
+                        if(!SfxLock){
+                            AudioManager.instance.playSFX(AudioManager.instance.rain, null);   
+                            SfxLock = true;
+                        }
                         // reset score
                         scoreCount.score = 0;
                         scoreCount.UpdateScoreCounter();
@@ -66,6 +72,7 @@ public class deathBehaviour : MonoBehaviour
                     } else {
                         //remove life counter
                         lives -= 1;
+                        AudioManager.instance.playSFX(AudioManager.instance.diedSFX, null);   
                         // tp player
                         StartCoroutine("Teleport");
                         // UI move 1 life UPWARDS

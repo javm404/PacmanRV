@@ -61,14 +61,14 @@ public class gameController : closeUpCamera
         bellLock = false;
     }
 
-    void Awake()
+    public new void Awake()
     {
-	base.Awake();
+	    base.Awake();
     	closeUpToggleBtn = InputSystem.actions.FindAction("closeUpToggle");
-	Retry = InputSystem.actions.FindAction("Retry");
-	Exit = InputSystem.actions.FindAction("Exit");
-//	ccRotateLeft = InputSystem.actions.FindAction("ccRotateLeft");
-//	ccRotateRight = InputSystem.actions.FindAction("ccRotateRight");
+        Retry = InputSystem.actions.FindAction("Retry");
+        Exit = InputSystem.actions.FindAction("Exit");
+        //	ccRotateLeft = InputSystem.actions.FindAction("ccRotateLeft");
+        //	ccRotateRight = InputSystem.actions.FindAction("ccRotateRight");
     }
 
     void OnEnable()
@@ -158,7 +158,7 @@ public class gameController : closeUpCamera
                 hMats[1] = blend;
                 headRend.materials = hMats;
                 if(bellLock == false){
-                    AudioManager.instance.playSFX(AudioManager.instance.bell);
+                    AudioManager.instance.playSFX(AudioManager.instance.bell, null);
                     Debug.Log("bell sound");
                     bellLock = true;
                 }
@@ -193,6 +193,10 @@ public class gameController : closeUpCamera
             // trigger text if pacman is enough up above
             if(pacman.transform.position.y > 50f){
                 gameOverText.SetActive(true);
+                if(bellLock == false){
+                    AudioManager.instance.playSFX(AudioManager.instance.gameOverBell, null);
+                    bellLock = true;
+                } 
             }
             // add physics to powerups
             foreach(Transform child in powerUps.GetComponentsInChildren<Transform>()){

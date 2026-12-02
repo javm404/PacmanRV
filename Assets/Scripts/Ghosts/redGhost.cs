@@ -41,6 +41,9 @@ public class redGhost : GhostBase
     public Transform trgtPoint;
     public bool reachedPoint;
     public Transform personalCorner;
+    public bool screamLock;
+    private Coroutine tensionLoop;
+    public AudioSource loopSource;
     // Define the ghost's next step with Breadth First Search
     Node chooseNextNode(Node current, Node target) // returns next viable node towards target
     {
@@ -201,7 +204,9 @@ public class redGhost : GhostBase
             direction = PacmanMove.centerAxis - transform.position;
             rb.AddForce(direction * 17f, ForceMode.Force); // move ghost
             rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
-        } else if(state == ghostState.attacking) {
+        } 
+        else if(state == ghostState.attacking) 
+        {
             currentNode = findNearestNode(transform.position);//reset current node
             state = ghostState.deciding;
         }
@@ -246,6 +251,15 @@ public class redGhost : GhostBase
             {
                 redTrail.SetActive(true);
                 GetComponentInChildren<Renderer>().material = redQuirkMaterial;
+                // SFX scream
+                if(screamLock == false)
+                {
+                    AudioManager.instance.playSFX(AudioManager.instance.skullChase, null);
+                    screamLock = true;
+                    if(tensionLoop == null){
+                        tensionLoop = AudioManager.instance.playSFXLoop(AudioManager.instance.skullTension, loopSource);
+                    }
+                } 
             }
             else
             {
@@ -253,6 +267,12 @@ public class redGhost : GhostBase
                 foreach (Renderer r in GetComponentsInChildren<Renderer>())
                     r.material = originalMaterial[r];
             }
+        }
+
+        if(state != ghostState.attacking){
+            screamLock = false;
+            AudioManager.instance.stopSFXLoop(tensionLoop, loopSource); // stop purring
+            tensionLoop = null;
         }
 	
 	
