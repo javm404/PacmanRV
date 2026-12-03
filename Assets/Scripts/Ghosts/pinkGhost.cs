@@ -319,12 +319,12 @@ public class pinkGhost : GhostBase
 
         // clock timer quirk
         if(!deathBehaviour.respawning && !tagged && currentClockPhase != clockPhase.alarm){
-            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 20f)
+            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 40f)
             {
                 // close to pacman slowdown
                 clockTimer = clockTime;
-                speedModifier = 60;
-                Time.timeScale = 0.75f;
+                speedModifier = 400;
+                Time.timeScale = 0.70f;
                 nextPhase = clockPhase.slowdown;
             } else if(clockTimer > 0) {
                 // countdown
@@ -336,10 +336,14 @@ public class pinkGhost : GhostBase
                 // chase pacman VERY fast
                 speedModifier = 800;
                 nextPhase = clockPhase.speedup;
-                Time.timeScale = 1.2f;
+                Time.timeScale = 1.25f;
             }
         } else {
             speedModifier = 450;
+        }
+
+        if(currentClockPhase != clockPhase.slowdown && currentClockPhase != clockPhase.speedup){
+            Time.timeScale = 1f;
         }
 
         // apply SFX
