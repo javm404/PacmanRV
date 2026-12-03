@@ -78,15 +78,17 @@ public class PacmanMove : MonoBehaviour
 
         // Gravity
         if(deathBehaviour.respawning == false){
-            if(rb.linearVelocity.y > 0.3f && !grounded()){ // going up
+            if(rb.linearVelocity.y > 0.4f && !grounded()){ // going up
                 //Debug.Log("going up!");
                 rb.AddForce(Vector3.down * gravityStrength * 1f, ForceMode.Acceleration);
             } else if(!grounded()){ // going down
                 //Debug.Log("going down");
-                rb.AddForce(Vector3.down * gravityStrength * 2f, ForceMode.Acceleration);
+                rb.AddForce(Vector3.down * gravityStrength * 2.5f, ForceMode.Acceleration);
             } else {
                 rb.AddForce(Vector3.down * gravityStrength * 1f, ForceMode.Acceleration);
             }
+        } else {
+            rb.AddForce(Vector3.down * gravityStrength * 0.1f, ForceMode.Force);
         }
 
         // Movement
@@ -95,9 +97,9 @@ public class PacmanMove : MonoBehaviour
                 //Debug.Log("Grounded");
                 // define damping level
                 if(BoardRotate.rotatingBoard){
-                    rb.linearDamping = 1f;
+                    rb.linearDamping = 2f;
                 } else {
-                    rb.linearDamping = 5f;
+                    rb.linearDamping = 6f;
                 }
                 // Make pacman move
                 if(Mathf.Abs(inputHr) >= Mathf.Abs(inputVr)) // is pressing Horizontal keys 
@@ -114,8 +116,8 @@ public class PacmanMove : MonoBehaviour
             } else if(instantStop && !BoardRotate.rotatingBoard){ // stop player movement completly
                 rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
                 rb.linearDamping = 5f;
-            } else {
-                rb.linearDamping = 1f;
+            } else { // player stopped
+                rb.linearDamping = 2f;
             }
         }else{ // let it loose
             rb.linearDamping = 1f; // reduce "atrito"
@@ -125,7 +127,6 @@ public class PacmanMove : MonoBehaviour
         if(deathBehaviour.respawning == true && rb.transform.position.y < 20f){
             deathBehaviour.respawning = false;
             deathScript.active = true;
-            deathScript.boardBounds.SetActive(true); // re enable board bounds
             Debug.Log("RESET RESPAWN");
         } else if(deathBehaviour.respawning == true && rb.transform.position.y > 1000f) {
 		// block movement if pacman is off screen

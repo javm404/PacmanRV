@@ -14,7 +14,6 @@ public class deathBehaviour : MonoBehaviour
     public static bool respawning;
     public Rigidbody rb;
     static public bool deadOnStart = true;
-    public GameObject boardBounds;
     public scoreCount scoreCount; // to fetch scoreCount UpdateScoreCounter() method
     public bool gameOver = false;
     public bool SfxLock;
@@ -107,7 +106,6 @@ public class deathBehaviour : MonoBehaviour
         //disable movment
         moveScript.enabled = false;
         active = false; // disable death
-        boardBounds.SetActive(false); // disable board bounds
         yield return new WaitForSeconds(0.05f);
         respawning = true;
         // teleport pacman

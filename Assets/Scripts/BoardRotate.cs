@@ -11,6 +11,7 @@ public class BoardRotate : MonoBehaviour
     float zAngle = 0f;
     public float rotateAmnt = 5f;
     public float maxAngle = 30f;
+    public float rollBack = 1.6f;
     public static bool rotatingBoard = false;
     // gamepad
     private InputAction RotateBoard;
@@ -85,10 +86,10 @@ public class BoardRotate : MonoBehaviour
             rb.MoveRotation(trgtRotation);
         } else {
             if(zAngle != 0){
-                zAngle = Mathf.MoveTowards(zAngle, 0, 1.6f);
+                zAngle = Mathf.MoveTowards(zAngle, 0, rollBack);
             }
             if(xAngle != 0){
-                xAngle = Mathf.MoveTowards(xAngle, 0, 1.6f);
+                xAngle = Mathf.MoveTowards(xAngle, 0, rollBack);
             }
 
             // apply rotation
