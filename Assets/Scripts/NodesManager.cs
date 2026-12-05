@@ -6,7 +6,9 @@ public class NodesManager : MonoBehaviour
 	Transform[] children;
 	static public Node[] allNodes;
 	int i = 0;
-	void Awake()
+	void Start() // if set to Awake red ghost can't move, idk why, but it needs to be in Awake for the Node.cs Script to load properly
+				 // if set as Start the new map doesn't load at all (cuz it relies on the Node's self assign neighbor script,
+				 // which relies on this script running before it, hence why we need Awake to be called, or for it to be called before Node somehow)
 	{
 		children = GetComponentsInChildren<Transform>();
 		allNodes = GetComponentsInChildren<Node>();

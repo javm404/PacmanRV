@@ -90,7 +90,7 @@ public class redGhost : GhostBase
 
         return nearest;
     }
-    void Start()
+    void Awake()
     {
         int i = 7;
             node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
