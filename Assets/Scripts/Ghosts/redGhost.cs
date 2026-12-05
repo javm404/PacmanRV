@@ -16,7 +16,6 @@ public class redGhost : GhostBase
     public float timeLeft; 
     bool countdown = false;
     Vector3 direction;
-    float distance;
     Dictionary<Renderer, Material> originalMaterial = new Dictionary<Renderer, Material>();
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
@@ -31,15 +30,12 @@ public class redGhost : GhostBase
     public float tackleCount;
     public bool airbone;
     // REMOVED: public ghostState state; (now in GhostBase)
-    public bool rise = false;
     public bool outOfSpawn = false;
     public Node currentNode;
     public Node targetNode;
     float closestDistance = Mathf.Infinity;
     Node node;
     public LayerMask wallLayer;
-    public Transform trgtPoint;
-    public bool reachedPoint;
     public Transform personalCorner;
     public bool screamLock;
     private Coroutine tensionLoop;

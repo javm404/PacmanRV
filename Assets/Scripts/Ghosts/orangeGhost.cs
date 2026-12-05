@@ -29,7 +29,6 @@ public class orangeGhost : GhostBase
     // REMOVED: public enum ghostState { deciding, moving, attacking, tackling } (now in GhostBase)
     public bool airbone;
     // REMOVED: public ghostState state; (now in GhostBase)
-    public bool rise = false;
     public bool outOfSpawn = false;
     public Node currentNode;
     public Node targetNode;
@@ -43,8 +42,6 @@ public class orangeGhost : GhostBase
     public float retreatAmnt = 3.0f;
     public bool inRetreat = false;
     public bool retreating = false;
-    public Transform trgtPoint;
-    public bool reachedPoint;
     public Transform personalCorner;
     private Coroutine purrLoop;
     public bool meowLock;

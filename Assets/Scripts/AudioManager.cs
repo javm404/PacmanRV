@@ -178,7 +178,7 @@ public class AudioManager : MonoBehaviour
     {
         if(loop != null) StopCoroutine(loop);
         source.Stop();
-        Debug.Log("stopSFXLoop called, loop null? " + (loop == null)); // CLAUDE: check this fires
+        //Debug.Log("stopSFXLoop called, loop null? " + (loop == null)); // CLAUDE: check this fires
     }
 
     private IEnumerator LoopSFX(AudioClip clip, AudioSource source) // execute the loop

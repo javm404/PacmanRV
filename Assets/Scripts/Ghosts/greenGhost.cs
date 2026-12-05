@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 public class greenGhost : GhostBase
 {
-    public Transform pacman;
     public Transform spawn;
     public Vector3 mission;
     //private Vector3 target;
@@ -16,7 +15,6 @@ public class greenGhost : GhostBase
     public float timeLeft; 
     bool countdown = false;
     Vector3 direction;
-    float distance;
     Dictionary<Renderer, Material> originalMaterial = new Dictionary<Renderer, Material>();
     public Material deadGhostMaterial;
     public Material sickGhostMaterial;
@@ -30,7 +28,6 @@ public class greenGhost : GhostBase
     public float tackleCount;
     public bool airbone;
     // REMOVED: public ghostState state; (now in GhostBase)
-    public bool rise = false;
     public bool outOfSpawn = false;
     public Node currentNode;
     public Node targetNode;
@@ -38,15 +35,8 @@ public class greenGhost : GhostBase
     float closestDistance = Mathf.Infinity;
     Node node;
     public LayerMask wallLayer;
-    public GameObject orangeSpots;
-    public Node[] cornerNodes;
-    Transform closestSpot;
-    public float retreatCount = 0f;
-    public float retreatAmnt = 3.0f;
-    public bool inRetreat = false;
     public bool retreating = false;
     public Transform trgtPoint;
-    public bool reachedPoint;
     public Transform personalCorner;
     // Define the ghost's next step with Breadth First Search
     Node chooseNextNode(Node current, Node target) // returns next viable node towards target

@@ -30,18 +30,13 @@ public class pinkGhost : GhostBase
     public float tackleCount;
     public bool airbone;
     // REMOVED: public ghostState state; (now in GhostBase)
-    public bool rise = false;
     public bool outOfSpawn = false;
     public Node currentNode;
     public Node targetNode;
     float closestDistance = Mathf.Infinity;
     Node node;
     public LayerMask wallLayer;
-    Transform closestSpot;
-    public Transform trgtPoint;
-    public bool reachedPoint;
     public Transform personalCorner;
-    public Material tackleMaterial;
 
     // clock
     public float clockTime = 8.0f;

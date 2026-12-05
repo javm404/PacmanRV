@@ -6,18 +6,18 @@ public class NodesManager : MonoBehaviour
 	Transform[] children;
 	static public Node[] allNodes;
 	int i = 0;
-	void Start()
+	void Awake()
 	{
 		children = GetComponentsInChildren<Transform>();
 		allNodes = GetComponentsInChildren<Node>();
-
 	}	
+	
 	void OnDrawGizmos()
 	{
 		if(children == null){
 			children = GetComponentsInChildren<Transform>();
 		}
-		/*
+		
 		// DISPLAY NODES
 		Gizmos.color = Color.orange;
 		foreach(Transform t in children){
@@ -30,6 +30,6 @@ public class NodesManager : MonoBehaviour
 			}
 			i+=1;
 		}
-		*/
+		
 	}
 }

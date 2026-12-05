@@ -14,6 +14,7 @@ TagManager:
   - OrangeSpot
   - life
   - Bounds
+  - Prop
   layers:
   - Default
   - TransparentFX
