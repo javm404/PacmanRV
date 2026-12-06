@@ -289,11 +289,11 @@ public class orangeGhost : GhostBase
             Vector3 trgtPosXZ = targetNode.transform.position; trgtPosXZ.y = 0;
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
-                //Debug.Log("target node is behind a wall");	
-                rb.AddForce(Vector3.up * 300, ForceMode.Force); // move ghost
+                Debug.Log(targetNode.name+" targetNode behind a wall! Im "+name);
+                rb.AddForce(Vector3.up * 300, ForceMode.Force); // move up ghost
             } 
-            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 45.0f){
-                rb.AddForce(Vector3.up * 300, ForceMode.Force); // move ghost
+            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 35.0f){
+                rb.AddForce(Vector3.up * 300, ForceMode.Force); // move up ghost
             }
 	    }
         // Fallback for if currentNode is behind a wall

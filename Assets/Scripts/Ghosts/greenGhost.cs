@@ -277,11 +277,11 @@ public class greenGhost : GhostBase
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
                 //Debug.Log("target node is behind a wall");	
-                rb.AddForce(Vector3.up * 60, ForceMode.Force); // move ghost
+                rb.AddForce(Vector3.up * 70, ForceMode.Force); // move ghost
             } 
-            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 45.0f){
+            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 35.0f){
                 //Debug.Log("target node is far away");	
-                rb.AddForce(Vector3.up * 60, ForceMode.Force); // move ghost
+                rb.AddForce(Vector3.up * 70, ForceMode.Force); // move ghost
             }
 	    }
         // Fallback for if currentNode is behind a wall

@@ -299,10 +299,10 @@ public class pinkGhost : GhostBase
         if(targetNode){
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
-                //Debug.Log("target node is behind a wall");	
-                rb.AddForce(Vector3.up * 200, ForceMode.Force); // move ghost
-            } else if(Vector3.Distance(transform.position, targetNode.transform.position) > 45.0f){
-                rb.AddForce(Vector3.up * 200, ForceMode.Force); // move ghost
+                Debug.Log(targetNode.name+" targetNode behind a wall! Im "+name);
+                rb.AddForce(Vector3.up * 400, ForceMode.Force); // move ghost
+            } else if(Vector3.Distance(transform.position, targetNode.transform.position) > 35.0f){
+                rb.AddForce(Vector3.up * 400, ForceMode.Force); // move ghost
             }
         }
 

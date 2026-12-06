@@ -294,10 +294,11 @@ public class redGhost : GhostBase
             Vector3 trgtPosXZ = targetNode.transform.position; trgtPosXZ.y = 0;
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
-                rb.AddForce(Vector3.up * 300, ForceMode.Force); // move ghost
+                Debug.Log(targetNode.name+" targetNode behind a wall! Im "+name);
+                rb.AddForce(Vector3.up * 400, ForceMode.Force); // make ghost go upwards when targetNode is behind a wall
             } 
-            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 45.0f){
-                rb.AddForce(Vector3.up * 300, ForceMode.Force); // move ghost
+            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 35.0f){
+                rb.AddForce(Vector3.up * 400, ForceMode.Force); // make ghost go upwards when far away enough from targetNode
             }
 	    }
         // Fallback for if currentNode is behind a wall
