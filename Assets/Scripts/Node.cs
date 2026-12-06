@@ -5,7 +5,7 @@ public class Node : MonoBehaviour
 {
 	public List<Transform> neighbors;
 	public bool isWarp = false;
-	public
+	public bool selfSearch = true;
 
 	void CheckNeighbours()
 	{
@@ -22,11 +22,16 @@ public class Node : MonoBehaviour
 					neighbors.Add(node.transform);
 				}
 			}
+			if(gameObject.name == "MapNode (144)") {
+				Debug.DrawLine(transform.position, node.transform.position, Color.yellow, 5f);
+			}
 		}
 	}
 
 	void Start()
 	{
-		CheckNeighbours();
+		if(selfSearch){
+			CheckNeighbours();
+		}
 	}
 }

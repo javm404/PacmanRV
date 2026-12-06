@@ -90,10 +90,8 @@ public class redGhost : GhostBase
 
         return nearest;
     }
-    void Awake()
+    void Start()
     {
-        int i = 7;
-            node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
         tackleCount = tackleDelay; 
         // transition
         ghostRend = GetComponentInChildren<Renderer>();
@@ -167,6 +165,12 @@ public class redGhost : GhostBase
 
     void FixedUpdate()
     {
+        // null currentNode fallback
+        if(currentNode == null)
+        {
+            currentNode = findNearestNode(transform.position);
+        }
+
         // Gravity
         if(airbone == true){
             rb.AddForce(Vector3.down * gravityStrength * 2.5f, ForceMode.Acceleration);

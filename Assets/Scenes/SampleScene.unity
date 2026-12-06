@@ -11759,6 +11759,7 @@ MonoBehaviour:
   - {fileID: 8476221280509193752}
   - {fileID: 1466499487427089924}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &106884608269357269
 GameObject:
   m_ObjectHideFlags: 0
@@ -11920,6 +11921,7 @@ MonoBehaviour:
   - {fileID: 1728706685286432754}
   - {fileID: 8146018653550273787}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &156474702960866647
 GameObject:
   m_ObjectHideFlags: 0
@@ -12069,6 +12071,7 @@ MonoBehaviour:
   - {fileID: 8710886631077841281}
   - {fileID: 4598901624013862172}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &277342291400086304
 GameObject:
   m_ObjectHideFlags: 0
@@ -12120,6 +12123,7 @@ MonoBehaviour:
   - {fileID: 3988902647598836043}
   - {fileID: 2791561014904170692}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &337875813434616392
 GameObject:
   m_ObjectHideFlags: 0
@@ -12424,6 +12428,7 @@ MonoBehaviour:
   - {fileID: 8476903724284138388}
   - {fileID: 1695657870537364038}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &592789084170164891
 GameObject:
   m_ObjectHideFlags: 0
@@ -13041,6 +13046,7 @@ MonoBehaviour:
   - {fileID: 4144601843679698641}
   - {fileID: 3065664685601852340}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &1116515776703856673
 Transform:
   m_ObjectHideFlags: 0
@@ -13072,6 +13078,7 @@ MonoBehaviour:
   - {fileID: 8146018653550273787}
   - {fileID: 7820741544626488185}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &1161626449200619156
 GameObject:
   m_ObjectHideFlags: 0
@@ -13586,6 +13593,7 @@ MonoBehaviour:
   - {fileID: 4969016731414534638}
   - {fileID: 5984267881838085836}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &1377252470435336279
 Transform:
   m_ObjectHideFlags: 0
@@ -13648,6 +13656,7 @@ MonoBehaviour:
   - {fileID: 490255622782448364}
   - {fileID: 7544268239721796189}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &1476792809741691571
 Transform:
   m_ObjectHideFlags: 0
@@ -13745,6 +13754,7 @@ MonoBehaviour:
   - {fileID: 1987098423776059540}
   - {fileID: 6058219792512060180}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &1617929138803367495
 GameObject:
   m_ObjectHideFlags: 0
@@ -13797,6 +13807,7 @@ MonoBehaviour:
   - {fileID: 5639816220447361329}
   - {fileID: 4497247025464424992}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &1650098609396509933
 GameObject:
   m_ObjectHideFlags: 0
@@ -13830,6 +13841,7 @@ MonoBehaviour:
   - {fileID: 6174142458430033582}
   - {fileID: 1116515776703856673}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &1669416707911879902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13847,6 +13859,7 @@ MonoBehaviour:
   - {fileID: 3771176884446523344}
   - {fileID: 6398513627101154979}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &1695657870537364038
 Transform:
   m_ObjectHideFlags: 0
@@ -13987,6 +14000,7 @@ MonoBehaviour:
   - {fileID: 4598847423945617804}
   - {fileID: 4091358622346050513}
   isWarp: 0
+  selfSearch: 0
 --- !u!33 &1748933124170364351
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -14028,6 +14042,7 @@ MonoBehaviour:
   - {fileID: 9221626334880805397}
   - {fileID: 8487906178785784545}
   isWarp: 0
+  selfSearch: 0
 --- !u!108 &1776640768440153165
 Light:
   m_ObjectHideFlags: 0
@@ -14607,6 +14622,7 @@ MonoBehaviour:
   - {fileID: 1949642937073022470}
   - {fileID: 155371725257225391}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &2130485849634438611
 GameObject:
   m_ObjectHideFlags: 0
@@ -14651,6 +14667,7 @@ MonoBehaviour:
   - {fileID: 4932557078426113080}
   - {fileID: 7448650049441126437}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &2174224603920606234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14667,6 +14684,7 @@ MonoBehaviour:
   - {fileID: 830820569614442290}
   - {fileID: 4631767531542017197}
   isWarp: 0
+  selfSearch: 0
 --- !u!65 &2174531993608042744
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14720,6 +14738,7 @@ MonoBehaviour:
   - {fileID: 4647789497446726560}
   - {fileID: 7448650049441126437}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &2232099469371689052
 Transform:
   m_ObjectHideFlags: 0
@@ -14885,6 +14904,7 @@ MonoBehaviour:
   neighbors:
   - {fileID: 3832231631555848172}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &2418435908574898570
 GameObject:
   m_ObjectHideFlags: 0
@@ -14948,6 +14968,7 @@ MonoBehaviour:
   - {fileID: 1466499487427089924}
   - {fileID: 8375228057104964404}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &2479623587447301652
 Transform:
   m_ObjectHideFlags: 0
@@ -15065,6 +15086,7 @@ MonoBehaviour:
   - {fileID: 8476221280509193752}
   - {fileID: 4236893589906468446}
   isWarp: 0
+  selfSearch: 0
 --- !u!33 &2547796415785515590
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -15135,6 +15157,7 @@ MonoBehaviour:
   - {fileID: 3832231631555848172}
   - {fileID: 8882788037481445770}
   isWarp: 0
+  selfSearch: 0
 --- !u!135 &2621420847032896993
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -15339,6 +15362,7 @@ MonoBehaviour:
   - {fileID: 8406662449373274171}
   - {fileID: 7544268239721796189}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &2709719606338415151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15355,6 +15379,7 @@ MonoBehaviour:
   - {fileID: 7544268239721796189}
   - {fileID: 1715279893862130915}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &2722292459672710667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15371,6 +15396,7 @@ MonoBehaviour:
   - {fileID: 6174142458430033582}
   - {fileID: 5848017741939557919}
   isWarp: 0
+  selfSearch: 0
 --- !u!64 &2748772918918386473
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15511,6 +15537,7 @@ MonoBehaviour:
   - {fileID: 5639816220447361329}
   - {fileID: 7416604148446602105}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &2815729040817927188
 Transform:
   m_ObjectHideFlags: 0
@@ -16129,6 +16156,7 @@ MonoBehaviour:
   - {fileID: 3507731406551871207}
   - {fileID: 5352487157033105156}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &3094763672932734947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16146,6 +16174,7 @@ MonoBehaviour:
   - {fileID: 1466499487427089924}
   - {fileID: 3507731406551871207}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &3096765785868309334
 GameObject:
   m_ObjectHideFlags: 0
@@ -16182,6 +16211,7 @@ MonoBehaviour:
   - {fileID: 4587574154985131362}
   - {fileID: 2986082655225351612}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &3104145990888994475
 GameObject:
   m_ObjectHideFlags: 0
@@ -16763,6 +16793,7 @@ MonoBehaviour:
   - {fileID: 3356316837353843693}
   - {fileID: 7322392505062636533}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &3314772144989621463
 GameObject:
   m_ObjectHideFlags: 0
@@ -16895,6 +16926,7 @@ MonoBehaviour:
   - {fileID: 3127559936331731857}
   - {fileID: 5848017741939557919}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &3448846106988702431
 Transform:
   m_ObjectHideFlags: 0
@@ -17139,6 +17171,7 @@ MonoBehaviour:
   - {fileID: 1695657870537364038}
   - {fileID: 6398513627101154979}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &3579670692024231960
 Transform:
   m_ObjectHideFlags: 0
@@ -17423,6 +17456,7 @@ MonoBehaviour:
   - {fileID: 7742774192634208380}
   - {fileID: 5576471728855725724}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &3742667685287305664
 Transform:
   m_ObjectHideFlags: 0
@@ -17454,6 +17488,7 @@ MonoBehaviour:
   - {fileID: 5984267881838085836}
   - {fileID: 3356316837353843693}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &3746883707774780760
 GameObject:
   m_ObjectHideFlags: 0
@@ -17585,6 +17620,7 @@ MonoBehaviour:
   - {fileID: 5059644108154279288}
   - {fileID: 221504055446481338}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &3805268559778472238
 GameObject:
   m_ObjectHideFlags: 0
@@ -17717,6 +17753,7 @@ MonoBehaviour:
   - {fileID: 1333463599065101669}
   - {fileID: 2232099469371689052}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &3844493080822210302
 Transform:
   m_ObjectHideFlags: 0
@@ -17813,6 +17850,7 @@ MonoBehaviour:
   neighbors:
   - {fileID: 3356316837353843693}
   isWarp: 0
+  selfSearch: 0
 --- !u!108 &3909622795666163268
 Light:
   m_ObjectHideFlags: 0
@@ -18032,6 +18070,7 @@ MonoBehaviour:
   - {fileID: 8766715627090002912}
   - {fileID: 3065664685601852340}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &4032748280172760483
 Transform:
   m_ObjectHideFlags: 0
@@ -18195,6 +18234,7 @@ MonoBehaviour:
   - {fileID: 7807370492084195471}
   - {fileID: 6588029815360217564}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &4144601843679698641
 Transform:
   m_ObjectHideFlags: 0
@@ -18414,6 +18454,7 @@ MonoBehaviour:
   - {fileID: 3127559936331731857}
   - {fileID: 4867573782941593269}
   isWarp: 0
+  selfSearch: 0
 --- !u!23 &4307833485247522873
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18479,6 +18520,7 @@ MonoBehaviour:
   - {fileID: 4250447063270329690}
   - {fileID: 2232099469371689052}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &4319616156609740674
 GameObject:
   m_ObjectHideFlags: 0
@@ -18561,6 +18603,7 @@ MonoBehaviour:
   - {fileID: 5164145349665394810}
   - {fileID: 7820741544626488185}
   isWarp: 0
+  selfSearch: 0
 --- !u!23 &4359603855974553765
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18717,6 +18760,7 @@ MonoBehaviour:
   - {fileID: 5063953647363546050}
   - {fileID: 3811998776353271867}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &4424880828567935770
 Transform:
   m_ObjectHideFlags: 0
@@ -18766,6 +18810,7 @@ MonoBehaviour:
   - {fileID: 1476792809741691571}
   - {fileID: 2986082655225351612}
   isWarp: 0
+  selfSearch: 0
 --- !u!33 &4461106072273285985
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -18792,6 +18837,7 @@ MonoBehaviour:
   - {fileID: 155371725257225391}
   - {fileID: 4032748280172760483}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &4469459380850338850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18871,6 +18917,7 @@ MonoBehaviour:
   - {fileID: 2450767238738438263}
   - {fileID: 6767498549447103453}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &4482489824558515523
 GameObject:
   m_ObjectHideFlags: 0
@@ -19376,6 +19423,7 @@ MonoBehaviour:
   - {fileID: 3771176884446523344}
   - {fileID: 6398513627101154979}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &4750148207429990909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19391,6 +19439,7 @@ MonoBehaviour:
   neighbors:
   - {fileID: 5639816220447361329}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &4803590120498257980
 Transform:
   m_ObjectHideFlags: 0
@@ -19602,6 +19651,7 @@ MonoBehaviour:
   - {fileID: 221504055446481338}
   - {fileID: 1116515776703856673}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &4956839031901395485
 GameObject:
   m_ObjectHideFlags: 0
@@ -19784,6 +19834,7 @@ MonoBehaviour:
   - {fileID: 4598901624013862172}
   - {fileID: 7695352660526015862}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &5035928399845898714
 GameObject:
   m_ObjectHideFlags: 0
@@ -20032,6 +20083,7 @@ MonoBehaviour:
   - {fileID: 3832231631555848172}
   - {fileID: 3844493080822210302}
   isWarp: 0
+  selfSearch: 0
 --- !u!33 &5140183955623831341
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -20268,6 +20320,7 @@ MonoBehaviour:
   - {fileID: 1766123327337298128}
   - {fileID: 4598847423945617804}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &5284282508794725044
 GameObject:
   m_ObjectHideFlags: 0
@@ -20321,6 +20374,7 @@ MonoBehaviour:
   - {fileID: 3356316837353843693}
   - {fileID: 2450767238738438263}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &5292700149777325570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20518,6 +20572,7 @@ MonoBehaviour:
   - {fileID: 3988902647598836043}
   - {fileID: 8798314904434807448}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &5422694997915537932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20534,6 +20589,7 @@ MonoBehaviour:
   - {fileID: 1363376325647072113}
   - {fileID: 8882788037481445770}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &5425719925904754419
 GameObject:
   m_ObjectHideFlags: 0
@@ -20620,7 +20676,6 @@ MonoBehaviour:
   lifeCounterText: {fileID: 954037932544561932}
   moveScript: {fileID: 2311674807748253524}
   rb: {fileID: 831678151131510760}
-  boardBounds: {fileID: 6879512875578183013}
   scoreCount: {fileID: 3807194049357627012}
   gameOver: 0
   SfxLock: 0
@@ -20805,6 +20860,7 @@ MonoBehaviour:
   - {fileID: 4236893589906468446}
   - {fileID: 830820569614442290}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &5543951896746820414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20821,6 +20877,7 @@ MonoBehaviour:
   - {fileID: 5352487157033105156}
   - {fileID: 4478285512861787622}
   isWarp: 0
+  selfSearch: 0
 --- !u!33 &5549343866322514949
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -21053,6 +21110,7 @@ MonoBehaviour:
   - {fileID: 1695657870537364038}
   - {fileID: 1278504606745495369}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &5629296245261483416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21071,6 +21129,7 @@ MonoBehaviour:
   - {fileID: 8476903724284138388}
   - {fileID: 253719241737173874}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &5639816220447361329
 Transform:
   m_ObjectHideFlags: 0
@@ -21209,6 +21268,7 @@ MonoBehaviour:
   - {fileID: 5164145349665394810}
   - {fileID: 4587574154985131362}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &5801408936982447329
 GameObject:
   m_ObjectHideFlags: 0
@@ -21384,6 +21444,7 @@ MonoBehaviour:
   - {fileID: 2791561014904170692}
   - {fileID: 5059644108154279288}
   isWarp: 0
+  selfSearch: 0
 --- !u!23 &5879593935933494024
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21558,6 +21619,7 @@ MonoBehaviour:
   - {fileID: 6588029815360217564}
   - {fileID: 8710886631077841281}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &5977598355653257279
 GameObject:
   m_ObjectHideFlags: 0
@@ -21624,6 +21686,7 @@ MonoBehaviour:
   - {fileID: 7807370492084195471}
   - {fileID: 9221626334880805397}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &6019393737322977394
 GameObject:
   m_ObjectHideFlags: 0
@@ -21714,6 +21777,7 @@ MonoBehaviour:
   - {fileID: 4803590120498257980}
   - {fileID: 5063953647363546050}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &6036361755239389221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21730,6 +21794,7 @@ MonoBehaviour:
   - {fileID: 4867573782941593269}
   - {fileID: 8798314904434807448}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &6040003658108126185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21745,6 +21810,7 @@ MonoBehaviour:
   rb: {fileID: 0}
   rotateAmnt: 1.7
   maxAngle: 35
+  rollBack: 1.6
 --- !u!114 &6050406265724238588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21978,6 +22044,7 @@ MonoBehaviour:
   - {fileID: 7448650049441126437}
   - {fileID: 4647789497446726560}
   isWarp: 0
+  selfSearch: 0
 --- !u!33 &6110859275499699608
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -22158,6 +22225,7 @@ MonoBehaviour:
   - {fileID: 3844493080822210302}
   - {fileID: 4144601843679698641}
   isWarp: 0
+  selfSearch: 0
 --- !u!1001 &6240047626890395848
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22316,6 +22384,7 @@ MonoBehaviour:
   - {fileID: 8406662449373274171}
   - {fileID: 6058219792512060180}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &6326913010669740504
 GameObject:
   m_ObjectHideFlags: 0
@@ -22446,6 +22515,7 @@ MonoBehaviour:
   - {fileID: 1766123327337298128}
   - {fileID: 8878039515863975942}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &6427203193328477493
 GameObject:
   m_ObjectHideFlags: 0
@@ -22615,6 +22685,7 @@ MonoBehaviour:
   - {fileID: 4587574154985131362}
   - {fileID: 4969016731414534638}
   isWarp: 0
+  selfSearch: 0
 --- !u!23 &6563620003021930672
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22864,6 +22935,7 @@ MonoBehaviour:
   - {fileID: 1215773637535092724}
   - {fileID: 5352487157033105156}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &6731935371548875675
 Transform:
   m_ObjectHideFlags: 0
@@ -22994,6 +23066,7 @@ MonoBehaviour:
   - {fileID: 3624790189496679113}
   - {fileID: 3771176884446523344}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &6752155611417593429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23010,6 +23083,7 @@ MonoBehaviour:
   - {fileID: 4236893589906468446}
   - {fileID: 6006882632522293945}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &6762812047506870939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23026,6 +23100,7 @@ MonoBehaviour:
   - {fileID: 8146018653550273787}
   - {fileID: 1957100592513393599}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &6767129206242248655
 GameObject:
   m_ObjectHideFlags: 0
@@ -23200,6 +23275,7 @@ MonoBehaviour:
   - {fileID: 8878039515863975942}
   - {fileID: 5639816220447361329}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &6843071987758188503
 GameObject:
   m_ObjectHideFlags: 0
@@ -23422,6 +23498,7 @@ MonoBehaviour:
   - {fileID: 5576471728855725724}
   - {fileID: 8487906178785784545}
   isWarp: 0
+  selfSearch: 0
 --- !u!64 &7029840929669521676
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -23477,6 +23554,7 @@ MonoBehaviour:
   - {fileID: 4587574154985131362}
   - {fileID: 7860466279434453461}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &7102180209630360574
 Transform:
   m_ObjectHideFlags: 0
@@ -23665,6 +23743,7 @@ MonoBehaviour:
   - {fileID: 830820569614442290}
   - {fileID: 1476792809741691571}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &7250304918619221469
 Transform:
   m_ObjectHideFlags: 0
@@ -24190,6 +24269,7 @@ MonoBehaviour:
   - {fileID: 7695352660526015862}
   - {fileID: 4598901624013862172}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &7473610001010598419
 GameObject:
   m_ObjectHideFlags: 0
@@ -24222,6 +24302,7 @@ MonoBehaviour:
   neighbors:
   - {fileID: 5352487157033105156}
   isWarp: 0
+  selfSearch: 0
 --- !u!33 &7484351086097102418
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -25232,6 +25313,7 @@ MonoBehaviour:
   - {fileID: 3173237969884260652}
   - {fileID: 7544268239721796189}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &7905950556982826578
 Transform:
   m_ObjectHideFlags: 0
@@ -25854,6 +25936,7 @@ MonoBehaviour:
   neighbors:
   - {fileID: 3065664685601852340}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &8075862210912682492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25871,6 +25954,7 @@ MonoBehaviour:
   - {fileID: 7416604148446602105}
   - {fileID: 830820569614442290}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &8078686631750949590
 Transform:
   m_ObjectHideFlags: 0
@@ -26141,6 +26225,7 @@ MonoBehaviour:
   - {fileID: 4250447063270329690}
   - {fileID: 561894638514107304}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &8194867671882749824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26157,6 +26242,7 @@ MonoBehaviour:
   - {fileID: 1715279893862130915}
   - {fileID: 7121263180973306726}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &8201727840133053424
 GameObject:
   m_ObjectHideFlags: 0
@@ -26471,6 +26557,7 @@ MonoBehaviour:
   - {fileID: 4631767531542017197}
   - {fileID: 8476221280509193752}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &8298066220379103290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26487,6 +26574,7 @@ MonoBehaviour:
   - {fileID: 5063953647363546050}
   - {fileID: 3832231631555848172}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &8325381652176074511
 GameObject:
   m_ObjectHideFlags: 0
@@ -27099,6 +27187,7 @@ MonoBehaviour:
   - {fileID: 1949642937073022470}
   - {fileID: 4372358438088325725}
   isWarp: 0
+  selfSearch: 0
 --- !u!114 &8552053020637676142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27115,6 +27204,7 @@ MonoBehaviour:
   - {fileID: 1921367374258541999}
   - {fileID: 561894638514107304}
   isWarp: 0
+  selfSearch: 0
 --- !u!23 &8580719681305423246
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -27629,6 +27719,7 @@ MonoBehaviour:
   - {fileID: 7860466279434453461}
   - {fileID: 4478285512861787622}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &8818522555843667303
 Transform:
   m_ObjectHideFlags: 0
@@ -27982,6 +28073,7 @@ MonoBehaviour:
   - {fileID: 3811998776353271867}
   - {fileID: 4892157393999260528}
   isWarp: 0
+  selfSearch: 0
 --- !u!33 &9004334487227648350
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -28129,6 +28221,7 @@ MonoBehaviour:
   - {fileID: 490255622782448364}
   - {fileID: 1957100592513393599}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &9018138073332113471
 Transform:
   m_ObjectHideFlags: 0
@@ -28208,6 +28301,7 @@ MonoBehaviour:
   neighbors:
   - {fileID: 3065664685601852340}
   isWarp: 0
+  selfSearch: 0
 --- !u!1 &9074748709120012143
 GameObject:
   m_ObjectHideFlags: 0
@@ -28311,6 +28405,7 @@ MonoBehaviour:
   - {fileID: 6006882632522293945}
   - {fileID: 4032748280172760483}
   isWarp: 0
+  selfSearch: 0
 --- !u!4 &9152882760598573226
 Transform:
   m_ObjectHideFlags: 0
