@@ -62,6 +62,7 @@ public class greenGhost : GhostBase
                 return step; // return the next step node towards target
             }
             foreach(Transform neighbourTransform in crrnt.neighbors){ // loop through neighbours
+                Debug.DrawLine(crrnt.transform.position, neighbourTransform.position, Color.yellow, 1f,false);
                 Node neighbour = neighbourTransform.GetComponent<Node>(); // convert Transform into Node
                 if(!popped.Contains(neighbour)) // node has not been checked!
                 {
@@ -150,7 +151,9 @@ public class greenGhost : GhostBase
             targetNode = chooseNextNode(currentNode, target); // choose next node to go towards
             state = ghostState.moving;
         }
-        if(targetNode == null){ // RE DECIDE
+
+
+        if(targetNode == null){ // RE DECIDE if target is null
 		    state = ghostState.deciding;
         } else {
             direction = (targetNode.transform.position - transform.position).normalized; // if target is at 10 and im at 0, i need to walk 10 steps [target(10) - t.p(0) = 10)
