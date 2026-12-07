@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class pinkGhost : GhostBase
 {
@@ -300,10 +301,15 @@ public class pinkGhost : GhostBase
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
                 Debug.Log(targetNode.name+" targetNode behind a wall! Im "+name);
+                pinged = true;
                 rb.AddForce(Vector3.up * 400, ForceMode.Force); // move ghost
             } else if(Vector3.Distance(transform.position, targetNode.transform.position) > 35.0f){
                 rb.AddForce(Vector3.up * 400, ForceMode.Force); // move ghost
+                pinged = true;
             }
+        } else
+        {
+            pinged = false;
         }
 
         // Individuality

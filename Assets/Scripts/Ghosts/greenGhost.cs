@@ -53,7 +53,7 @@ public class greenGhost : GhostBase
         while (toVisit.Count > 0)
         {
             Node crrnt = toVisit.Dequeue(); // Dequeue() removes the most recent value inside Queue and outputs it, therefore holding it in Node "it")
-            Debug.Log("reading Node: "+crrnt.name);
+            //Debug.Log("reading Node: "+crrnt.name);
             if(crrnt == target){
                 Node step = target; // set step at the last node (end goal)
                 while (cameFrom[step] != current){ // check the links all the way back to current node
@@ -91,10 +91,12 @@ public class greenGhost : GhostBase
 
         return nearest;
     }
+    // add 
     void Start()
     {
-	int i = 7;
-        node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
+        // add 
+        // base.Start()  
+        // ^^^^^^^^ IN ANY FUNCTION YOU NEED THIS so the GhostBase functions run
         tackleCount = tackleDelay; 
         timeLeft = reviveTime;
         // transition
@@ -209,16 +211,17 @@ public class greenGhost : GhostBase
             }
         }
         // ATTACK MODE
-        //if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 20.0f && !tagged && !powerUp.poweredUP && state != ghostState.tackling && !retreating){
-        //    state = ghostState.attacking;
-        //    direction = PacmanMove.centerAxis - transform.position;
-        //    rb.AddForce(direction.normalized * 0.1f, ForceMode.Force); // move ghost
-        //    rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
-        //} else if(state == ghostState.attacking) {
-        //    currentNode = findNearestNode(transform.position);//reset current node
-        //    state = ghostState.deciding;
+        //if(trgtPoint){
+        //    if(Vector3.Distance(trgtPoint.position, transform.position) < 40.0f && !tagged && !powerUp.poweredUP && state != ghostState.tackling && !retreating){
+        //        state = ghostState.attacking;
+        //        direction = PacmanMove.centerAxis - transform.position;
+        //        rb.AddForce(direction.normalized * 0.1f, ForceMode.Force); // move ghost
+        //        rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
+        //    } else if(state == ghostState.attacking) {
+        //        currentNode = findNearestNode(transform.position);//reset current node
+        //        state = ghostState.deciding;
+        //    }
         //}
-        
         // texture change
         if (tagged && countdown)
         {
@@ -281,11 +284,11 @@ public class greenGhost : GhostBase
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
                 //Debug.Log("target node is behind a wall");	
-                rb.AddForce(Vector3.up * 70, ForceMode.Force); // move ghost
+                rb.AddForce(Vector3.up * 170, ForceMode.Force); // move ghost
             } 
-            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 35.0f){
+            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 15.0f && rb.linearVelocity.magnitude < 10f){
                 //Debug.Log("target node is far away");	
-                rb.AddForce(Vector3.up * 70, ForceMode.Force); // move ghost
+                rb.AddForce(Vector3.up * 170, ForceMode.Force); // move ghost
             }
 	    }
         // Fallback for if currentNode is behind a wall
