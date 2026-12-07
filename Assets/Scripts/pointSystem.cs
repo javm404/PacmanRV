@@ -7,6 +7,7 @@ public class pointSystem : MonoBehaviour
     public static List<Transform> points = new List<Transform>();
     public Transform pointsParent;
     public scoreCount scoreCount; // to fetch scoreCount UpdateScoreCounter() method
+    public TreeBlossoms treeBlossoms;
     int index;
     bool invert;
     void Start()
@@ -18,6 +19,7 @@ public class pointSystem : MonoBehaviour
     void OnTriggerEnter(Collider collision)
     {
         if(collision.gameObject.CompareTag("Point")){
+            totalPoints ++;
             scoreCount.score += 100;
             scoreCount.UpdateScoreCounter();
 	        points.Remove(collision.gameObject.transform); // remove touched point from list
@@ -35,6 +37,17 @@ public class pointSystem : MonoBehaviour
                 }
             }
             AudioManager.instance.playSFX(AudioManager.instance.pointPickups[index], null);
+            if(totalPoints == 50)
+            {
+                treeBlossoms.Spawn();
+            } else if(totalPoints == 100)
+            {
+                treeBlossoms.Spawn();
+            } else if(totalPoints == 150)
+            {
+                treeBlossoms.Spawn();
+                treeBlossoms.Spawn();
+            }
         }
     }
 }

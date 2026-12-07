@@ -211,10 +211,10 @@ public class orangeGhost : GhostBase
             }
         }
         // Back off behaviour
-        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 55.5f && !tagged && !powerUp.poweredUP && !retreating && !hissLock){
+        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 45.5f && !tagged && !powerUp.poweredUP && !retreating && !hissLock){
             state = ghostState.attacking;
             direction = transform.position - PacmanMove.centerAxis;
-            rb.AddForce(direction * 450f, ForceMode.Force); // move ghost
+            rb.AddForce(direction * 250f, ForceMode.Force); // move ghost
             if(!hissLock && !deathBehaviour.respawning && !tagged){
                 AudioManager.instance.playSFX(AudioManager.instance.catHiss, null);
                 hissLock = true;
@@ -292,7 +292,7 @@ public class orangeGhost : GhostBase
                 Debug.Log(targetNode.name+" targetNode behind a wall! Im "+name);
                 rb.AddForce(Vector3.up * 300, ForceMode.Force); // move up ghost
             } 
-            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 35.0f){
+            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 45.0f){
                 rb.AddForce(Vector3.up * 300, ForceMode.Force); // move up ghost
             }
 	    }

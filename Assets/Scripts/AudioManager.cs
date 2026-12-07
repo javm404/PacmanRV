@@ -5,7 +5,7 @@ using System.Collections;
 
 public class AudioManager : MonoBehaviour
 {
-    private const string GameSceneName = "SampleScene";
+    private const string GameSceneName = "witnessBounce";
 
     [SerializeField] private Slider volumeSlider;
     [SerializeField] private AudioClip menuMusic;

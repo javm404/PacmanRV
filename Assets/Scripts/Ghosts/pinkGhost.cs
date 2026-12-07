@@ -331,7 +331,6 @@ public class pinkGhost : GhostBase
                 // chase pacman VERY fast
                 speedModifier = 1000;
                 nextPhase = clockPhase.speedup;
-                Time.timeScale = 1.2f;
             }
         } else {
             speedModifier = 450;

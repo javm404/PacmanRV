@@ -80,10 +80,10 @@ public class PacmanMove : MonoBehaviour
         if(deathBehaviour.respawning == false){
             if(rb.linearVelocity.y > 0.4f && !grounded()){ // going up
                 //Debug.Log("going up!");
-                rb.AddForce(Vector3.down * gravityStrength * 1f, ForceMode.Acceleration);
+                rb.AddForce(Vector3.down * gravityStrength * 0.8f, ForceMode.Acceleration);
             } else if(!grounded()){ // going down
                 //Debug.Log("going down");
-                rb.AddForce(Vector3.down * gravityStrength * 2.5f, ForceMode.Acceleration);
+                rb.AddForce(Vector3.down * gravityStrength * 2f, ForceMode.Acceleration);
             } else {
                 rb.AddForce(Vector3.down * gravityStrength * 1f, ForceMode.Acceleration);
             }
@@ -97,9 +97,9 @@ public class PacmanMove : MonoBehaviour
                 //Debug.Log("Grounded");
                 // define damping level
                 if(BoardRotate.rotatingBoard){
-                    rb.linearDamping = 2f;
+                    rb.linearDamping = 3f;
                 } else {
-                    rb.linearDamping = 6f;
+                    rb.linearDamping = 5f;
                 }
                 // Make pacman move
                 if(Mathf.Abs(inputHr) >= Mathf.Abs(inputVr)) // is pressing Horizontal keys 
