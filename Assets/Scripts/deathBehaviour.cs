@@ -7,6 +7,7 @@ using TMPro;
 public class deathBehaviour : MonoBehaviour
 {
     public bool active = true;
+    public bool deathEnabled = true;
     public int lives = 2;
     public GameObject[] lifes;
     public TextMeshPro lifeCounterText;
@@ -50,12 +51,12 @@ public class deathBehaviour : MonoBehaviour
 
     void OnCollisionEnter(Collision collision) // trigger on collision
     { 
-        if (active && collision.gameObject.CompareTag("Ghost"))
+        if (active && collision.gameObject.CompareTag("Ghost") && deathEnabled)
         {
             GhostBase ghost = collision.gameObject.GetComponent<GhostBase>();
             if (ghost != null && !ghost.tagged)
             {
-                if(!powerUp.poweredUP && active)
+                if(!powerUp.poweredUP)
                 {
                     if(lives <=0){
                         gameOver = true;

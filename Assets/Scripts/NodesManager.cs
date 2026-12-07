@@ -21,17 +21,17 @@ public class NodesManager : MonoBehaviour
 		}
 		
 		// DISPLAY NODES
-		//Gizmos.color = Color.orange;
-		//foreach(Transform t in children){
-		//	if(i == 0){
-		//		i+=1;
-		//		continue;
-		//	} else {
-		//		Handles.Label(t.position,t.name);
-		//		Gizmos.DrawWireSphere(t.position, 4f);	
-		//	}
-		//	i+=1;
-		//}
+		Gizmos.color = Color.orange;
+		foreach(Transform t in children){
+			if(i == 0){
+				i+=1;
+				continue;
+			} else {
+				Handles.Label(t.position,t.name);
+				Gizmos.DrawWireSphere(t.position, 4f);	
+			}
+			i+=1;
+		}
 		
 	}
 }

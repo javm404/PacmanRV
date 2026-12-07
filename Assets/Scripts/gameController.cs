@@ -139,7 +139,7 @@ public class gameController : closeUpCamera
             tyText.SetActive(true);
             optionsWinText.SetActive(true);
             Debug.Log("You won!");
-            if(walls.position.y > -22){
+            if(walls.position.y > -80){
                 mod += Time.deltaTime / 10;
                 y = y - mod;
                 // change walls

@@ -53,6 +53,7 @@ public class greenGhost : GhostBase
         while (toVisit.Count > 0)
         {
             Node crrnt = toVisit.Dequeue(); // Dequeue() removes the most recent value inside Queue and outputs it, therefore holding it in Node "it")
+            Debug.Log("reading Node: "+crrnt.name);
             if(crrnt == target){
                 Node step = target; // set step at the last node (end goal)
                 while (cameFrom[step] != current){ // check the links all the way back to current node
@@ -205,15 +206,15 @@ public class greenGhost : GhostBase
             }
         }
         // ATTACK MODE
-        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 20.0f && !tagged && !powerUp.poweredUP && state != ghostState.tackling && !retreating){
-            state = ghostState.attacking;
-            direction = PacmanMove.centerAxis - transform.position;
-            rb.AddForce(direction.normalized * 0.1f, ForceMode.Force); // move ghost
-            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
-        } else if(state == ghostState.attacking) {
-            currentNode = findNearestNode(transform.position);//reset current node
-            state = ghostState.deciding;
-        }
+        //if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 20.0f && !tagged && !powerUp.poweredUP && state != ghostState.tackling && !retreating){
+        //    state = ghostState.attacking;
+        //    direction = PacmanMove.centerAxis - transform.position;
+        //    rb.AddForce(direction.normalized * 0.1f, ForceMode.Force); // move ghost
+        //    rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
+        //} else if(state == ghostState.attacking) {
+        //    currentNode = findNearestNode(transform.position);//reset current node
+        //    state = ghostState.deciding;
+        //}
         
         // texture change
         if (tagged && countdown)
