@@ -3,140 +3,30 @@ using System.Collections.Generic;
 
 public class orangeGhost : GhostBase
 {
-    public Transform pacman;
-    public Transform spawn;
-    public Vector3 mission;
-    //private Vector3 target;
-    public Rigidbody rb;
-    public float speed; 
-    public float gravityStrength;
-    public float maxSpeed = 80f;
-    // REMOVED: public bool tagged = false; (now in GhostBase)
-    public float reviveTime = 4.0f;
-    public float timeLeft;
-    bool countdown = false;
-    Vector3 direction;
-    float distance;
-    Dictionary<Renderer, Material> originalMaterial = new Dictionary<Renderer, Material>();
-    public Material deadGhostMaterial;
-    public Material sickGhostMaterial;
+    [Header("----- Cat Individuality ------------------------------------------------------------------------")]
     public Material orangeQuirkMaterial;
-   // transition while reviving
-    Renderer ghostRend;
-    public Material blend;
-    public float transition;
-
-    // REMOVED: public enum ghostState { deciding, moving, attacking, tackling } (now in GhostBase)
-    public bool airbone;
-    // REMOVED: public ghostState state; (now in GhostBase)
-    public bool outOfSpawn = false;
-    public Node currentNode;
-    public Node targetNode;
-    float closestDistance = Mathf.Infinity;
-    Node node;
-    public LayerMask wallLayer;
-    public GameObject orangeSpots;
     public Node[] cornerNodes;
     Transform closestSpot;
     public float retreatCount = 0f;
     public float retreatAmnt = 3.0f;
     public bool inRetreat = false;
     public bool retreating = false;
-    public Transform personalCorner;
     private Coroutine purrLoop;
     public bool meowLock;
     public bool hissLock;
-    public AudioSource loopSource;
 
-    // Define the ghost's next step with Breadth First Search
-    Node chooseNextNode(Node current, Node target) // returns next viable node towards target
+    public override void Start()
     {
-        Queue<Node> toVisit = new Queue<Node>(); // create a queue LIST called toVisit
-        HashSet<Node> popped = new HashSet<Node>(); // create a HashSet LIST called popped
-        Dictionary<Node, Node> cameFrom = new Dictionary<Node, Node>(); // create a Dictionary LIST called cameFrom
-        if(current == target){
-            return null; // no movement needed, ghost is at target node
-        }
-	    toVisit.Enqueue(current);
-        popped.Add(current); // saw all the neighbours, crrnt node has been visited.
-        while (toVisit.Count > 0)
-        {
-            Node crrnt = toVisit.Dequeue(); // Dequeue() removes the most recent value inside Queue and outputs it, therefore holding it in Node "it")
-            if(crrnt == target){
-                Node step = target; // set step at the last node (end goal)
-                while (cameFrom[step] != current){ // check the links all the way back to current node
-                    step = cameFrom[step];
-                }
-                return step; // return the next step node towards target
-            }
-            foreach(Transform neighbourTransform in crrnt.neighbors){ // loop through neighbours
-                Node neighbour = neighbourTransform.GetComponent<Node>(); // convert Transform into Node
-                if(!popped.Contains(neighbour)) // node has not been checked!
-                {
-                    toVisit.Enqueue(neighbour); // add this neighbour to queue
-                    popped.Add(neighbour);
-                    cameFrom[neighbour] = crrnt; // neighbour Node exists and it came from crrnt
-                }
-            }
-        }
-        return null; // fallback, taget is unreachable
+        base.Start();
     }
 
-    // returns closest node to defined Vector3 position
-    Node findNearestNode(Vector3 missionPosition)
-    {
-        Node nearest = null;
-        closestDistance = Mathf.Infinity;
-
-        foreach (Node node in NodesManager.allNodes)
-        {
-            float distance = Vector3.Distance(node.transform.position, missionPosition);
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                nearest = node;
-            }
-        }
-
-        return nearest;
-    }
-
-    void Start()
-    {
-        int i = 7;
-        node = GameObject.Find("MapNode ("+i+")").GetComponent<Node>();
-        // transition
-        ghostRend = GetComponentInChildren<Renderer>();
-        blend = new Material(GetComponentInChildren<Renderer>().sharedMaterial.shader);        blend.SetFloat("_Surface", 1); // 1 = Transparent
-        blend.SetFloat("_Blend", 0);   // 0 = Alpha
-        blend.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-        blend.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-        blend.SetInt("_ZWrite", 0);
-        blend.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-        blend.renderQueue = 3000;	
-        timeLeft = reviveTime;
-        foreach (Renderer r in GetComponentsInChildren<Renderer>())
-        {
-            originalMaterial[r] = r.material;
-        }
-    }
-
-    void Update()
+    public override void Update()
     {
         // DEFINE MISSION LOGIC
-        if(deathBehaviour.respawning && !tagged) // pacman died, reposition
-        {
-            mission = personalCorner.position;
-        }
-        else if(tagged) // died, back to spawn
-        {
-            mission = spawn.position;
-        } 
-        else if(!powerUp.poweredUP && !tagged && !retreating) // feeling good, chase pacman
-        {
-            mission = PacmanMove.centerAxis;
-        }
-        else if(retreating) // invaded personal space, retreat
+        base.Update();
+        
+        // individual thinking:
+        if(retreating) // go to retreat spot
         { 
             if(closestSpot){
                 mission = closestSpot.position;
@@ -144,11 +34,7 @@ public class orangeGhost : GhostBase
                 mission = personalCorner.transform.position;
             }
         }
-        else // feeling scared, run away from pacman
-        {
-            Vector3 awayDirection = (transform.position - pacman.position).normalized;
-            mission = transform.position + awayDirection * 50f;
-        }
+
         // DECIDE MODE
         if(state == ghostState.deciding) // go through next step logic
         {
