@@ -8,34 +8,17 @@ public class redGhost : GhostBase
     // Audio related
     public bool screamLock;
     private Coroutine tensionLoop;
+    // END OF VARIABLES
+
     public override void Start()
     {
         base.Start();
     }
-
     public override void Update()
     {
         // DEFINE MISSION LOGIC
         base.Update();
-        
-        // DECIDING MODE
-        if(state == ghostState.deciding) // go through next step logic
-        {
-            Node target = findNearestNode(mission); // get closest node to mission(current Target position)
-            //Debug.Log(findNearestNode(mission).name);
-            targetNode = chooseNextNode(currentNode, target); // choose next node to go towards
-            state = ghostState.moving;
-        }
-        if(targetNode == null)
-        {
-            state = ghostState.deciding;
-        } else {
-            direction = (targetNode.transform.position - transform.position).normalized; // if target is at 10 and im at 0, i need to walk 10 steps [target(10) - t.p(0) = 10)
-            float disFromWarp = Vector3.Distance(transform.position, targetNode.transform.position);
-            if(targetNode.isWarp && disFromWarp > 50){
-                direction = (targetNode.transform.position + transform.position).normalized;
-            }
-        }
+        // Debug Lines
         Debug.DrawLine(
             transform.position,
             mission,
@@ -43,47 +26,11 @@ public class redGhost : GhostBase
             0.2f,
             false
         );
-        // check if airbone
-        if(transform.position.y > 30.0f){
-            airbone = false;
-        } else {
-            airbone = true;
-        }
     }
 
-    void FixedUpdate()
+    public override void FixedUpdate()
     {
-        // null currentNode fallback
-        if(currentNode == null)
-        {
-            currentNode = findNearestNode(transform.position);
-        }
-
-        // Gravity
-        if(airbone == true){
-            rb.AddForce(Vector3.down * gravityStrength * 2.5f, ForceMode.Acceleration);
-        } else if(powerUp.poweredUP && airbone) { // force ghost grounded when sick
-            rb.AddForce(Vector3.down * gravityStrength * 80f, ForceMode.Acceleration);
-        } else {
-            rb.AddForce(Vector3.down * gravityStrength, ForceMode.Acceleration);
-        }
-
-        // MOVE MODE
-        if(targetNode){
-            Vector3 a = transform.position;a.y=0;
-            Vector3 b = targetNode.transform.position;b.y=0;
-            if(state == ghostState.moving && Vector3.Distance(a, b) < 6.0f){
-                state = ghostState.deciding;
-                currentNode = targetNode; // reached the target node, change current to target 
-                closestDistance = Mathf.Infinity; // reset closest distance
-            }
-            else if(state == ghostState.moving)
-            {
-                rb.AddForce(direction * speed, ForceMode.Force); // move ghost
-                rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
-
-            }
-        }
+        base.FixedUpdate();
 
         // Attack behaviour
         if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 38.0f && !tagged && name == "REDghost" && !powerUp.poweredUP)

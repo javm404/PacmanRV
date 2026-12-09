@@ -21,8 +21,13 @@ public class GhostBase : MonoBehaviour
     public Vector3 mission;
     public Vector3 direction;
     public bool airbone;
+    public Node currentNode;
+    public Node targetNode;
+    public float closestDistance = Mathf.Infinity;
+
     [Header("Revive related:")]
     public bool tagged = false;
+    public bool outOfSpawn = false;
     public bool countdown = false;
     public float timeLeft;
 
@@ -43,12 +48,6 @@ public class GhostBase : MonoBehaviour
     public Renderer ghostRend;
     public Material blend;
     public float transition;
-
-    // other other
-    public bool outOfSpawn = false;
-    public Node currentNode;
-    public Node targetNode;
-    public float closestDistance = Mathf.Infinity;
 
     // debug 
     public bool pinged;
@@ -137,14 +136,71 @@ public class GhostBase : MonoBehaviour
         {
             mission = spawn.position;
         } 
-        else if(!powerUp.poweredUP && !tagged && entity !="bouquet") // feeling good, lets chase pacman
+        else if(!powerUp.poweredUP && !tagged && entity !="flowers") // feeling good, lets chase pacman
         {
             mission = PacmanMove.centerAxis;
         }
-        else if(powerUp.poweredUP) // feeling spooked, pacman is powered up
+        else if(powerUp.poweredUP && entity != "flowers") // feeling spooked, pacman is powered up
         {
             Vector3 awayDirection = (transform.position - pacman.position).normalized;
             mission = transform.position + awayDirection * 50f;
+        }
+
+        // HANDLE DECIDING MODE // (next place to go, either node or smth else if airbone)
+        
+        if(currentNode == null){currentNode = findNearestNode(transform.position);} // null currentNode fallback
+
+        if(state == ghostState.deciding) 
+        { // go through next step logic
+            Node target = findNearestNode(mission); // get closest node to mission(current Target position)
+            //Debug.Log(findNearestNode(mission).name);
+            targetNode = chooseNextNode(currentNode, target); // choose next node to go towards
+            state = ghostState.moving;
+        }
+        if(targetNode == null)
+        {
+            state = ghostState.deciding;
+        } else {
+            direction = (targetNode.transform.position - transform.position).normalized; // if target is at 10 and im at 0, i need to walk 10 steps [target(10) - t.p(0) = 10)
+            float disFromWarp = Vector3.Distance(transform.position, targetNode.transform.position);
+            if(targetNode.isWarp && disFromWarp > 50){
+                direction = (targetNode.transform.position + transform.position).normalized;
+            }
+        }
+
+        // check if airbone
+        if(transform.position.y > 30.0f){
+            airbone = false;
+        } else {
+            airbone = true;
+        }
+    }
+
+    public virtual void FixedUpdate()
+    {
+        // GRAVITY
+        if(airbone == true && entity != "flowers"){
+            rb.AddForce(Vector3.down * gravityStrength * 3f, ForceMode.Acceleration);
+        } else if(powerUp.poweredUP && airbone) { // force ghost grounded when sick
+            rb.AddForce(Vector3.down * gravityStrength * 80f, ForceMode.Acceleration);
+        } else {
+            rb.AddForce(Vector3.down * gravityStrength, ForceMode.Acceleration);
+        }
+        // MOVE MODE (nodes)
+        if(targetNode){
+            Vector3 a = transform.position;a.y=0;
+            Vector3 b = targetNode.transform.position;b.y=0;
+            if(state == ghostState.moving && Vector3.Distance(a, b) < 10.0f){
+                state = ghostState.deciding;
+                currentNode = targetNode; // reached the target node, change current to target 
+                closestDistance = Mathf.Infinity; // reset closest distance
+            }
+            else if(state == ghostState.moving)
+            {
+                rb.AddForce(direction * speed, ForceMode.Force); // move ghost
+                rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
+
+            }
         }
 
     }

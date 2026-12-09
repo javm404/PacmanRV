@@ -14,6 +14,7 @@ public class orangeGhost : GhostBase
     private Coroutine purrLoop;
     public bool meowLock;
     public bool hissLock;
+    // END OF VARIABLES
 
     public override void Start()
     {
@@ -24,7 +25,6 @@ public class orangeGhost : GhostBase
     {
         // DEFINE MISSION LOGIC
         base.Update();
-        
         // individual thinking:
         if(retreating) // go to retreat spot
         { 
@@ -34,68 +34,20 @@ public class orangeGhost : GhostBase
                 mission = personalCorner.transform.position;
             }
         }
-
-        // DECIDE MODE
-        if(state == ghostState.deciding) // go through next step logic
-        {
-            Node target = findNearestNode(mission); // get closest node to mission(current Target position)
-            //Debug.Log(findNearestNode(mission).name);
-            targetNode = chooseNextNode(currentNode, target); // choose next node to go towards
-            state = ghostState.moving;
-        }
-        if(targetNode == null) // REDECIDE
-        {
-		    state = ghostState.deciding;
-        } else {
-            direction = (targetNode.transform.position - transform.position).normalized; // if target is at 10 and im at 0, i need to walk 10 steps [target(10) - t.p(0) = 10)
-            float disFromWarp = Vector3.Distance(transform.position, targetNode.transform.position);
-            if(targetNode.isWarp && disFromWarp > 50){
-                direction = (targetNode.transform.position + transform.position).normalized;
-            }
-        }
+        // Debug lines
         Debug.DrawLine(
             transform.position,
             mission,
             Color.orange,
             0.1f,
             false
-            );
-        // check if airbone
-        if(transform.position.y > 30.0f){
-            airbone = false;
-        } else {
-            airbone = true;
-        }
+        );
     }
 
-    void FixedUpdate()
+    public override void FixedUpdate()
     {
-        // GRAVITY
-        if(airbone == true){
-                rb.AddForce(Vector3.down * gravityStrength * 2.5f, ForceMode.Acceleration);
-        } else if(powerUp.poweredUP && airbone) { 
-                rb.AddForce(Vector3.down * gravityStrength * 80f, ForceMode.Acceleration); // force ghost grounded when sick
-        } else {
-                rb.AddForce(Vector3.down * gravityStrength, ForceMode.Acceleration);
-        }
+        base.FixedUpdate();
 
-        // MOVE MODE
-        if(targetNode){
-            Vector3 a = transform.position;a.y=0;
-            Vector3 b = targetNode.transform.position;b.y=0;
-            if(state == ghostState.moving && Vector3.Distance(a, b) < 6.0f)
-            {
-                state = ghostState.deciding;
-                currentNode = targetNode; // reached the target node, change current to target 
-                closestDistance = Mathf.Infinity; // reset closest distance
-            }
-            else if(state == ghostState.moving)
-            {
-                rb.AddForce(direction * speed, ForceMode.Force); // move ghost
-                rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
-
-            }
-        }
         // Back off behaviour
         if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 45.5f && !tagged && !powerUp.poweredUP && !retreating && !hissLock){
             state = ghostState.attacking;
