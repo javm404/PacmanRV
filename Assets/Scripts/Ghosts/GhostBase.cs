@@ -46,6 +46,7 @@ public class GhostBase : MonoBehaviour
     public Renderer ghostRend;
     public Material blend;
     public float transition;
+    public Material quirkMaterial;
 
     // handle mission overrite
     public string missionOverridden = null;
@@ -204,6 +205,101 @@ public class GhostBase : MonoBehaviour
                 rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
 
             }
+        }
+        // HANDLE RESPAWN LOGIC
+        if(countdown && tagged && timeLeft > 0.0f){
+            timeLeft -= Time.deltaTime;
+        } else if(tagged && countdown){
+            timeLeft = reviveTime;
+            countdown = false;
+            tagged = false;
+        }
+        if(outOfSpawn && state == ghostState.deciding){
+            currentNode = findNearestNode(transform.position);
+        }
+
+        // HANDLE TAGGED TEXTURE CHANGE
+        if (tagged && countdown)
+        {
+            transition += Time.fixedDeltaTime / reviveTime;
+            float t = Mathf.Clamp01(transition);
+            foreach (Renderer r in GetComponentsInChildren<Renderer>())
+            {
+                Material mat = new Material(deadGhostMaterial);
+                Color c = Color.Lerp(deadGhostMaterial.color, originalMaterial[r].color, t);
+                c.a = Mathf.Lerp(0.35f, 1.0f, t);
+
+                if (mat.HasProperty("_BaseColor"))
+                    mat.SetColor("_BaseColor", c);
+                if (mat.HasProperty("_Color"))
+                    mat.SetColor("_Color", c);
+
+                r.material = mat;
+            }
+        }
+        else
+        {
+            transition = 0f;
+
+            if (tagged)
+            {
+                foreach (Renderer r in GetComponentsInChildren<Renderer>())
+                    r.material = deadGhostMaterial;
+            }
+            else if (powerUp.poweredUP)
+            {
+                foreach (Renderer r in GetComponentsInChildren<Renderer>())
+                    r.material = sickGhostMaterial;
+            }
+            else if ((state == ghostState.tackling && entity == "clock") || (state == ghostState.attacking && entity == "death"))
+            {
+                GetComponentInChildren<Renderer>().material = quirkMaterial;
+            }
+            else
+            {
+                foreach (Renderer r in GetComponentsInChildren<Renderer>())
+                    r.material = originalMaterial[r];
+            }
+        }
+
+        // HANDLE WALLBLOCK FALLBACKS
+        if(targetNode){ 
+            Vector3 myPosXZ = transform.position; myPosXZ.y = 0;
+            Vector3 trgtPosXZ = targetNode.transform.position; trgtPosXZ.y = 0;
+            RaycastHit hit2;
+            if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
+                Debug.Log(targetNode.name+" targetNode behind a wall! Im "+name);
+                rb.AddForce(Vector3.up * 400, ForceMode.Force); // make ghost go upwards when targetNode is behind a wall
+            } 
+            else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 35.0f){
+                rb.AddForce(Vector3.up * 400, ForceMode.Force); // make ghost go upwards when far away enough from targetNode
+            }
+	    }
+        // Fallback for if currentNode is behind a wall
+        if(state == ghostState.moving && Physics.Linecast(transform.position, currentNode.transform.position, wallLayer)){
+            //Debug.Log("current node is behind a wall, changing reference");	
+            currentNode = findNearestNode(transform.position);
+            state = ghostState.deciding;
+        } 
+    }
+
+    // respawn countdown start & reset logic
+    public virtual void OnTriggerEnter(Collider other)
+    {
+        // check if inside spawn
+        if(tagged && other.CompareTag("Spawn")){
+            countdown = true;
+	        outOfSpawn = false;
+        }
+    }
+    public virtual void OnTriggerExit(Collider other)
+    {
+        if(tagged && other.CompareTag("Spawn")){ // exited spawn
+            countdown = false;
+            timeLeft = reviveTime;
+            state = ghostState.deciding;
+            outOfSpawn = true;
+
         }
     }
 }

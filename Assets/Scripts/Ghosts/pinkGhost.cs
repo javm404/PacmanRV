@@ -22,6 +22,7 @@ public class pinkGhost : GhostBase
     
     public override void Start()
     {
+        quirkMaterial = pinkQuirkMaterial;
         tackleCount = tackleDelay; 
         speedModifier = speed;
         base.Start();
@@ -33,22 +34,19 @@ public class pinkGhost : GhostBase
         // individual thinking:
         if(!powerUp.poweredUP && !tagged && mission == PacmanMove.centerAxis) // instead of chasing eye, chase a couple of nodes ahead
         {
-            mission = findNearestNode(PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity.normalized * 40).transform.position;
-            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) <= 80.0f){ // very close, go spot on
+            mission = findNearestNode(PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity.normalized * 80).transform.position;
+            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) <= 40.0f){ // very close, go spot on
                 mission = PacmanMove.centerAxis;
-            } else if(Vector3.Distance(transform.position, PacmanMove.centerAxis) >= 250.0f){ // very far, predict further
-                mission = findNearestNode(PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity.normalized * 250).transform.position;
+            } else if(Vector3.Distance(transform.position, PacmanMove.centerAxis) >= 200.0f){ // very far, predict further
+                mission = findNearestNode(PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity.normalized * 400).transform.position;
             }
         }
-
-
         // check if airbone (clock needs to be less sensitive)
-        if(transform.position.y < 60.0f){
+        if(transform.position.y < 70.0f){
             airbone = false;
         } else {
             airbone = true;
         }
-
         // Debug lines
         Debug.DrawLine(
             transform.position,
@@ -59,62 +57,46 @@ public class pinkGhost : GhostBase
         );
         Debug.DrawLine(PacmanMove.centerAxis, PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity, Color.pink, 0.1f, false);
     }
-    
     public override void FixedUpdate()
     {   
         base.FixedUpdate();
-
+        // Individuality
+        // *default attack behaviour (go straight towards eye when close enough)
+        // trigger tackling ability
+        if(airbone == true && !tagged && gameController.win == false && deathBehaviour.respawning == false){
+            rb.AddForce(Vector3.down * gravityStrength * -20f, ForceMode.Acceleration);
+            state = ghostState.tackling;
+        }
         // keep clock grounded when slow
         if(currentClockPhase == clockPhase.slowdown){
             rb.AddForce(Vector3.down * gravityStrength * 5f, ForceMode.Acceleration);
         }
-
-        // Attack behaviour (use default)
-
-
-        // In FixedUpdate() - replace the texture fade + state blocks with this:
-        if (tagged && countdown)
-        {
-            transition += Time.fixedDeltaTime / reviveTime;
-            float t = Mathf.Clamp01(transition);
-
-            foreach (Renderer r in GetComponentsInChildren<Renderer>())
+        // clock timer quirk
+        if(!deathBehaviour.respawning && !tagged && currentClockPhase != clockPhase.alarm){
+            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 67f && !tagged && !powerUp.poweredUP)
             {
-                Material mat = new Material(deadGhostMaterial);
-                Color c = Color.Lerp(deadGhostMaterial.color, originalMaterial[r].color, t);
-                c.a = Mathf.Lerp(0.35f, 1.0f, t);
-
-                if (mat.HasProperty("_BaseColor"))
-                    mat.SetColor("_BaseColor", c);
-                if (mat.HasProperty("_Color"))
-                    mat.SetColor("_Color", c);
-
-                r.material = mat;
+                // close to pacman slowdown
+                clockTimer = clockTime;
+                Time.timeScale = 0.55f;
+                nextPhase = clockPhase.slowdown;
+            } else if(clockTimer > 0) {
+                // countdown
+                clockTimer -= Time.deltaTime;
+                speedModifier = 300;
+                nextPhase = clockPhase.ticking;
+                Time.timeScale = 1f;
+            } else {
+                // chase pacman VERY fast
+                Time.timeScale = 1.1f;
+                speedModifier = 1000;
+                nextPhase = clockPhase.speedup;
             }
+        } else {
+            speedModifier = 450;
         }
-        else
-        {
-            transition = 0f;
-
-            if (tagged)
-            {
-                foreach (Renderer r in GetComponentsInChildren<Renderer>())
-                    r.material = deadGhostMaterial;
-            }
-            else if (powerUp.poweredUP)
-            {
-                foreach (Renderer r in GetComponentsInChildren<Renderer>())
-                    r.material = sickGhostMaterial;
-            }
-            else if (state == ghostState.tackling)
-            {
-                GetComponentInChildren<Renderer>().material = pinkQuirkMaterial;
-            }
-            else
-            {
-                foreach (Renderer r in GetComponentsInChildren<Renderer>())
-                    r.material = originalMaterial[r];
-            }
+        // guarantee that time goes back to normal:
+        if(currentClockPhase != clockPhase.slowdown && currentClockPhase != clockPhase.speedup){
+            Time.timeScale = 1f;
         }
 	
         // SFX
@@ -132,71 +114,7 @@ public class pinkGhost : GhostBase
                 currentClockPhase = clockPhase.none;
             }
         }
-
-       	// respawn logic FixedUpdate
-        if(countdown && tagged && timeLeft > 0.0f){
-            timeLeft -= Time.deltaTime;
-        } else if(tagged && countdown){
-            timeLeft = reviveTime;
-            countdown = false;
-            tagged = false;
-        }
-        // spot where u are if out of spawn
-        if(outOfSpawn && state == ghostState.deciding){
-            currentNode = findNearestNode(transform.position);
-        }
-
-        // Fallback for if targetNode is behind a wall
-        if(targetNode){
-            RaycastHit hit2;
-            if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
-                Debug.Log(targetNode.name+" targetNode behind a wall! Im "+name);
-                pinged = true;
-                rb.AddForce(Vector3.up * 400, ForceMode.Force); // move ghost
-            } else if(Vector3.Distance(transform.position, targetNode.transform.position) > 35.0f){
-                rb.AddForce(Vector3.up * 400, ForceMode.Force); // move ghost
-                pinged = true;
-            }
-        } else
-        {
-            pinged = false;
-        }
-
-        // Individuality
-        if(airbone == true && !tagged && gameController.win == false && deathBehaviour.respawning == false){
-            rb.AddForce(Vector3.down * gravityStrength * -20f, ForceMode.Acceleration);
-            state = ghostState.tackling;
-        }
-
-        // clock timer quirk
-        if(!deathBehaviour.respawning && !tagged && currentClockPhase != clockPhase.alarm){
-            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 40f)
-            {
-                // close to pacman slowdown
-                clockTimer = clockTime;
-                speedModifier = 400;
-                Time.timeScale = 0.70f;
-                nextPhase = clockPhase.slowdown;
-            } else if(clockTimer > 0) {
-                // countdown
-                clockTimer -= Time.deltaTime;
-                speedModifier = 300;
-                nextPhase = clockPhase.ticking;
-                Time.timeScale = 1f;
-            } else {
-                // chase pacman VERY fast
-                speedModifier = 1000;
-                nextPhase = clockPhase.speedup;
-            }
-        } else {
-            speedModifier = 450;
-        }
-
-        if(currentClockPhase != clockPhase.slowdown && currentClockPhase != clockPhase.speedup){
-            Time.timeScale = 1f;
-        }
-
-        // apply SFX
+        // clock tick sfx
         if(nextPhase != currentClockPhase){
             if(nextPhase == clockPhase.slowdown && clockTimer == clockTime){
                 AudioManager.instance.stopSFX(tickSource);
@@ -209,7 +127,7 @@ public class pinkGhost : GhostBase
             currentClockPhase = nextPhase;
         }
         speed = speedModifier;
-        
+        // clock alarm sfx
         if(state == ghostState.tackling && airbone == true && Vector3.Distance(transform.position, PacmanMove.centerAxis) > 20f && gameController.win == false && deathBehaviour.respawning == false && !tagged){
             if(tackleCount > 0){
                 direction = Vector3.zero;
@@ -224,15 +142,15 @@ public class pinkGhost : GhostBase
             tackleCount = tackleDelay;
         }
 
-            // DEBUG
-            Debug.DrawLine(
-                transform.position,
-                transform.position+direction,
-                Color.red,
-                0.1f,
-                false
-            );
-            if(targetNode != null){
+        // DEBUG
+        Debug.DrawLine(
+            transform.position,
+            transform.position+direction,
+            Color.red,
+            0.1f,
+            false
+        );
+        if(targetNode != null){
             Debug.DrawLine(
                 transform.position,
                 targetNode.transform.position,
@@ -242,23 +160,5 @@ public class pinkGhost : GhostBase
             );
         }
     }
-    // respawn logic
-    void OnTriggerEnter(Collider other)
-    { // is inside spawn
-        if(tagged && other.CompareTag("Spawn")){
-            countdown = true;
-	        outOfSpawn = false;
-        }
-    }
-    void OnTriggerExit(Collider other)
-    { // exited spawn
-        if(tagged && other.CompareTag("Spawn")){
-            Debug.Log("Respawn canceled");
-            countdown = false;
-            timeLeft = reviveTime;
-            state = ghostState.deciding;
-            outOfSpawn = true;
 
-        }
-    }
 }

@@ -49,7 +49,7 @@ public class deathBehaviour : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter(Collision collision) // trigger on collision
+    void OnTriggerEnter(Collider collision) // trigger on collision
     { 
         if (active && collision.gameObject.CompareTag("Ghost") && deathEnabled)
         {
