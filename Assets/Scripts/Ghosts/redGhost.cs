@@ -33,7 +33,7 @@ public class redGhost : GhostBase
         base.FixedUpdate();
 
         // Attack behaviour
-        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 38.0f && !tagged && name == "REDghost" && !powerUp.poweredUP)
+        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 40.0f && !tagged && !powerUp.poweredUP)
         {
             state = ghostState.attacking;
             direction = PacmanMove.centerAxis - transform.position;

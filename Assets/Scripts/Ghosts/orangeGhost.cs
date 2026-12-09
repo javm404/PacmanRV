@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.Collections.Tests.CoreCLR.TestJobs;
 
 public class orangeGhost : GhostBase
 {
@@ -23,16 +24,21 @@ public class orangeGhost : GhostBase
 
     public override void Update()
     {
-        // DEFINE MISSION LOGIC
+        // DEFINE MISSION LOGIC AND PLACE
         base.Update();
         // individual thinking:
         if(retreating) // go to retreat spot
         { 
+            missionOverridden = "retreating";
             if(closestSpot){
                 mission = closestSpot.position;
             } else {
                 mission = personalCorner.transform.position;
             }
+        } 
+        else
+        {
+            missionOverridden = null;
         }
         // Debug lines
         Debug.DrawLine(
@@ -146,6 +152,7 @@ public class orangeGhost : GhostBase
         float minDist = Mathf.Infinity;
         if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 55f)
         {
+            Debug.Log("Invaded personal space!");
             // evaluate closest border spot
             if(closestSpot){
                 mission = closestSpot.position;

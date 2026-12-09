@@ -64,20 +64,13 @@ public class pinkGhost : GhostBase
     {   
         base.FixedUpdate();
 
+        // keep clock grounded when slow
         if(currentClockPhase == clockPhase.slowdown){
             rb.AddForce(Vector3.down * gravityStrength * 5f, ForceMode.Acceleration);
         }
 
-        // Attack behaviour
-        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 10.0f && !tagged && !powerUp.poweredUP && state != ghostState.tackling){
-            state = ghostState.attacking;
-            direction = PacmanMove.centerAxis - transform.position;
-            rb.AddForce(direction * 10f, ForceMode.Force); // move ghost
-            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
-        } else if(state == ghostState.attacking) {
-            currentNode = findNearestNode(transform.position);//reset current node
-            state = ghostState.deciding;
-        }
+        // Attack behaviour (use default)
+
 
         // In FixedUpdate() - replace the texture fade + state blocks with this:
         if (tagged && countdown)

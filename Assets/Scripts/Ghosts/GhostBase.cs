@@ -1,7 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.Hierarchy.Editor;
-
 
 public class GhostBase : MonoBehaviour
 {
@@ -48,6 +46,9 @@ public class GhostBase : MonoBehaviour
     public Renderer ghostRend;
     public Material blend;
     public float transition;
+
+    // handle mission overrite
+    public string missionOverridden = null;
 
     // debug 
     public bool pinged;
@@ -123,29 +124,31 @@ public class GhostBase : MonoBehaviour
         {
             originalMaterial[r] = r.material;
         }
+        missionOverridden = null;
     }
 
     public virtual void Update()
     {
         // DEFINE MISSION LOGIC
-        if(deathBehaviour.respawning && !tagged)
-        {
-            mission = personalCorner.position;
+        if(missionOverridden == null){
+            if(deathBehaviour.respawning && !tagged)
+            {
+                mission = personalCorner.position;
+            }
+            else if(tagged) // died, back to spawn
+            {
+                mission = spawn.position;
+            } 
+            else if(!powerUp.poweredUP && !tagged && entity !="flowers") // feeling good, lets chase pacman
+            {
+                mission = PacmanMove.centerAxis;
+            }
+            else if(powerUp.poweredUP && entity != "flowers") // feeling spooked, pacman is powered up
+            {
+                Vector3 awayDirection = (transform.position - pacman.position).normalized;
+                mission = transform.position + awayDirection * 50f;
+            }
         }
-        else if(tagged) // died, back to spawn
-        {
-            mission = spawn.position;
-        } 
-        else if(!powerUp.poweredUP && !tagged && entity !="flowers") // feeling good, lets chase pacman
-        {
-            mission = PacmanMove.centerAxis;
-        }
-        else if(powerUp.poweredUP && entity != "flowers") // feeling spooked, pacman is powered up
-        {
-            Vector3 awayDirection = (transform.position - pacman.position).normalized;
-            mission = transform.position + awayDirection * 50f;
-        }
-
         // HANDLE DECIDING MODE // (next place to go, either node or smth else if airbone)
         
         if(currentNode == null){currentNode = findNearestNode(transform.position);} // null currentNode fallback
@@ -202,6 +205,5 @@ public class GhostBase : MonoBehaviour
 
             }
         }
-
     }
 }

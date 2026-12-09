@@ -26,7 +26,6 @@ public class greenGhost : GhostBase
 	    	    mission = findNearestNode(trgtPoint.position).transform.position;
 	        }
         }
-
         base.Update();
 
         // check if airbone (for some reason if i remove this, green breaks, he cant use base airbone check)
@@ -55,18 +54,8 @@ public class greenGhost : GhostBase
     public override void FixedUpdate()
     {
         base.FixedUpdate();
-        // ATTACK MODE
-        //if(trgtPoint){
-        //    if(Vector3.Distance(trgtPoint.position, transform.position) < 40.0f && !tagged && !powerUp.poweredUP && state != ghostState.tackling && !retreating){
-        //        state = ghostState.attacking;
-        //        direction = PacmanMove.centerAxis - transform.position;
-        //        rb.AddForce(direction.normalized * 0.1f, ForceMode.Force); // move ghost
-        //        rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed); // clamp speed
-        //    } else if(state == ghostState.attacking) {
-        //        currentNode = findNearestNode(transform.position);//reset current node
-        //        state = ghostState.deciding;
-        //    }
-        //}
+        // No Attack behaviour (flowers don't attack)
+        
         // texture change
         if (tagged && countdown)
         {

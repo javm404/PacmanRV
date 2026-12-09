@@ -19401,7 +19401,7 @@ Transform:
   m_GameObject: {fileID: 1069853543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 23.7, y: 0, z: -18.4}
+  m_LocalPosition: {x: 6.1, y: 0, z: -26}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19426,7 +19426,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 15
+  m_Radius: 44.2
   m_Center: {x: 105, y: 0, z: 75}
 --- !u!1 &1076512411
 GameObject:
@@ -21083,7 +21083,7 @@ Transform:
   m_GameObject: {fileID: 1145262786}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 45.4, y: 4.6900005, z: 52.9}
+  m_LocalPosition: {x: 45.4, y: 4.6900005, z: 45.3}
   m_LocalScale: {x: 7.51, y: 7.51, z: 7.51}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -21158,9 +21158,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48ff745cc62f907f283884af31d3bd52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Node
-  neighbors: []
+  neighbors:
+  - {fileID: 2101718083}
+  - {fileID: 1579192130}
+  - {fileID: 386585677}
   isWarp: 0
-  selfSearch: 1
+  selfSearch: 0
 --- !u!1001 &1147021459
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22703,9 +22706,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48ff745cc62f907f283884af31d3bd52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Node
-  neighbors: []
+  neighbors:
+  - {fileID: 1338473688}
+  - {fileID: 582223880}
   isWarp: 0
-  selfSearch: 1
+  selfSearch: 0
 --- !u!1001 &1251403468
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30461,9 +30466,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48ff745cc62f907f283884af31d3bd52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Node
-  neighbors: []
+  neighbors:
+  - {fileID: 141241919}
+  - {fileID: 1258583940}
   isWarp: 0
-  selfSearch: 1
+  selfSearch: 0
 --- !u!1001 &1690604586
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37812,6 +37819,115 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2398246224943178463, guid: dd501cfa4e799ab40a7c92637f87f384, type: 3}
   m_PrefabInstance: {fileID: 2092555273}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2101718082
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2101718083}
+  - component: {fileID: 2101718086}
+  - component: {fileID: 2101718085}
+  - component: {fileID: 2101718084}
+  m_Layer: 0
+  m_Name: MapNode (118)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2101718083
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101718082}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 57, y: 4.6900005, z: 45.3}
+  m_LocalScale: {x: 7.51, y: 7.51, z: 7.51}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 7976145754678316529}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &2101718084
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101718082}
+  m_Enabled: 0
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 00837b2783541ba40a87f553707877c7, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &2101718085
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101718082}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2101718086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101718082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48ff745cc62f907f283884af31d3bd52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Node
+  neighbors:
+  - {fileID: 1180897056}
+  - {fileID: 944653164}
+  - {fileID: 1145262787}
+  isWarp: 0
+  selfSearch: 0
 --- !u!64 &2106569273
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -38632,6 +38748,7 @@ MonoBehaviour:
   ghostRend: {fileID: 0}
   blend: {fileID: 0}
   transition: 0
+  missionOverridden: 
   pinged: 0
   redQuirkMaterial: {fileID: 2100000, guid: dc3d50d218a8fd546ab6b6c1ba1bab09, type: 2}
   redTrail: {fileID: 896930263}
@@ -40133,6 +40250,7 @@ MonoBehaviour:
   ghostRend: {fileID: 0}
   blend: {fileID: 0}
   transition: 0
+  missionOverridden: 
   pinged: 0
   retreating: 0
   trgtPoint: {fileID: 0}
@@ -43208,6 +43326,7 @@ MonoBehaviour:
   ghostRend: {fileID: 0}
   blend: {fileID: 0}
   transition: 0
+  missionOverridden: 
   pinged: 0
   pinkQuirkMaterial: {fileID: 2100000, guid: 180000aed584e96409f3e9dee5dfec7d, type: 2}
   tackleDelay: 3.5
@@ -43430,6 +43549,7 @@ MonoBehaviour:
   ghostRend: {fileID: 0}
   blend: {fileID: 0}
   transition: 0
+  missionOverridden: 
   pinged: 0
   orangeQuirkMaterial: {fileID: 2100000, guid: 107bfe61172ccb646adc936303302e26, type: 2}
   cornerNodes:
@@ -50137,6 +50257,7 @@ Transform:
   - {fileID: 981587954}
   - {fileID: 804915945}
   - {fileID: 1145262787}
+  - {fileID: 2101718083}
   - {fileID: 1579192130}
   - {fileID: 1960588881}
   - {fileID: 1472697009}
