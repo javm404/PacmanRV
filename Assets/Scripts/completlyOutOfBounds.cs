@@ -6,7 +6,7 @@ public class completlyOutOfBounds : MonoBehaviour
     {
 		Rigidbody rb = collision.gameObject.GetComponent<Rigidbody>();
 		if(collision.gameObject.CompareTag("Player")){
-			rb.position = new Vector3(10.0f , 1200.0f, 0.0f);
+        	rb.position = new Vector3(15.0f , 500.0f, -20.0f);
 			Vector3 vel = Vector3.zero;
 			vel.x = 0;
 			vel.z = 0;        
@@ -16,7 +16,7 @@ public class completlyOutOfBounds : MonoBehaviour
 		}
 		if(collision.gameObject.CompareTag("Ghost")){
 			Debug.Log("Ghost is completly out of bounds!");
-			rb.position = new Vector3(14f, 1200f, 0f);
+       		rb.position = new Vector3(15.0f , 500.0f, -20.0f);
 			rb.AddForce(Vector3.down *  1000f, ForceMode.Impulse);
 		}
     }

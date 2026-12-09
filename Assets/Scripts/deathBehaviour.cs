@@ -79,7 +79,7 @@ public class deathBehaviour : MonoBehaviour
                         Rigidbody lifeRb = lifes[lives].GetComponentInChildren<Rigidbody>();
                         lifeRb.useGravity = true;
                         lifeRb.linearVelocity = Vector3.zero;
-                        lifeRb.AddForce(Vector3.up * 700, ForceMode.Impulse); // Move life physics accurate
+                        lifeRb.AddForce(Vector3.up * 500, ForceMode.Impulse); // Move life physics accurate
                         // TODO Destroy that life's gameObject
                         UpdateLifeCounter(); // update counter
 
@@ -110,7 +110,7 @@ public class deathBehaviour : MonoBehaviour
         yield return new WaitForSeconds(0.05f);
         respawning = true;
         // teleport pacman
-        rb.position = new Vector3(14.0f , 1400.0f, 0.0f);
+        rb.position = new Vector3(15.0f , 500.0f, -20.0f);
         Vector3 vel = Vector3.zero;
         rb.linearVelocity = vel;
         yield return new WaitForSeconds(0.5f);
