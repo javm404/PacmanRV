@@ -32,7 +32,7 @@ public class pinkGhost : GhostBase
         // DEFINE MISSION LOGIC
         base.Update();
         // individual thinking:
-        if(!powerUp.poweredUP && !tagged && mission == PacmanMove.centerAxis) // instead of chasing eye, chase a couple of nodes ahead
+        if(!beingPulled && !tagged && mission == PacmanMove.centerAxis) // instead of chasing eye, chase a couple of nodes ahead
         {
             mission = findNearestNode(PacmanMove.centerAxis+PacmanMove.pacmanRb.linearVelocity.normalized * 80).transform.position;
             if(Vector3.Distance(transform.position, PacmanMove.centerAxis) <= 40.0f){ // very close, go spot on
@@ -73,11 +73,12 @@ public class pinkGhost : GhostBase
         }
         // clock timer quirk
         if(!deathBehaviour.respawning && !tagged && currentClockPhase != clockPhase.alarm){
-            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 67f && !tagged && !powerUp.poweredUP)
+            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 50f && !tagged && !beingPulled)
             {
                 // close to pacman slowdown
                 clockTimer = clockTime;
-                Time.timeScale = 0.55f;
+                Time.timeScale = 0.67f;
+                speedModifier = 270;
                 nextPhase = clockPhase.slowdown;
             } else if(clockTimer > 0) {
                 // countdown

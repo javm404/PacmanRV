@@ -25,12 +25,28 @@ public class PacmanMove : MonoBehaviour
     public deathBehaviour deathScript;
     // raycast for groundcheck
     public LayerMask groundLayer;
+    public LayerMask grippyLayer;
     public float groundCheckDistance = 7.0f; // tune to Pacman's collider size
-    public float groundCheckRadius = 7.0f;
+    public float groundCheckRadius = 20f;
     bool grounded()
     {
- 	return Physics.OverlapSphere(centerAxis + Vector3.down * groundCheckDistance, groundCheckRadius, groundLayer).Length > 0; // Physics.OverlapSphere returns an Array of information on the object it hit, if there's something it the array (if > 0) then it hit something! :D
-    } 	
+ 	    if(Physics.OverlapSphere(centerAxis, groundCheckRadius, groundLayer).Length > 0)         // Physics.OverlapSphere returns an Array of information on the object it hit, if there's something it the array (if > 0) then it hit something! :D
+        {
+           return true; 
+        } 
+        else if (Physics.OverlapSphere(centerAxis, groundCheckRadius, grippyLayer).Length > 0)
+        {
+            return true;    
+        } 
+        else
+        {
+            return false;
+        }
+    }
+    bool gripping()
+    {
+        return Physics.OverlapSphere(centerAxis, groundCheckRadius, grippyLayer).Length > 0;
+    }
     public bool instantStop = true;
     /*
     RaycastHit gHit;
@@ -42,6 +58,10 @@ public class PacmanMove : MonoBehaviour
 	pacmanRb = rb;
     }
     void Update(){
+        if (gripping())
+        {
+            Debug.Log("Gripping!");
+        }
         // get player input loose
         inputH = Input.GetAxis("Horizontal");
         inputV = Input.GetAxis("Vertical");
@@ -77,7 +97,7 @@ public class PacmanMove : MonoBehaviour
     {
 
         // Gravity
-        if(deathBehaviour.respawning == false){
+        if(deathBehaviour.respawning == false && !gripping()){
             if(rb.linearVelocity.y > 0.4f && !grounded()){ // going up
                 //Debug.Log("going up!");
                 rb.AddForce(Vector3.down * gravityStrength * 0.8f, ForceMode.Acceleration);
@@ -94,11 +114,16 @@ public class PacmanMove : MonoBehaviour
         // Movement
         if(grounded()){ // make it tight
             if(directionR.sqrMagnitude > 0.1f){ // player is pressing keys
-                //Debug.Log("Grounded");
                 // define damping level
-                if(BoardRotate.rotatingBoard){
-                    rb.linearDamping = 3f;
-                } else {
+                if(BoardRotate.rotatingBoard && !gripping()){
+                    rb.linearDamping = 2f;
+                } 
+                else if (gripping())
+                {
+                    rb.linearDamping = 6f;
+                }
+                else 
+                {
                     rb.linearDamping = 5f;
                 }
                 // Make pacman move
@@ -122,7 +147,8 @@ public class PacmanMove : MonoBehaviour
         }else{ // let it loose
             rb.linearDamping = 1f; // reduce "atrito"
             rb.AddForce(direction * speed, ForceMode.Force); // Move pacman physics accurate
-        }	
+        }
+
 
         if(deathBehaviour.respawning == true && rb.transform.position.y < 20f){
             deathBehaviour.respawning = false;
@@ -154,7 +180,7 @@ public class PacmanMove : MonoBehaviour
     void OnDrawGizmos() {
         Gizmos.color = Color.blue;
 	    //Gizmos.DrawWireSphere(castOrigin, groundCheckRadius);
-	    Gizmos.DrawWireSphere(centerAxis + Vector3.down * groundCheckDistance, groundCheckRadius);
+	    Gizmos.DrawWireSphere(centerAxis, groundCheckRadius);
         // draw wire sphere at origin, then another at origin + down*distance
     }
 }

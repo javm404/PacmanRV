@@ -1,6 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 
 public class redGhost : GhostBase
 {
@@ -34,7 +32,7 @@ public class redGhost : GhostBase
         base.FixedUpdate();
         // Individuality
         // Attack behaviour (more agressive than others)
-        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 40.0f && !tagged && !powerUp.poweredUP)
+        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 40.0f && !tagged && !beingPulled)
         {
             state = ghostState.attacking;
             direction = PacmanMove.centerAxis - transform.position;
@@ -54,7 +52,7 @@ public class redGhost : GhostBase
             }
         }
         // Handle trail particles showing or not
-        if (tagged || powerUp.poweredUP)
+        if (tagged || beingPulled)
         {
             redTrail.SetActive(false);
         }

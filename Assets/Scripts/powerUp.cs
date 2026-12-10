@@ -35,12 +35,12 @@ public class powerUp : MonoBehaviour
     void OnTriggerEnter(Collider collision)
     {
         if(collision.gameObject.CompareTag("PowerUP")){
-            Destroy(collision.gameObject);
+            //Destroy(collision.gameObject);
             Debug.Log("pacman hit power up!");
-            poweredUP = true;
-            powerUpAura.enabled = true;
-            shining = true;
-            skinUpdate();
+            //poweredUP = true;
+            //powerUpAura.enabled = true;
+            //shining = true;
+            //skinUpdate();
         } else if(collision.gameObject.CompareTag("Ghost") && poweredUP){
             // tag ghost as killed
             collision.gameObject.GetComponent<GhostBase>().tagged = true;

@@ -54,7 +54,7 @@ public class orangeGhost : GhostBase
         base.FixedUpdate();
         // INDIVIDUALITY
         //back off behaviour
-        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 45f && !tagged && !powerUp.poweredUP && !hissLock){
+        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 45f && !tagged && !beingPulled && !hissLock){
             state = ghostState.attacking;
             direction = transform.position - PacmanMove.centerAxis;
             rb.AddForce(direction * 250f, ForceMode.Force); // move ghost

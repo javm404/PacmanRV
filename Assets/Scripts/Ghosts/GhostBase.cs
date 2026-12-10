@@ -7,7 +7,7 @@ public class GhostBase : MonoBehaviour
     public string entity;
     // standart
     [Header("---- Tweaks ---------------------------------------------------------------------------------------")]
-    public float speed; 
+    public float speed;
     public float gravityStrength;
     public float maxSpeed;
     public float reviveTime;
@@ -19,6 +19,7 @@ public class GhostBase : MonoBehaviour
     public Vector3 mission;
     public Vector3 direction;
     public bool airbone;
+    public bool beingPulled = false;
     public Node currentNode;
     public Node targetNode;
     public float closestDistance = Mathf.Infinity;
@@ -47,6 +48,8 @@ public class GhostBase : MonoBehaviour
     public Material blend;
     public float transition;
     public Material quirkMaterial;
+    private float spookedCount = 5f;
+    private float spookedCounter;
 
     // handle mission overrite
     public string missionOverridden = null;
@@ -140,11 +143,11 @@ public class GhostBase : MonoBehaviour
             {
                 mission = spawn.position;
             } 
-            else if(!powerUp.poweredUP && !tagged && entity !="flowers") // feeling good, lets chase pacman
+            else if(!beingPulled && !tagged && entity !="flowers") // feeling good, lets chase pacman
             {
                 mission = PacmanMove.centerAxis;
             }
-            else if(powerUp.poweredUP && entity != "flowers") // feeling spooked, pacman is powered up
+            else if(beingPulled && entity != "flowers") // feeling spooked, pacman is powered up
             {
                 Vector3 awayDirection = (transform.position - pacman.position).normalized;
                 mission = transform.position + awayDirection * 50f;
@@ -172,6 +175,17 @@ public class GhostBase : MonoBehaviour
             }
         }
 
+        // self unspook
+        if(beingPulled && spookedCounter < spookedCount)
+        {
+            spookedCounter += Time.fixedDeltaTime;
+        } 
+        else
+        {
+            beingPulled = false;
+            spookedCounter = 0f;
+        }
+
         // check if airbone
         if(transform.position.y > 30.0f){
             airbone = false;
@@ -183,12 +197,17 @@ public class GhostBase : MonoBehaviour
     public virtual void FixedUpdate()
     {
         // GRAVITY
-        if(airbone == true && entity != "flowers"){
-            rb.AddForce(Vector3.down * gravityStrength * 3f, ForceMode.Acceleration);
-        } else if(powerUp.poweredUP && airbone) { // force ghost grounded when sick
+        if(airbone == true){
+            rb.AddForce(Vector3.down * gravityStrength * 4f, ForceMode.Acceleration);
+        } else if(beingPulled && airbone) { // force ghost grounded when sick
             rb.AddForce(Vector3.down * gravityStrength * 80f, ForceMode.Acceleration);
         } else {
             rb.AddForce(Vector3.down * gravityStrength, ForceMode.Acceleration);
+        }
+        // fallback for if too high up
+        if(transform.position.y > 600f)
+        {
+            rb.AddForce(Vector3.down * gravityStrength * 10f, ForceMode.Impulse);
         }
         // MOVE MODE (nodes)
         if(targetNode){
@@ -246,7 +265,7 @@ public class GhostBase : MonoBehaviour
                 foreach (Renderer r in GetComponentsInChildren<Renderer>())
                     r.material = deadGhostMaterial;
             }
-            else if (powerUp.poweredUP)
+            else if (beingPulled)
             {
                 foreach (Renderer r in GetComponentsInChildren<Renderer>())
                     r.material = sickGhostMaterial;

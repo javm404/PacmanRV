@@ -33,6 +33,7 @@ public class gameController : closeUpCamera
     public Rigidbody pacmanRb;
     public GameObject powerUps;
     public GameObject points;
+    public GameObject invisibleWall;
     static public int ccDir = 0;
     public InputAction closeUpToggleBtn;
     public InputAction Retry;
@@ -138,6 +139,7 @@ public class gameController : closeUpCamera
             winText.SetActive(true);
             tyText.SetActive(true);
             optionsWinText.SetActive(true);
+            invisibleWall.SetActive(false);
             Debug.Log("You won!");
             if(walls.position.y > -80){
                 mod += Time.deltaTime / 10;
@@ -180,6 +182,7 @@ public class gameController : closeUpCamera
         // check loss
         if(deathScript.gameOver == true){
             Debug.Log("Game over!");
+            invisibleWall.SetActive(false);
             // send pacman out of game
             if(pacman.transform.position.y < 1800){
                 mod3 += Time.deltaTime;

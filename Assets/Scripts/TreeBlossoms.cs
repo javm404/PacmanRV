@@ -8,7 +8,7 @@ public class TreeBlossoms : MonoBehaviour
     void Start()
     {
         position = transform.position;
-        Spawn();
+        //Spawn();
     }
 
     // Update is called once per frame
