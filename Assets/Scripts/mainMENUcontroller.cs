@@ -29,7 +29,7 @@ public class mainMENUcontroller : MonoBehaviour
 
     public void QuitGame()
     {
-        Application.Quit();
+        DelayedLoadScene(0.25f,"quit");
     }
 
     public void ShineSelected()
@@ -72,7 +72,14 @@ public class mainMENUcontroller : MonoBehaviour
     private IEnumerator DelayLoadRoutine(float time, string sceneName)
     {
         yield return new WaitForSeconds(time);
-        SceneManager.LoadScene(sceneName);
+        if(sceneName == "quit")
+        {
+            Application.Quit();
+        }
+        else
+        {
+            SceneManager.LoadScene(sceneName);
+        }
     }
 
     public void Start()
