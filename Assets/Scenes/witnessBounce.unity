@@ -3399,7 +3399,7 @@ Transform:
   m_GameObject: {fileID: 221440659}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071061, y: 0.00097184425, z: 0.00097184436, w: 0.7071061}
-  m_LocalPosition: {x: 59.22, y: 14.762, z: -36.511}
+  m_LocalPosition: {x: 59.22, y: 48.4, z: -35.5}
   m_LocalScale: {x: 0.7382218, y: 1.3213696, z: 0.8571511}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3519,7 +3519,7 @@ ConstantForce:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 221440659}
   m_Enabled: 1
-  m_Force: {x: 0, y: -900, z: 0}
+  m_Force: {x: 0, y: -1000, z: 0}
   m_RelativeForce: {x: 0, y: 0, z: 0}
   m_Torque: {x: 0, y: 0, z: 0}
   m_RelativeTorque: {x: 0, y: 0, z: 0}
@@ -7228,7 +7228,7 @@ Transform:
   m_GameObject: {fileID: 495527617}
   serializedVersion: 2
   m_LocalRotation: {x: -0.23441231, y: 0.13376914, z: 0.7277804, w: 0.63047}
-  m_LocalPosition: {x: -2.7605, y: 5.4512, z: -72.2}
+  m_LocalPosition: {x: -2.7605, y: 26.7, z: -72.2}
   m_LocalScale: {x: 0.75384104, y: 0.7524946, z: 0.83658296}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11920,7 +11920,7 @@ Transform:
   m_GameObject: {fileID: 833161205}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7019846, y: 0.023142252, z: -0.006429474, w: -0.71178705}
-  m_LocalPosition: {x: 52.8, y: 7.5557227, z: -41.9}
+  m_LocalPosition: {x: 37.1, y: 73.3, z: -48.1}
   m_LocalScale: {x: 0.29985902, y: 0.46518624, z: 1.3078333}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11934,7 +11934,7 @@ ConstantForce:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 833161205}
   m_Enabled: 1
-  m_Force: {x: 0, y: -20, z: 0}
+  m_Force: {x: 0, y: -800, z: 0}
   m_RelativeForce: {x: 0, y: 0, z: 0}
   m_Torque: {x: 0, y: 0, z: 0}
   m_RelativeTorque: {x: 0, y: 0, z: 0}
@@ -12025,8 +12025,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 833161205}
   serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 5
+  m_Mass: 20
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -41572,7 +41572,7 @@ Transform:
   m_GameObject: {fileID: 7178114112877037281}
   serializedVersion: 2
   m_LocalRotation: {x: -0.23441231, y: 0.13376914, z: 0.7277804, w: 0.63047}
-  m_LocalPosition: {x: -2.7605, y: 5.4512, z: -75.181}
+  m_LocalPosition: {x: -2.7605, y: 26.7, z: -75.181}
   m_LocalScale: {x: 0.75384104, y: 0.7524946, z: 0.83658296}
   m_ConstrainProportionsScale: 0
   m_Children: []

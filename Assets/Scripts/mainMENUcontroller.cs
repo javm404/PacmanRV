@@ -21,27 +21,15 @@ public class mainMENUcontroller : MonoBehaviour
     public Material red;
     GameObject selected;
 
-    public void Start()
-    {
-        if(start3DBtn) sOgPos = start3DBtn.transform.position;
-        if(options3DBtn) oOgPos = options3DBtn.transform.position;
-        if(quit3DBtn) qOgPos = quit3DBtn.transform.position;
-        if(back3DBtn) bOgPos = back3DBtn.transform.position;
-    }
-
     public void LoadScene(string sceneName)
     {
-        SceneManager.LoadScene(sceneName);
+        DelayedLoadScene(0.25f,sceneName);
+        //SceneManager.LoadScene(sceneName);
     }
 
     public void QuitGame()
     {
         Application.Quit();
-    }
-
-    public void LoadMainMenu()
-    {
-        SceneManager.LoadScene("mainMENU");
     }
 
     public void ShineSelected()
@@ -69,11 +57,30 @@ public class mainMENUcontroller : MonoBehaviour
         }
         if(selected.name == "Back")
         {
-            foreach (Collider c in start3DBtn.GetComponentsInChildren<BoxCollider>())
+            foreach (Collider c in back3DBtn.GetComponentsInChildren<BoxCollider>())
             {
                 c.isTrigger = false;
             }
         }
+    }
+
+    public void DelayedLoadScene(float time, string sceneName)
+    {
+        StartCoroutine(DelayLoadRoutine(time, sceneName));
+    }
+
+    private IEnumerator DelayLoadRoutine(float time, string sceneName)
+    {
+        yield return new WaitForSeconds(time);
+        SceneManager.LoadScene(sceneName);
+    }
+
+    public void Start()
+    {
+        if(start3DBtn) sOgPos = start3DBtn.transform.position;
+        if(options3DBtn) oOgPos = options3DBtn.transform.position;
+        if(quit3DBtn) qOgPos = quit3DBtn.transform.position;
+        if(back3DBtn) bOgPos = back3DBtn.transform.position;
     }
 
     public void FixedUpdate()
