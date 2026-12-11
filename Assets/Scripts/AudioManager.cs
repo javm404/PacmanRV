@@ -7,7 +7,8 @@ public class AudioManager : MonoBehaviour
 {
     private const string GameSceneName = "witnessBounce";
 
-    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private Slider MusicvolumeSlider;
+    [SerializeField] private Slider SFXvolumeSlider;
     [SerializeField] private AudioClip menuMusic;
     [SerializeField] private AudioClip gameMusic;
     [SerializeField] public AudioClip whiteNoise;
@@ -90,16 +91,16 @@ public class AudioManager : MonoBehaviour
 
     private void AttachVolumeSlider()
     {
-        if (volumeSlider != null)
+        if (MusicvolumeSlider != null)
         {
-            volumeSlider.onValueChanged.RemoveListener(OnVolumeSliderChanged);
+            MusicvolumeSlider.onValueChanged.RemoveListener(OnVolumeSliderChanged);
         }
 
-        volumeSlider = FindAnyObjectByType<Slider>();
-        if (volumeSlider != null)
+        MusicvolumeSlider = FindAnyObjectByType<Slider>();
+        if (MusicvolumeSlider != null)
         {
-            volumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("musicVolume", 1));
-            volumeSlider.onValueChanged.AddListener(OnVolumeSliderChanged);
+            MusicvolumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("musicVolume", 1));
+            MusicvolumeSlider.onValueChanged.AddListener(OnVolumeSliderChanged);
         }
     }
 
@@ -124,13 +125,13 @@ public class AudioManager : MonoBehaviour
 
     public void ChangeVolume()
     {
-        if (volumeSlider == null)
+        if (MusicvolumeSlider == null)
         {
             Debug.LogError("AudioManager requires a volume slider to change the music volume.", this);
             return;
         }
 
-        SetMusicVolume(volumeSlider.value);
+        SetMusicVolume(MusicvolumeSlider.value);
     }
 
     private void OnVolumeSliderChanged(float volume)
@@ -149,9 +150,9 @@ public class AudioManager : MonoBehaviour
     {
         float volume = Mathf.Clamp01(PlayerPrefs.GetFloat("musicVolume"));
         musicSource.volume = volume;
-        if (volumeSlider != null)
+        if (MusicvolumeSlider != null)
         {
-            volumeSlider.SetValueWithoutNotify(volume);
+            MusicvolumeSlider.SetValueWithoutNotify(volume);
         }
     }
 

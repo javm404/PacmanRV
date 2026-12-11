@@ -85,7 +85,7 @@ public class gameController : closeUpCamera
     {
         // close game:
         if(Input.GetKeyDown(KeyCode.Escape) || Exit.WasPerformedThisFrame()){
-            Application.Quit();
+            SceneManager.LoadScene(0);
         }
         // restart game:
         if(Input.GetKeyDown(KeyCode.R)|| Retry.WasPerformedThisFrame()){

@@ -37,13 +37,15 @@ public class pointSystem : MonoBehaviour
                 }
             }
             AudioManager.instance.playSFX(AudioManager.instance.pointPickups[index], null);
-            if(totalPoints == 40)
+            if(totalPoints == 10)
             {
                 treeBlossoms.Spawn();
-            } else if(totalPoints == 100)
+            } 
+            else if(totalPoints == 50)
             {
                 treeBlossoms.Spawn();
-            } else if(totalPoints == 160)
+            } 
+            else if(totalPoints == 100)
             {
                 treeBlossoms.Spawn();
                 treeBlossoms.Spawn();

@@ -42,7 +42,7 @@ public class pinkGhost : GhostBase
             }
         }
         // check if airbone (clock needs to be less sensitive)
-        if(transform.position.y < 70.0f){
+        if(transform.position.y < 50.0f){
             airbone = false;
         } else {
             airbone = true;
@@ -63,9 +63,12 @@ public class pinkGhost : GhostBase
         // Individuality
         // *default attack behaviour (go straight towards eye when close enough)
         // trigger tackling ability
-        if(airbone == true && !tagged && gameController.win == false && deathBehaviour.respawning == false){
-            rb.AddForce(Vector3.down * gravityStrength * -20f, ForceMode.Acceleration);
+        if(airbone == true && !tagged && !gameController.win && !deathBehaviour.respawning){
             state = ghostState.tackling;
+        }
+        if(state == ghostState.tackling && transform.position.y < 120f)
+        {
+            rb.AddForce(Vector3.down * gravityStrength * -10f, ForceMode.Acceleration);
         }
         // keep clock grounded when slow
         if(currentClockPhase == clockPhase.slowdown){
@@ -73,12 +76,12 @@ public class pinkGhost : GhostBase
         }
         // clock timer quirk
         if(!deathBehaviour.respawning && !tagged && currentClockPhase != clockPhase.alarm){
-            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 50f && !tagged && !beingPulled)
+            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 60f && !tagged && !beingPulled)
             {
                 // close to pacman slowdown
                 clockTimer = clockTime;
-                Time.timeScale = 0.67f;
-                speedModifier = 270;
+                Time.timeScale = 0.60f;
+                speedModifier = 200;
                 nextPhase = clockPhase.slowdown;
             } else if(clockTimer > 0) {
                 // countdown
@@ -135,7 +138,7 @@ public class pinkGhost : GhostBase
                 tackleCount -= Time.deltaTime;
             } else {
                 direction = PacmanMove.centerAxis - transform.position;
-                rb.AddForce(direction * 0.40f, ForceMode.Impulse); // move ghost
+                rb.AddForce(direction.normalized * 140f, ForceMode.Impulse); // move ghost
             }
         } else if(state == ghostState.tackling) {
             currentNode = findNearestNode(transform.position);

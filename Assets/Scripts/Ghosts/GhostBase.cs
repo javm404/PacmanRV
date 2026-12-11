@@ -57,7 +57,7 @@ public class GhostBase : MonoBehaviour
     // debug 
     public bool pinged;
 
-    // CUSTOM METHODS: (Node traverssal related)
+    // CUSTOM METHODS: (Node traverssal related) (BFS)
     public Node chooseNextNode(Node current, Node target) // returns next viable node towards target     // Define the ghost's next step with Breadth First Search
     {
         Queue<Node> toVisit = new Queue<Node>(); // create a queue LIST called toVisit
@@ -82,6 +82,7 @@ public class GhostBase : MonoBehaviour
                 Node neighbour = neighbourTransform.GetComponent<Node>(); // convert Transform into Node
                 if(!popped.Contains(neighbour)) // node has not been checked!
                 {
+                    Debug.DrawLine(crrnt.transform.position, neighbour.transform.position, Color.lightGoldenRodYellow, 1f, false);
                     toVisit.Enqueue(neighbour); // add this neighbour to queue
                     popped.Add(neighbour);
                     cameFrom[neighbour] = crrnt; // neighbour Node exists and it came from crrnt
@@ -287,7 +288,7 @@ public class GhostBase : MonoBehaviour
             Vector3 trgtPosXZ = targetNode.transform.position; trgtPosXZ.y = 0;
             RaycastHit hit2;
             if(state == ghostState.moving && Physics.Linecast(transform.position, targetNode.transform.position, out hit2, wallLayer)){
-                Debug.Log(targetNode.name+" targetNode behind a wall! Im "+name);
+                //Debug.Log(targetNode.name+" targetNode behind a wall! Im "+name);
                 rb.AddForce(Vector3.up * 400, ForceMode.Force); // make ghost go upwards when targetNode is behind a wall
             } 
             else if(Vector3.Distance(myPosXZ, trgtPosXZ) > 35.0f){
@@ -309,6 +310,7 @@ public class GhostBase : MonoBehaviour
         if(tagged && other.CompareTag("Spawn")){
             countdown = true;
 	        outOfSpawn = false;
+            Debug.Log("Respawning "+name);
         }
     }
     public virtual void OnTriggerExit(Collider other)
@@ -318,7 +320,7 @@ public class GhostBase : MonoBehaviour
             timeLeft = reviveTime;
             state = ghostState.deciding;
             outOfSpawn = true;
-
+            Debug.Log(name+ "Respawn canceled");
         }
     }
 }

@@ -27,7 +27,7 @@ public class orangeGhost : GhostBase
         // DEFINE MISSION LOGIC AND PLACE
         base.Update();
         // individual thinking:
-        if(retreating) // go to retreat spot
+        if(retreating && !tagged) // go to retreat spot
         { 
             missionOverridden = "retreating";
             if(closestSpot){
@@ -149,7 +149,8 @@ public class orangeGhost : GhostBase
 
     // respawn logic
     public override void OnTriggerEnter(Collider other)
-    { 
+    {
+        base.OnTriggerEnter(other);
         // check if inside retreat
         if(other.CompareTag("OrangeSpot") && retreating){
             retreatCount = 0;
