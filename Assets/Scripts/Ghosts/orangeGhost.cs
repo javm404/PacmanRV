@@ -146,11 +146,9 @@ public class orangeGhost : GhostBase
             );
         }
     }
-
-    // respawn logic
-    public override void OnTriggerEnter(Collider other)
+    public void OnTriggerEnter(Collider other)
     {
-        base.OnTriggerEnter(other);
+        //base.OnTriggerEnter(other);
         // check if inside retreat
         if(other.CompareTag("OrangeSpot") && retreating){
             retreatCount = 0;

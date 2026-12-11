@@ -210,6 +210,7 @@ public class GhostBase : MonoBehaviour
         {
             rb.AddForce(Vector3.down * gravityStrength * 10f, ForceMode.Impulse);
         }
+
         // MOVE MODE (nodes)
         if(targetNode){
             Vector3 a = transform.position;a.y=0;
@@ -227,9 +228,10 @@ public class GhostBase : MonoBehaviour
             }
         }
         // HANDLE RESPAWN LOGIC
+        //outOfSpawn = Vector3.Distance(transform.position, spawn.position) > spawnRadius; // suggestion to make outOfSpawn bool more reliable (OnTriggerExit can fail)
         if(countdown && tagged && timeLeft > 0.0f){
             timeLeft -= Time.deltaTime;
-        } else if(tagged && countdown){
+        } else if(tagged && countdown && timeLeft <= 0.0f){
             timeLeft = reviveTime;
             countdown = false;
             tagged = false;
@@ -237,6 +239,7 @@ public class GhostBase : MonoBehaviour
         if(outOfSpawn && state == ghostState.deciding){
             currentNode = findNearestNode(transform.position);
         }
+        
 
         // HANDLE TAGGED TEXTURE CHANGE
         if (tagged && countdown)
@@ -268,8 +271,13 @@ public class GhostBase : MonoBehaviour
             }
             else if (beingPulled)
             {
-                foreach (Renderer r in GetComponentsInChildren<Renderer>())
-                    r.material = sickGhostMaterial;
+                if(entity == "death")
+                {
+                    GetComponentInChildren<Renderer>().material = sickGhostMaterial;
+                } else
+                {
+                    foreach (Renderer r in GetComponentsInChildren<Renderer>()) r.material = sickGhostMaterial;
+                }
             }
             else if ((state == ghostState.tackling && entity == "clock") || (state == ghostState.attacking && entity == "death"))
             {
@@ -304,7 +312,7 @@ public class GhostBase : MonoBehaviour
     }
 
     // respawn countdown start & reset logic
-    public virtual void OnTriggerEnter(Collider other)
+    public virtual void OnTriggerStay(Collider other)
     {
         // check if inside spawn
         if(tagged && other.CompareTag("Spawn")){

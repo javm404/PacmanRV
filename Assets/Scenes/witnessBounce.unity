@@ -1819,7 +1819,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &135665310
 Transform:
   m_ObjectHideFlags: 0
@@ -3399,7 +3399,7 @@ Transform:
   m_GameObject: {fileID: 221440659}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071061, y: 0.00097184425, z: 0.00097184436, w: 0.7071061}
-  m_LocalPosition: {x: 59.22, y: 48.4, z: -35.5}
+  m_LocalPosition: {x: 59.22, y: 35.7, z: -35.5}
   m_LocalScale: {x: 0.7382218, y: 1.3213696, z: 0.8571511}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19299,7 +19299,7 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1500000
+  m_Intensity: 3000000
   m_Range: 632.025
   m_SpotAngle: 28.070187
   m_InnerSpotAngle: 0
@@ -21403,7 +21403,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6007816252627717537}
-  m_Material: {fileID: 13400000, guid: 4b72c85ccaab88740a18306d355ef32f, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -39849,11 +39849,11 @@ PrefabInstance:
       objectReference: {fileID: 2428148254348144461}
     - target: {fileID: 6299470031565719941, guid: 17fba4943a4a7804780cb97cc50ee6f1, type: 3}
       propertyPath: timeLeft
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6299470031565719941, guid: 17fba4943a4a7804780cb97cc50ee6f1, type: 3}
       propertyPath: reviveTime
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6299470031565719941, guid: 17fba4943a4a7804780cb97cc50ee6f1, type: 3}
       propertyPath: currentNode
@@ -40535,11 +40535,11 @@ PrefabInstance:
       objectReference: {fileID: 3448846106988702431}
     - target: {fileID: 3078995056492185155, guid: 75fb471d9dc10384bbfea850127393fe, type: 3}
       propertyPath: timeLeft
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3078995056492185155, guid: 75fb471d9dc10384bbfea850127393fe, type: 3}
       propertyPath: reviveTime
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3078995056492185155, guid: 75fb471d9dc10384bbfea850127393fe, type: 3}
       propertyPath: currentNode
@@ -41933,11 +41933,11 @@ PrefabInstance:
       objectReference: {fileID: 3448846106988702431}
     - target: {fileID: 5451486364328227618, guid: 8e711660e1b774d408a0c110e7edf027, type: 3}
       propertyPath: timeLeft
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5451486364328227618, guid: 8e711660e1b774d408a0c110e7edf027, type: 3}
       propertyPath: reviveTime
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5451486364328227618, guid: 8e711660e1b774d408a0c110e7edf027, type: 3}
       propertyPath: currentNode
@@ -42039,6 +42039,10 @@ PrefabInstance:
       propertyPath: treeBlossoms
       value: 
       objectReference: {fileID: 1378473468}
+    - target: {fileID: 4574215777490056635, guid: d9100dd5c10f4e44a8fd8142308d9b9c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dd8ee4bb74caef043b8a6783e4c13377, type: 2}
     - target: {fileID: 5289933411092002273, guid: d9100dd5c10f4e44a8fd8142308d9b9c, type: 3}
       propertyPath: scoreCount
       value: 
@@ -43192,7 +43196,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 70
+  m_Radius: 50
   m_Center: {x: 0, y: 0, z: -8.46}
 --- !u!33 &5821163017477661794
 MeshFilter:
@@ -44304,11 +44308,11 @@ PrefabInstance:
       objectReference: {fileID: 3448846106988702431}
     - target: {fileID: 7398600905738009918, guid: 9047eee8fba676c468da5721c558a1dc, type: 3}
       propertyPath: timeLeft
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7398600905738009918, guid: 9047eee8fba676c468da5721c558a1dc, type: 3}
       propertyPath: reviveTime
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7398600905738009918, guid: 9047eee8fba676c468da5721c558a1dc, type: 3}
       propertyPath: currentNode
@@ -44361,6 +44365,10 @@ PrefabInstance:
     - target: {fileID: 7751330550394855442, guid: 9047eee8fba676c468da5721c558a1dc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8644340787764459198, guid: 9047eee8fba676c468da5721c558a1dc, type: 3}
+      propertyPath: m_Radius
+      value: 1.16
       objectReference: {fileID: 0}
     - target: {fileID: 9110260378767530798, guid: 9047eee8fba676c468da5721c558a1dc, type: 3}
       propertyPath: m_Name

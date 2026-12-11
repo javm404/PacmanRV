@@ -54,7 +54,7 @@ public class deathBehaviour : MonoBehaviour
         if (active && collision.gameObject.CompareTag("Ghost") && deathEnabled)
         {
             GhostBase ghost = collision.gameObject.GetComponent<GhostBase>();
-            if (ghost != null && !ghost.tagged)
+            if (ghost != null && !ghost.tagged && !ghost.beingPulled)
             {
                 if(!powerUp.poweredUP)
                 {
