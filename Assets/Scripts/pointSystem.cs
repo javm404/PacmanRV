@@ -14,6 +14,9 @@ public class pointSystem : MonoBehaviour
     {
         index = 0;
         totalPoints = 0;
+        // reset score
+        scoreCount.score = 0;
+        scoreCount.UpdateScoreCounter();
 	    points.AddRange(pointsParent.GetComponentsInChildren<Transform>());
     }
     void OnTriggerEnter(Collider collision)

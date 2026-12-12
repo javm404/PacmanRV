@@ -64,9 +64,6 @@ public class deathBehaviour : MonoBehaviour
                             AudioManager.instance.playSFX(AudioManager.instance.rain, null);   
                             SfxLock = true;
                         }
-                        // reset score
-                        scoreCount.score = 0;
-                        scoreCount.UpdateScoreCounter();
                         // restart scene
                         //SceneManager.LoadScene(1);
                     } else {

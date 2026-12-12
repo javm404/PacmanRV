@@ -120,11 +120,11 @@ public class PacmanMove : MonoBehaviour
                 } 
                 else if (gripping())
                 {
-                    rb.linearDamping = 6f;
+                    rb.linearDamping = 7f;
                 }
                 else 
                 {
-                    rb.linearDamping = 5f;
+                    rb.linearDamping = 6f;
                 }
                 // Make pacman move
                 if(Mathf.Abs(inputHr) >= Mathf.Abs(inputVr)) // is pressing Horizontal keys 
