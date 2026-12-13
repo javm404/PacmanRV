@@ -62,12 +62,6 @@ Shader "Custom/seeThroughCheck"
                 half4 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
                 return color;
             }
-
-            half4 frag(Varyings IN) : SV_Target
-            {
-                return half4(0, 0, 0, 0.6); // CLAUDE: 0.6 alpha = 60% opaque overlay instead of fully hiding
-            }
-
             ENDHLSL
         }
     }

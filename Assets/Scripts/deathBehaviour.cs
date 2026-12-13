@@ -107,7 +107,7 @@ public class deathBehaviour : MonoBehaviour
         yield return new WaitForSeconds(0.05f);
         respawning = true;
         // teleport pacman
-        rb.position = new Vector3(15.0f , 500.0f, -20.0f);
+        rb.position = new Vector3(-24.0f , 500.0f, -55.0f);
         Vector3 vel = Vector3.zero;
         rb.linearVelocity = vel;
         yield return new WaitForSeconds(0.5f);

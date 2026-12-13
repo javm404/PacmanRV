@@ -63,7 +63,7 @@ public class pinkGhost : GhostBase
         // Individuality
         // *default attack behaviour (go straight towards eye when close enough)
         // trigger tackling ability
-        if(airbone == true && !tagged && !gameController.win && !deathBehaviour.respawning){
+        if(airbone == true && !tagged && !gameController.over && !deathBehaviour.respawning){
             state = ghostState.tackling;
         }
         if(state == ghostState.tackling && transform.position.y < 120f)
@@ -76,11 +76,11 @@ public class pinkGhost : GhostBase
         }
         // clock timer quirk
         if(!deathBehaviour.respawning && !tagged && currentClockPhase != clockPhase.alarm){
-            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 60f && !tagged && !beingPulled)
+            if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 45f && !tagged && !beingPulled)
             {
                 // close to pacman slowdown
                 clockTimer = clockTime;
-                Time.timeScale = 0.60f;
+                Time.timeScale = 0.50f;
                 speedModifier = 200;
                 nextPhase = clockPhase.slowdown;
             } else if(clockTimer > 0) {
@@ -91,7 +91,6 @@ public class pinkGhost : GhostBase
                 Time.timeScale = 1f;
             } else {
                 // chase pacman VERY fast
-                Time.timeScale = 1.1f;
                 speedModifier = 1000;
                 nextPhase = clockPhase.speedup;
             }
@@ -132,7 +131,7 @@ public class pinkGhost : GhostBase
         }
         speed = speedModifier;
         // clock alarm sfx
-        if(state == ghostState.tackling && airbone == true && Vector3.Distance(transform.position, PacmanMove.centerAxis) > 20f && gameController.win == false && deathBehaviour.respawning == false && !tagged){
+        if(state == ghostState.tackling && airbone == true && Vector3.Distance(transform.position, PacmanMove.centerAxis) > 20f && deathBehaviour.respawning == false && !tagged){
             if(tackleCount > 0){
                 direction = Vector3.zero;
                 tackleCount -= Time.deltaTime;

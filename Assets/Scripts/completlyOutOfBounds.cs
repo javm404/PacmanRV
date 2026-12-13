@@ -17,7 +17,7 @@ public class completlyOutOfBounds : MonoBehaviour
 		if(collision.gameObject.CompareTag("Ghost")){
 			Rigidbody rb = collision.gameObject.GetComponent<Rigidbody>();
 			Debug.Log("Ghost is completly out of bounds!");
-       		rb.position = new Vector3(15.0f , 500.0f, -20.0f);
+       		rb.position = new Vector3(20.0f , 500.0f, -20.0f);
 			rb.AddForce(Vector3.down *  1000f, ForceMode.Impulse);
 		} 
 		else if (collision.gameObject.CompareTag("Spawn"))

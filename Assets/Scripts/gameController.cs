@@ -23,7 +23,7 @@ public class gameController : closeUpCamera
     public float y3;
     public float delay = 1.0f;
     public bool shine = false;
-    public static bool win = false;
+    public static bool over = false;
     public GameObject closeCam;
     public GameObject normalCam;
     static public bool closeUp = false;
@@ -60,6 +60,7 @@ public class gameController : closeUpCamera
         target = pacmanCenter.transform.TransformPoint(pacmanCenter.center);
 	    hMats = headRend.materials;
         bellLock = false;
+        over = false;
     }
 
     public new void Awake()
@@ -133,7 +134,7 @@ public class gameController : closeUpCamera
     {
         // check win
         if(pointCount.noMorePoints){
-            win = true;
+            over = true;
             AudioManager.instance.musicSource.clip = AudioManager.instance.whiteNoise;
             pacman.GetComponent<deathBehaviour>().active = false;
             winText.SetActive(true);
@@ -182,6 +183,7 @@ public class gameController : closeUpCamera
         // check loss
         if(deathScript.gameOver == true){
             Debug.Log("Game over!");
+            over = true;
             invisibleWall.SetActive(false);
             // send pacman out of game
             if(pacman.transform.position.y < 1800){

@@ -3,6 +3,7 @@ using UnityEngine;
 public class seeThroughLogic : MonoBehaviour
 {
     public GameObject camera;
+    public GameObject closeCamera;
     public GameObject target;
     public LayerMask[] wallLayers;
     private float s = 0;
@@ -12,14 +13,28 @@ public class seeThroughLogic : MonoBehaviour
         RaycastHit hit;
         // does the line (between camera and player) get intercepted by a wall?
         foreach(LayerMask wallLayer in wallLayers){
-            if(Physics.Linecast(camera.transform.position, target.transform.position, out hit, wallLayer))
+            if (closeCamera.activeInHierarchy)
             {
-                // if so, scale the sphere up!
-                unseen = true;
-            } 
+                Debug.Log("CLOSE");
+                if(Physics.Linecast(closeCamera.transform.position, target.transform.position, out hit, wallLayer))
+                {
+                    unseen = true;
+                } 
+                else
+                {
+                    unseen = false;
+                }
+            }
             else
             {
-                unseen = false;
+                if(Physics.Linecast(camera.transform.position, target.transform.position, out hit, wallLayer))
+                {
+                    unseen = true;
+                } 
+                else
+                {
+                    unseen = false;
+                }
             }
         }
         if (unseen)
