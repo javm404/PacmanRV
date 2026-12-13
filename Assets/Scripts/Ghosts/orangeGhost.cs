@@ -71,7 +71,6 @@ public class orangeGhost : GhostBase
         float minDist = Mathf.Infinity;
         if(Vector3.Distance(transform.position, PacmanMove.centerAxis) < 55f)
         {
-            Debug.Log("Invaded personal space!");
             // evaluate closest border spot
             if(closestSpot){
                 mission = closestSpot.position;

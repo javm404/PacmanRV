@@ -318,7 +318,7 @@ public class GhostBase : MonoBehaviour
         if(tagged && other.CompareTag("Spawn")){
             countdown = true;
 	        outOfSpawn = false;
-            Debug.Log("Respawning "+name);
+            //Debug.Log("Respawning "+name);
         }
     }
     public virtual void OnTriggerExit(Collider other)
@@ -328,7 +328,7 @@ public class GhostBase : MonoBehaviour
             timeLeft = reviveTime;
             state = ghostState.deciding;
             outOfSpawn = true;
-            Debug.Log(name+ "Respawn canceled");
+            //Debug.Log(name+ "Respawn canceled");
         }
     }
 }

@@ -58,10 +58,6 @@ public class PacmanMove : MonoBehaviour
 	pacmanRb = rb;
     }
     void Update(){
-        if (gripping())
-        {
-            Debug.Log("Gripping!");
-        }
         // get player input loose
         inputH = Input.GetAxis("Horizontal");
         inputV = Input.GetAxis("Vertical");
