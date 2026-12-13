@@ -5,6 +5,7 @@ public class seeThroughLogic : MonoBehaviour
     public GameObject camera;
     public GameObject closeCamera;
     public GameObject target;
+    public Transform opacityBall;
     public LayerMask[] wallLayers;
     private float s = 0;
     private bool unseen;
@@ -45,6 +46,7 @@ public class seeThroughLogic : MonoBehaviour
                 s += 30f * Time.fixedDeltaTime;
             }
             transform.localScale = new Vector3(s,s,s);
+            opacityBall.localScale = new Vector3(s,s,s);
         } 
         else
         {
@@ -54,6 +56,7 @@ public class seeThroughLogic : MonoBehaviour
                 s -= 30f * Time.fixedDeltaTime;
             }
             transform.localScale = new Vector3(s,s,s);
+            opacityBall.localScale = new Vector3(s,s,s);
         }
     }
 }

@@ -4,6 +4,7 @@ Shader "Custom/seeThroughCheck"
     {
         [MainColor] _BaseColor("Base Color", Color) = (1, 1, 1, 1)
         [MainTexture] _BaseMap("Base Map", 2D) = "black" {}
+
     }
 
     SubShader
