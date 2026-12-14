@@ -4603,7 +4603,7 @@ Transform:
   m_GameObject: {fileID: 289737251}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.13215446, y: 0.11999893, z: 0.23123169}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 30, y: 30, z: 30}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -13248,7 +13248,7 @@ Transform:
   m_GameObject: {fileID: 863845169}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.13215446, y: 0.11999893, z: 0.23123169}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -30015,13 +30015,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1752639782}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.19011347, y: 0.0025392743, z: -0.0025653073, w: -0.9817555}
-  m_LocalPosition: {x: 9.503529, y: 0, z: 115.000015}
+  m_LocalRotation: {x: -0.3477897, y: 0.002086564, z: -0.0029453295, w: -0.9375657}
+  m_LocalPosition: {x: 9.5, y: 0, z: 115.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1109026319}
-  m_LocalEulerAnglesHint: {x: 21.919, y: -0.248, z: 0.251}
+  m_LocalEulerAnglesHint: {x: 40.705, y: -0.141, z: 0.308}
 --- !u!114 &1752639784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46823,7 +46823,7 @@ Transform:
   m_GameObject: {fileID: 8823724430643513763}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.013792038, y: -0.2661373, z: -4.5699997}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.22853336, y: 0.22853336, z: 0.22853337}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -48355,7 +48355,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PacmanMove
   rb: {fileID: 666634118071037117}
-  speed: 100
+  speed: 120
   groundedSpeed: 450
   maxSpeed: 100
   groundedMaxSpeed: 20

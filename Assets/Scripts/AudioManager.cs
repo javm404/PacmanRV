@@ -16,7 +16,7 @@ public class AudioManager : MonoBehaviour
     public static AudioManager instance;
     [Header("Audio sources")]
     [SerializeField] public AudioSource musicSource;
-    [SerializeField] public AudioSource SFXsource;
+    [SerializeField] public AudioSource sfxSource;
 
     [Header("Audio SFX:")]
     public AudioClip[] pointPickups;
@@ -52,9 +52,9 @@ public class AudioManager : MonoBehaviour
             musicSource = gameObject.AddComponent<AudioSource>();
         }
 
-        if (SFXsource == null)
+        if (sfxSource == null)
         {
-            SFXsource = gameObject.AddComponent<AudioSource>();
+            sfxSource = gameObject.AddComponent<AudioSource>();
         }
 
         musicSource.loop = true;
@@ -160,7 +160,7 @@ public class AudioManager : MonoBehaviour
     // one shot
     public void playSFX(AudioClip clip, AudioSource source)
     {
-        if(source == null) source = SFXsource;
+        if(source == null) source = sfxSource;
         if(clip == null || source == null) return;
         source.PlayOneShot(clip);
     }
