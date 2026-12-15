@@ -26,6 +26,10 @@ public class pinkGhost : GhostBase
         tackleCount = tackleDelay; 
         speedModifier = speed;
         base.Start();
+        if(tickSource != null)
+        {
+            tickSource.outputAudioMixerGroup = AudioManager.instance.sfxGroup;
+        }
     }
     public override void Update()
     {

@@ -130,6 +130,12 @@ public class GhostBase : MonoBehaviour
             originalMaterial[r] = r.material;
         }
         missionOverridden = null;
+
+        // output audio to SFX audioSource
+        if(loopSource != null)
+        {
+            loopSource.outputAudioMixerGroup = AudioManager.instance.sfxGroup;
+        }
     }
 
     public virtual void Update()

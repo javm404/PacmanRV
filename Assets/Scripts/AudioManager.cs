@@ -2,9 +2,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
 {
+    // ===== VARIABLES =====
+
     private const string GameSceneName = "witnessBounce";
 
     [SerializeField] private Slider MusicvolumeSlider;
@@ -17,6 +20,9 @@ public class AudioManager : MonoBehaviour
     [Header("Audio sources")]
     [SerializeField] public AudioSource musicSource;
     [SerializeField] public AudioSource sfxSource;
+    // audio source related vars
+    [SerializeField] public AudioMixerGroup sfxGroup;
+    [SerializeField] private AudioMixer audioMixer;
 
     [Header("Audio SFX:")]
     public AudioClip[] pointPickups;
@@ -34,73 +40,46 @@ public class AudioManager : MonoBehaviour
     public AudioClip catHiss;
     public AudioClip catHit;
 
-    private void Awake()
-    {
-        if (instance != null && instance != this)
-        {
-            enabled = false;
-            Destroy(gameObject);
-            return;
-        }
 
-        instance = this;
-        DontDestroyOnLoad(gameObject);
-
-        musicSource = GetComponent<AudioSource>();
-        if (musicSource == null)
-        {
-            musicSource = gameObject.AddComponent<AudioSource>();
-        }
-
-        if (sfxSource == null)
-        {
-            sfxSource = gameObject.AddComponent<AudioSource>();
-        }
-
-        musicSource.loop = true;
-        musicSource.playOnAwake = false;
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    private void Start()
-    {
-        if (!PlayerPrefs.HasKey("musicVolume"))
-        {
-            PlayerPrefs.SetFloat("musicVolume", 1);
-        }
-
-        AttachVolumeSlider();
-        Load();
-        PlayMusicForScene(SceneManager.GetActiveScene().name);
-    }
-
-    private void OnDestroy()
-    {
-        if (instance == this)
-        {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
-            instance = null;
-        }
-    }
+    // ===== CUSTOM METHODS =====
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        AttachVolumeSlider();
         PlayMusicForScene(scene.name);
     }
 
-    private void AttachVolumeSlider()
+    // Used on the sliders themselves:
+    // pass the resposibility of registering and applying volume change to the sliders themselves (they are the ones who apply this method)
+    // instead of AudioManager agressivelly searching for a slider in every game scene
+    public void RegisterVolumeSlider(Slider slider, string id)
     {
-        if (MusicvolumeSlider != null)
+        if(id == "music")
         {
-            MusicvolumeSlider.onValueChanged.RemoveListener(OnVolumeSliderChanged);
+            MusicvolumeSlider = slider; // define slider
+            MusicvolumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("musicVolume", 1)); // set it's value
+            MusicvolumeSlider.onValueChanged.AddListener(OnVolumeMusicSliderChanged); // real time change
         }
-
-        MusicvolumeSlider = FindAnyObjectByType<Slider>();
-        if (MusicvolumeSlider != null)
+        else if (id == "sfx")
         {
-            MusicvolumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("musicVolume", 1));
-            MusicvolumeSlider.onValueChanged.AddListener(OnVolumeSliderChanged);
+            SFXvolumeSlider = slider;
+            SFXvolumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("sfxVolume", 1)); // set it's value, default to 1
+            SFXvolumeSlider.onValueChanged.AddListener(OnVolumeSfxSliderChanged);
+        }
+    }
+
+    public void UnregisterVolumeSlider(string id)
+    {
+        if(id == "music")
+        {
+            if (MusicvolumeSlider != null)  // if there is a registered music slider:
+                MusicvolumeSlider.onValueChanged.RemoveListener(OnVolumeMusicSliderChanged); // remove it's listener
+            MusicvolumeSlider = null; // set the music slider variable as null (unregister the slider, haza)
+        }
+        else if(id == "sfx")
+        {
+            if(SFXvolumeSlider != null)
+                SFXvolumeSlider.onValueChanged.RemoveListener(OnVolumeSfxSliderChanged);
+            SFXvolumeSlider = null;
         }
     }
 
@@ -123,20 +102,14 @@ public class AudioManager : MonoBehaviour
         musicSource.Play();
     }
 
-    public void ChangeVolume()
-    {
-        if (MusicvolumeSlider == null)
-        {
-            Debug.LogError("AudioManager requires a volume slider to change the music volume.", this);
-            return;
-        }
-
-        SetMusicVolume(MusicvolumeSlider.value);
-    }
-
-    private void OnVolumeSliderChanged(float volume)
+    private void OnVolumeMusicSliderChanged(float volume)
     {
         SetMusicVolume(volume);
+    }
+
+    private void OnVolumeSfxSliderChanged(float volume)
+    {
+        SetSfxVolume(volume);
     }
 
     private void SetMusicVolume(float volume)
@@ -144,6 +117,14 @@ public class AudioManager : MonoBehaviour
         volume = Mathf.Clamp01(volume);
         musicSource.volume = volume;
         PlayerPrefs.SetFloat("musicVolume", volume);
+    }
+
+    private void SetSfxVolume(float volume)
+    {
+        volume = Mathf.Clamp01(volume);
+        sfxSource.volume = volume;
+        audioMixer.SetFloat("SFXVolume", Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20);
+        PlayerPrefs.SetFloat("sfxVolume", volume);
     }
 
     private void Load()
@@ -154,6 +135,10 @@ public class AudioManager : MonoBehaviour
         {
             MusicvolumeSlider.SetValueWithoutNotify(volume);
         }
+        float sfxVolume = Mathf.Clamp01(PlayerPrefs.GetFloat("sfxVolume"));
+        SetSfxVolume(sfxVolume);
+        if (SFXvolumeSlider != null)
+            SFXvolumeSlider.SetValueWithoutNotify(sfxVolume);
     }
 
     // SFX METHODS
@@ -192,4 +177,58 @@ public class AudioManager : MonoBehaviour
     }
 
 
+    // ===== DEFAULT (UNITY) METHODS =====
+
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            enabled = false;
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        musicSource = GetComponent<AudioSource>();
+        if (musicSource == null)
+        {
+            musicSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        if (sfxSource == null)
+        {
+            sfxSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        musicSource.loop = true;
+        musicSource.playOnAwake = false;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void Start()
+    {
+        // define player's preference in music volume if not yet set
+        if (!PlayerPrefs.HasKey("musicVolume"))
+        {
+            PlayerPrefs.SetFloat("musicVolume", 1);
+        }
+        // define player's preference in sfx volume if not yet set
+        if(!PlayerPrefs.HasKey("sfxVolume"))
+        {
+            PlayerPrefs.SetFloat("sfxVolume", 1);
+        }
+        Load();
+        PlayMusicForScene(SceneManager.GetActiveScene().name);
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            instance = null;
+        }
+    }
 }

@@ -186,7 +186,7 @@ public class mainMENUcontroller : MonoBehaviour
                 }
                 Vector3 newPos = bOgPos;
                 newPos.y = 0.25f;
-                newPos.z = -2;
+                newPos.z = -2.25f;
                 back3DBtn.transform.position = newPos;
             }
         }

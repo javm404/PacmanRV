@@ -43,7 +43,7 @@ public class seeThroughLogic : MonoBehaviour
             Debug.Log("Player is not visible");
             if(s < 30)
             {
-                s += 30f * Time.fixedDeltaTime;
+                s += 40f * Time.fixedDeltaTime;
             }
             transform.localScale = new Vector3(s,s,s);
             opacityBall.localScale = new Vector3(s,s,s);
@@ -53,7 +53,7 @@ public class seeThroughLogic : MonoBehaviour
             Debug.Log("Player is visible");
             if(s > 0)
             {
-                s -= 30f * Time.fixedDeltaTime;
+                s -= 40f * Time.fixedDeltaTime;
             }
             transform.localScale = new Vector3(s,s,s);
             opacityBall.localScale = new Vector3(s,s,s);
