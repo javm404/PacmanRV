@@ -51,7 +51,7 @@ public class pointSystem : MonoBehaviour
                 }
             }
             AudioManager.instance.playSFX(AudioManager.instance.pointPickups[index], null);
-            if(scoreCount.score >= 1000 && scoreLock1 == false)
+            if(scoreCount.score >= 1500 && scoreLock1 == false)
             {
                 treeBlossoms.Spawn();
                 scoreLock1 = true;
@@ -64,7 +64,6 @@ public class pointSystem : MonoBehaviour
             else if(pointCount >= 10000 && scoreLock3 == false)
             {
                 scoreLock3 = true;
-                treeBlossoms.Spawn();
                 treeBlossoms.Spawn();
             }
 

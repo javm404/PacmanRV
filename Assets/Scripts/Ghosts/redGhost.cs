@@ -33,7 +33,7 @@ public class redGhost : GhostBase
         base.FixedUpdate();
         // Individuality
         // Attack behaviour (more agressive than others)
-        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 40.0f && !tagged && !beingPulled)
+        if(Vector3.Distance(PacmanMove.centerAxis, transform.position) < 40.0f && !tagged && !beingPulled && !idle)
         {
             state = ghostState.attacking;
             direction = PacmanMove.centerAxis - transform.position;

@@ -1940,6 +1940,10 @@ MonoBehaviour:
   options3DBtn: {fileID: 288267052}
   quit3DBtn: {fileID: 1843574937}
   back3DBtn: {fileID: 0}
+  musicSlider: {fileID: 0}
+  sfxSlider: {fileID: 0}
+  musicKnub: {fileID: 0}
+  sfxKnub: {fileID: 0}
   submitedMaterial: {fileID: 2100000, guid: 34adbf282ec3e024f9cee877e8cfbcbc, type: 2}
   defaultColor: {fileID: 2100000, guid: 2184898d333e0644bbbb3a283d07bdcc, type: 2}
   yellow: {fileID: 2100000, guid: 5cf6c75d142f15a49a20455856da327d, type: 2}
@@ -2217,7 +2221,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: v0.9.9 (pre-alpha)
+  m_text: v1.0 (alpha)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 350cf78cd7218b14fadcf3bbaa63031f, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 350cf78cd7218b14fadcf3bbaa63031f, type: 2}

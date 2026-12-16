@@ -80,6 +80,19 @@ public class PacmanMove : MonoBehaviour
         // get player input tight
         inputHr = Input.GetAxisRaw("Horizontal");
         inputVr = Input.GetAxisRaw("Vertical");
+
+        // gamepad override if active
+        if(Gamepad.current != null)
+        {
+            Vector2 stick = Move.ReadValue<Vector2>(); // CLAUDE: add
+            if(stick.magnitude > 0.3f){ // CLAUDE: add — gamepad overrides keyboard when active
+                inputH = stick.x;
+                inputV = stick.y;
+                inputHr = stick.x;
+                inputVr = stick.y;
+            }
+        }
+
         if(gameController.closeUp == true){
             if(gameController.ccDir == 1){
                 inputH = Input.GetAxis("Vertical");
@@ -99,14 +112,6 @@ public class PacmanMove : MonoBehaviour
                 inputHr = -Input.GetAxisRaw("Vertical");
                 inputVr = Input.GetAxisRaw("Horizontal");
             }
-        }
-        // gamepad override if active
-        Vector2 stick = Move.ReadValue<Vector2>(); // CLAUDE: add
-        if(stick != Vector2.zero){ // CLAUDE: add — gamepad overrides keyboard when active
-            inputH = stick.x;
-            inputV = stick.y;
-            inputHr = stick.x;
-            inputVr = stick.y;
         }
 
 	    directionR = new Vector3(inputHr, 0, inputVr).normalized; // Get p. raw inpt

@@ -13,6 +13,14 @@ public class mainMENUcontroller : MonoBehaviour
     private Vector3 qOgPos;
     public GameObject back3DBtn;
     private Vector3 bOgPos;
+    public GameObject musicSlider;
+    private Vector3 mSliderOgScl;
+    public GameObject sfxSlider;
+    private Vector3 sSliderOgScl;
+    public GameObject musicKnub;
+    private Vector3 mKnubOgPos;
+    public GameObject sfxKnub;
+    private Vector3 sKnubOgPos;
 
     public Material submitedMaterial;
     public Material defaultColor;
@@ -88,6 +96,8 @@ public class mainMENUcontroller : MonoBehaviour
         if(options3DBtn) oOgPos = options3DBtn.transform.position;
         if(quit3DBtn) qOgPos = quit3DBtn.transform.position;
         if(back3DBtn) bOgPos = back3DBtn.transform.position;
+        if(musicSlider) mSliderOgScl = musicSlider.transform.localScale;
+        if(sfxSlider) sSliderOgScl = sfxSlider.transform.localScale;
     }
 
     public void FixedUpdate()

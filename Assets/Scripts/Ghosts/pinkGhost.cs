@@ -68,7 +68,7 @@ public class pinkGhost : GhostBase
         // Individuality
         // *default attack behaviour (go straight towards eye when close enough)
         // trigger tackling ability
-        if(airbone == true && !tagged && !gameController.over && !deathBehaviour.respawning){
+        if(airbone == true && !tagged && !gameController.over && !deathBehaviour.respawning && !idle){
             state = ghostState.tackling;
         }
         if(state == ghostState.tackling && transform.position.y < 120f)

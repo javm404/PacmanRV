@@ -13,9 +13,10 @@ public class GhostBase : MonoBehaviour
     public float reviveTime;
 
     // state machine 
-    public enum ghostState { deciding, moving, attacking, tackling };
+    public enum ghostState { deciding, moving, attacking, tackling};
     [Header("---- Current State ----------------------------------------------------------------------------------")]
     public ghostState state;
+    public bool idle;
     public Vector3 mission;
     public Vector3 direction;
     public bool airbone;
@@ -50,6 +51,7 @@ public class GhostBase : MonoBehaviour
     public Material quirkMaterial;
     private float spookedCount = 5f;
     private float spookedCounter;
+    private Transform trgtPoint;
 
     // handle mission overrite
     public string missionOverridden = null;
@@ -145,7 +147,16 @@ public class GhostBase : MonoBehaviour
     {
         // DEFINE MISSION LOGIC
         if(missionOverridden == null){
-            if(deathBehaviour.respawning && !tagged)
+            if(idle)
+            {
+                if(trgtPoint == null || Vector3.Distance(transform.position, trgtPoint.position) < 40f)
+                {
+                    trgtPoint = pointSystem.points[Random.Range(0, pointSystem.points.Count)];
+                }
+                if(trgtPoint != null) mission = findNearestNode(trgtPoint.position).transform.position; 
+            }
+
+            else if(deathBehaviour.respawning && !tagged)
             {
                 mission = personalCorner.position;
             }
@@ -164,7 +175,6 @@ public class GhostBase : MonoBehaviour
             }
         }
         // HANDLE DECIDING MODE // (next place to go, either node or smth else if airbone)
-        
         if(currentNode == null){currentNode = findNearestNode(transform.position);} // null currentNode fallback
 
         if(state == ghostState.deciding) 
@@ -202,6 +212,7 @@ public class GhostBase : MonoBehaviour
         } else {
             airbone = true;
         }
+        idle = safeSpace.isSafe;
     }
 
     public virtual void FixedUpdate()

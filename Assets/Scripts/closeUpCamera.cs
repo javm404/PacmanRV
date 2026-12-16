@@ -18,15 +18,15 @@ public class closeUpCamera : MonoBehaviour
     public void Awake()
     {
         ccRotateLeft = InputSystem.actions.FindAction("ccRotateLeft");
- 	ccRotateRight = InputSystem.actions.FindAction("ccRotateRight");
+ 	    ccRotateRight = InputSystem.actions.FindAction("ccRotateRight");
     }
     void LateUpdate()
     {
         if(Input.GetKeyDown(KeyCode.Q) || ccRotateLeft.WasPerformedThisFrame()){
-	    Debug.Log("Rotate Left");
+	        Debug.Log("Rotate Left");
             offset = Quaternion.Euler(0, -90f, 0) * offset;
         } else if(Input.GetKeyDown(KeyCode.E) || ccRotateRight.WasPerformedThisFrame()){
-	    Debug.Log("Rotate Right");
+	        Debug.Log("Rotate Right");
             offset = Quaternion.Euler(0, 90f, 0) * offset;
         }
         target = pacmanCenter.transform.TransformPoint(pacmanCenter.center);
