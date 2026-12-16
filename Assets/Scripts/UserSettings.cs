@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerSettings
+public class UserSettings
 {
     // THIS SCRIPT DOESN'T HANDLE AUDIO SETTINGS, thats on AudioManager
     public static class GameSettings

@@ -6,10 +6,10 @@ public class UiSettingsHandler : MonoBehaviour
     public Toggle sandboxToggle;
     void Start()
     {
-       sandboxToggle.isOn = PlayerSettings.GameSettings.sandboxMode;
+       sandboxToggle.isOn = UserSettings.GameSettings.sandboxMode;
     }    
     public void SetSandboxMode(bool value)
     {
-        PlayerSettings.GameSettings.sandboxMode = value;
+        UserSettings.GameSettings.sandboxMode = value;
     }
 }

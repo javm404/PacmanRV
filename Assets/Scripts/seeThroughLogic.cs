@@ -13,29 +13,23 @@ public class seeThroughLogic : MonoBehaviour
     {
         RaycastHit hit;
         // does the line (between camera and player) get intercepted by a wall?
+	unseen = false;
         foreach(LayerMask wallLayer in wallLayers){
             if (closeCamera.activeInHierarchy)
             {
-                Debug.Log("CLOSE");
                 if(Physics.Linecast(closeCamera.transform.position, target.transform.position, out hit, wallLayer))
                 {
                     unseen = true;
+		    break;
                 } 
-                else
-                {
-                    unseen = false;
-                }
             }
             else
             {
                 if(Physics.Linecast(camera.transform.position, target.transform.position, out hit, wallLayer))
                 {
                     unseen = true;
+		    break;
                 } 
-                else
-                {
-                    unseen = false;
-                }
             }
         }
         if (unseen)

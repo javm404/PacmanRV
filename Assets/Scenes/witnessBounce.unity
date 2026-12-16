@@ -49817,7 +49817,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7f8ac111ab4b384d8abf8a593895bad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardRotate
-  rb: {fileID: 0}
+  rb: {fileID: 7786344341832678736}
   rotateAmnt: 1.2
   maxAngle: 35
   rollBack: 1.5

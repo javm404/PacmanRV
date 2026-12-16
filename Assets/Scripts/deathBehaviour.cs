@@ -24,7 +24,7 @@ public class deathBehaviour : MonoBehaviour
         respawning = false;
         deadOnStart = true;
         SfxLock = false;
-        if(PlayerSettings.GameSettings.sandboxMode == true) deathEnabled = false;
+        if(UserSettings.GameSettings.sandboxMode == true) deathEnabled = false;
     }
 
     void FixedUpdate()
