@@ -36,7 +36,7 @@ MonoBehaviour:
     m_Bits: 4294967295
   m_OpaqueLayerMask:
     serializedVersion: 2
-    m_Bits: 12223
+    m_Bits: 12215
   m_TransparentLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -76,7 +76,7 @@ MonoBehaviour:
       RenderQueueType: 0
       LayerMask:
         serializedVersion: 2
-        m_Bits: 4160
+        m_Bits: 4168
       PassNames: []
     overrideMaterial: {fileID: 0}
     overrideMaterialPassIndex: 0

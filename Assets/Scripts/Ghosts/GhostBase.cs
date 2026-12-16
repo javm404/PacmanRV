@@ -54,6 +54,9 @@ public class GhostBase : MonoBehaviour
     // handle mission overrite
     public string missionOverridden = null;
 
+    // revive sfx
+    private Coroutine pingRevivng;
+
     // debug 
     public bool pinged;
 
@@ -241,6 +244,8 @@ public class GhostBase : MonoBehaviour
             timeLeft = reviveTime;
             countdown = false;
             tagged = false;
+            loopSource.Stop();
+            AudioManager.instance.playSFX(AudioManager.instance.respawnDone, null);
         }
         if(outOfSpawn && state == ghostState.deciding){
             currentNode = findNearestNode(transform.position);
@@ -323,6 +328,11 @@ public class GhostBase : MonoBehaviour
         // check if inside spawn
         if(tagged && other.CompareTag("Spawn")){
             countdown = true;
+            if(!loopSource.isPlaying)
+            {
+                loopSource.clip = AudioManager.instance.respawningEntity;
+                loopSource.Play();
+            }
 	        outOfSpawn = false;
             //Debug.Log("Respawning "+name);
         }
@@ -334,7 +344,9 @@ public class GhostBase : MonoBehaviour
             timeLeft = reviveTime;
             state = ghostState.deciding;
             outOfSpawn = true;
-            //Debug.Log(name+ "Respawn canceled");
+            loopSource.Stop();
+            AudioManager.instance.playSFX(AudioManager.instance.respawnInterrupted, null);
+            Debug.Log(name+ "Respawn canceled");
         }
     }
 }

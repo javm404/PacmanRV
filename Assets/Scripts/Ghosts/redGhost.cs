@@ -6,6 +6,7 @@ public class redGhost : GhostBase
     public Material redQuirkMaterial;    public GameObject redTrail;
     // Audio related
     public bool screamLock;
+    public AudioSource skullSource;
     private Coroutine tensionLoop;
     // END OF VARIABLES
 
@@ -64,7 +65,7 @@ public class redGhost : GhostBase
         // SFX
         if(state != ghostState.attacking){
             screamLock = false;
-            AudioManager.instance.stopSFXLoop(tensionLoop, loopSource); // toggle tension loop off
+            AudioManager.instance.stopSFXLoop(tensionLoop, skullSource); // toggle tension loop off
             tensionLoop = null;
         } else
         {
@@ -76,7 +77,7 @@ public class redGhost : GhostBase
                 // toggle tension loop
                 if(tensionLoop == null)
                 {
-                    tensionLoop = AudioManager.instance.playSFXLoop(AudioManager.instance.skullTension, loopSource);
+                    tensionLoop = AudioManager.instance.playSFXLoop(AudioManager.instance.skullTension, skullSource);
                 }
             }
         }

@@ -1,7 +1,5 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using System.Collections;
-using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 public class PacmanMove : MonoBehaviour
 {   
@@ -22,6 +20,7 @@ public class PacmanMove : MonoBehaviour
     float inputVr;
     float inputH;
     float inputV;
+    private InputAction Move;
     public deathBehaviour deathScript;
     // raycast for groundcheck
     public LayerMask groundLayer;
@@ -52,11 +51,28 @@ public class PacmanMove : MonoBehaviour
     RaycastHit gHit;
     bool willHitGround(){return Physics.SphereCast(centerAxis, groundCheckRadius, Vector3.down, out gHit, groundCheckDistance, groundLayer);}
     */
+
+    // input leak prevention
+    void OnEnable()
+    {
+	    InputSystem.actions.FindActionMap("Player").Enable();
+    }
+    void OnDisable()
+    {
+	    InputSystem.actions.FindActionMap("Player").Disable();
+    }
+
+    void Awake()
+    {
+        Move = InputSystem.actions.FindAction("Move");
+    }
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-	pacmanRb = rb;
+	    pacmanRb = rb;
     }
+
     void Update(){
         // get player input loose
         inputH = Input.GetAxis("Horizontal");
@@ -84,11 +100,21 @@ public class PacmanMove : MonoBehaviour
                 inputVr = Input.GetAxisRaw("Horizontal");
             }
         }
+        // gamepad override if active
+        Vector2 stick = Move.ReadValue<Vector2>(); // CLAUDE: add
+        if(stick != Vector2.zero){ // CLAUDE: add — gamepad overrides keyboard when active
+            inputH = stick.x;
+            inputV = stick.y;
+            inputHr = stick.x;
+            inputVr = stick.y;
+        }
+
 	    directionR = new Vector3(inputHr, 0, inputVr).normalized; // Get p. raw inpt
         direction = new Vector3(inputH, 0, inputV); // Get player input
         centerAxis = GetComponent<BoxCollider>().transform.TransformPoint(GetComponent<BoxCollider>().center);
 	    Debug.DrawLine(centerAxis, centerAxis + rb.linearVelocity, Color.pink, 0.1f, false);
     }
+
     void FixedUpdate()
     {
 

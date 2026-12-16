@@ -1,17 +1,25 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class whiteHole : MonoBehaviour
+public class miniSun : MonoBehaviour
 {
     private Vector3 direction;
     public Collider holeCollider;
     public Material dimmerMaterial;
     private Renderer rend;
     private int yum = 2;
+    public AudioSource loopSource;
+
+    void Awake()
+    {
+        AudioManager.instance.playSFX(AudioManager.instance.miniShunChorus, null);
+    }
 
     void Start()
     {
         rend = GetComponentInChildren<Renderer>();
+        // start sun ambiance
+        // need to also stop it somehow
     }
 
     void OnCollisionEnter(Collision collision)
@@ -19,6 +27,7 @@ public class whiteHole : MonoBehaviour
         Debug.Log("Yum!! "+yum);
         if (collision.gameObject.CompareTag("Ghost"))
         {
+            AudioManager.instance.playSFX(AudioManager.instance.miniSunBurn, null);
             if(collision.gameObject.GetComponent<GhostBase>().tagged == false)
             {
                 // destroy whiteHole after hitting 2 entities

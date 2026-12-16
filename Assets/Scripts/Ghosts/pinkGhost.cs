@@ -16,6 +16,7 @@ public class pinkGhost : GhostBase
     clockPhase nextPhase = clockPhase.none;
     // audio related
     public AudioSource tickSource;
+    public AudioSource alarmSouce;
     private Coroutine clockLoop;
     private bool alarmLock;
     // END OF VARIABLES
@@ -84,8 +85,10 @@ public class pinkGhost : GhostBase
             {
                 // close to pacman slowdown
                 clockTimer = clockTime;
-                Time.timeScale = 0.50f;
-                speedModifier = 200;
+                Time.timeScale = 0.54f;
+                AudioManager.instance.sfxSource.pitch = Time.timeScale;
+                AudioManager.instance.musicSource.pitch = Time.timeScale;
+                speedModifier = 300;
                 nextPhase = clockPhase.slowdown;
             } else if(clockTimer > 0) {
                 // countdown
@@ -93,12 +96,20 @@ public class pinkGhost : GhostBase
                 speedModifier = 300;
                 nextPhase = clockPhase.ticking;
                 Time.timeScale = 1f;
+                AudioManager.instance.sfxSource.pitch = Time.timeScale;
+                AudioManager.instance.musicSource.pitch = Time.timeScale;
             } else {
                 // chase pacman VERY fast
+                Time.timeScale = 1f;
+                AudioManager.instance.sfxSource.pitch = Time.timeScale;
+                AudioManager.instance.musicSource.pitch = Time.timeScale;
                 speedModifier = 1000;
                 nextPhase = clockPhase.speedup;
             }
         } else {
+            Time.timeScale = 1f;
+            AudioManager.instance.sfxSource.pitch = Time.timeScale;
+            AudioManager.instance.musicSource.pitch = Time.timeScale;
             speedModifier = 450;
         }
         // guarantee that time goes back to normal:
@@ -109,12 +120,12 @@ public class pinkGhost : GhostBase
         // SFX
         if(state == ghostState.tackling && !alarmLock){
             if(clockLoop == null){
-                clockLoop = AudioManager.instance.playSFXLoop(AudioManager.instance.clockAlarm, loopSource);
+                clockLoop = AudioManager.instance.playSFXLoop(AudioManager.instance.clockAlarm, alarmSouce);
             }
             alarmLock = true;
             currentClockPhase = clockPhase.alarm;
         } else if(state != ghostState.tackling){
-            AudioManager.instance.stopSFXLoop(clockLoop, loopSource);
+            AudioManager.instance.stopSFXLoop(clockLoop, alarmSouce);
             clockLoop = null;
             alarmLock = false;
             if(currentClockPhase == clockPhase.alarm){
@@ -122,7 +133,7 @@ public class pinkGhost : GhostBase
             }
         }
         // clock tick sfx
-        if(nextPhase != currentClockPhase){
+        if(nextPhase != currentClockPhase && state != ghostState.tackling){
             if(nextPhase == clockPhase.slowdown && clockTimer == clockTime){
                 AudioManager.instance.stopSFX(tickSource);
                 AudioManager.instance.playSFX(AudioManager.instance.clockSlowdown, tickSource);

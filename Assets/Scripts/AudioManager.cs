@@ -39,6 +39,13 @@ public class AudioManager : MonoBehaviour
     public AudioClip catMeow;
     public AudioClip catHiss;
     public AudioClip catHit;
+    public AudioClip miniShunChorus;
+    public AudioClip miniSunAmbiance;
+    public AudioClip miniSunBurn;
+    public AudioClip beachBallBounce;
+    public AudioClip respawningEntity;
+    public AudioClip respawnDone;
+    public AudioClip respawnInterrupted;
 
 
     // ===== CUSTOM METHODS =====

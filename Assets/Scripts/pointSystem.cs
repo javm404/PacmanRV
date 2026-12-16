@@ -51,17 +51,17 @@ public class pointSystem : MonoBehaviour
                 }
             }
             AudioManager.instance.playSFX(AudioManager.instance.pointPickups[index], null);
-            if(scoreCount.score > 1000 && scoreLock1 == false)
+            if(scoreCount.score >= 1000 && scoreLock1 == false)
             {
                 treeBlossoms.Spawn();
                 scoreLock1 = true;
             } 
-            else if(scoreCount.score > 5000 && scoreLock2 == false)
+            else if(scoreCount.score >= 6000 && scoreLock2 == false)
             {
                 treeBlossoms.Spawn();
                 scoreLock2 = true;
             } 
-            else if(pointCount >= totalPoints / 2 && scoreLock3 == false)
+            else if(pointCount >= 10000 && scoreLock3 == false)
             {
                 scoreLock3 = true;
                 treeBlossoms.Spawn();

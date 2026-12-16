@@ -554,6 +554,13 @@ MonoBehaviour:
   catMeow: {fileID: 8300000, guid: 43d9a531cc74cec4fafca7a73bd7f232, type: 3}
   catHiss: {fileID: 8300000, guid: e5a87a783cccd5c4ab31295d0658aa21, type: 3}
   catHit: {fileID: 8300000, guid: 0452ddf0371d3b64c957943e9edd4600, type: 3}
+  miniShunChorus: {fileID: 8300000, guid: 0342d3c5349080f40b2946bc4b494879, type: 3}
+  miniSunAmbiance: {fileID: 8300000, guid: 9d475ad76f794f745bba8a0d5f86cb0f, type: 3}
+  miniSunBurn: {fileID: 8300000, guid: fb7805306ad54a24da6d4ba530332217, type: 3}
+  beachBallBounce: {fileID: 8300000, guid: e29472aefbf8b774a8288872ab8eace2, type: 3}
+  respawningEntity: {fileID: 8300000, guid: 25da867e1e0dd70428c9e201a674fe3f, type: 3}
+  respawnDone: {fileID: 8300000, guid: a293aabf14d96d34db3177793d362b66, type: 3}
+  respawnInterrupted: {fileID: 8300000, guid: 23251b486da886346b9f0330d7317c04, type: 3}
 --- !u!4 &143347222
 Transform:
   m_ObjectHideFlags: 0
@@ -2165,7 +2172,7 @@ GameObject:
   - component: {fileID: 845170842}
   - component: {fileID: 845170841}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Vesion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2210,7 +2217,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: v0.8 (pre-alpha)
+  m_text: v0.9.9 (pre-alpha)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 350cf78cd7218b14fadcf3bbaa63031f, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 350cf78cd7218b14fadcf3bbaa63031f, type: 2}
