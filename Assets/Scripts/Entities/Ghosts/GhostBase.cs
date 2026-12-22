@@ -51,7 +51,7 @@ public class GhostBase : MonoBehaviour
     public Material quirkMaterial;
     private float spookedCount = 5f;
     private float spookedCounter;
-    private Transform trgtPoint;
+    private Transform targetPoint;
 
     // handle mission overrite
     public string missionOverridden = null;
@@ -149,11 +149,11 @@ public class GhostBase : MonoBehaviour
         if(missionOverridden == null){
             if(idle)
             {
-                if(trgtPoint == null || Vector3.Distance(transform.position, trgtPoint.position) < 40f)
+                if(targetPoint == null || Vector3.Distance(transform.position, targetPoint.position) < 40f)
                 {
-                    trgtPoint = pointSystem.points[Random.Range(0, pointSystem.points.Count)];
+                    targetPoint = pointSystem.points[Random.Range(0, pointSystem.points.Count)];
                 }
-                if(trgtPoint != null) mission = findNearestNode(trgtPoint.position).transform.position; 
+                if(targetPoint != null) mission = findNearestNode(targetPoint.position).transform.position; 
             }
 
             else if(deathBehaviour.respawning && !tagged)
